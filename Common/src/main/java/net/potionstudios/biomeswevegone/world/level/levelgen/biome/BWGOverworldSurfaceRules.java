@@ -320,6 +320,11 @@ public class BWGOverworldSurfaceRules {
             )
     );
 
+	private static final SurfaceRules.RuleSource PALISADE_GROVE = biome(BWGBiomes.PALISADE_GROVE, SurfaceRules.sequence(
+			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PEAT_SURFACE),
+			PODZOL_DIRT_SURFACE
+	));
+
     private static final SurfaceRules.RuleSource PUMPKIN_VALLEY = biome(BWGBiomes.PUMPKIN_VALLEY, SurfaceRules.sequence(
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
                     SurfaceRules.sequence(
@@ -479,6 +484,7 @@ public class BWGOverworldSurfaceRules {
                         MOJAVE_DESERT,
                         OVERGROWTH_WOODLANDS,
                         PALE_BOG,
+						PALISADE_GROVE,
                         PUMPKIN_VALLEY,
                         RAINBOW_BEACH,
                         RED_ROCK_VALLEY,
