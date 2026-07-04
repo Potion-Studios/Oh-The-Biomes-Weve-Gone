@@ -68,7 +68,7 @@
       }
     },
     "log_target": [
-      "minecraft:oak_log"
+      "minecraft:birch_log"
     ],
     "max_log_depth": 5,
     "orientation": "STANDARD",
