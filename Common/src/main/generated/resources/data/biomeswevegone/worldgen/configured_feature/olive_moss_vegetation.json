@@ -6,13 +6,19 @@
       "entries": [
         {
           "data": {
-            "Name": "minecraft:flowering_azalea"
+            "Name": "biomeswevegone:shrub",
+            "Properties": {
+              "stage": "0"
+            }
           },
           "weight": 4
         },
         {
           "data": {
-            "Name": "minecraft:azalea"
+            "Name": "biomeswevegone:tuscany_cypress_sapling",
+            "Properties": {
+              "stage": "0"
+            }
           },
           "weight": 7
         },
@@ -24,13 +30,13 @@
         },
         {
           "data": {
-            "Name": "minecraft:short_grass"
+            "Name": "biomeswevegone:prairie_grass"
           },
           "weight": 50
         },
         {
           "data": {
-            "Name": "minecraft:tall_grass",
+            "Name": "biomeswevegone:tall_prairie_grass",
             "Properties": {
               "half": "lower"
             }

@@ -23,9 +23,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatch
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.potionstudios.biomeswevegone.BiomesWeveGone;
 import net.potionstudios.biomeswevegone.world.level.block.BWGBlocks;
+import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWood;
 import net.potionstudios.biomeswevegone.world.level.levelgen.BWGWorldGenerationUtil;
 import net.potionstudios.biomeswevegone.world.level.levelgen.CheckedBlockPlacement;
 import net.potionstudios.biomeswevegone.world.level.levelgen.blockpredicates.RandomChancePredicate;
@@ -161,7 +161,7 @@ public class BWGOverworldConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_MOSS_VEGETATION = ConfiguredFeaturesUtil.createConfiguredFeature("olive_moss_vegetation",
             Feature.SIMPLE_BLOCK,
-            () -> new SimpleBlockConfiguration(new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 4).add(Blocks.AZALEA.defaultBlockState(), 7).add(BWGBlocks.OLIVE_MOSS_CARPET.get().defaultBlockState(), 25).add(Blocks.SHORT_GRASS.defaultBlockState(), 50).add(Blocks.TALL_GRASS.defaultBlockState(), 10)))
+            () -> new SimpleBlockConfiguration(new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BWGBlocks.SHRUB.getBlockState(), 4).add(BWGWood.TUSCANY_CYPRESS_SAPLING.getBlockState(), 7).add(BWGBlocks.OLIVE_MOSS_CARPET.get().defaultBlockState(), 25).add(BWGBlocks.PRAIRIE_GRASS.get().defaultBlockState(), 50).add(BWGBlocks.TALL_PRAIRIE_GRASS.get().defaultBlockState(), 10)))
     );
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_MOSS_PATCH_BONEMEAL = ConfiguredFeaturesUtil.createConfiguredFeature("olive_moss_patch_bonemeal",
