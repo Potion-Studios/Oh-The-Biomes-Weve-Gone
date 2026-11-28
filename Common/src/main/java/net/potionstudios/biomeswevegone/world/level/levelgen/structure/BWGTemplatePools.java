@@ -24,6 +24,10 @@ public class BWGTemplatePools {
 
 	public static final Map<ResourceKey<StructureTemplatePool>, TemplatePoolFactory> TEMPLATE_POOL_FACTORIES = new Reference2ObjectOpenHashMap<>();
 
+	public static final ResourceKey<StructureTemplatePool> LONELY_CABIN = register("lonely_cabin", templatePoolFactoryContext ->
+			createTemplatePool(getEmptyPool(templatePoolFactoryContext), ImmutableList.of(Pair.of(StructurePoolElement.single(BWGStructures.LONELY_CABIN.location().toString(), getProcessor(templatePoolFactoryContext, BWGStructureProcessorLists.LONELY_CABIN)), 1)), StructureTemplatePool.Projection.RIGID));
+
+
 	public static final ResourceKey<StructureTemplatePool> PRAIRIE_HOUSE = register("prairie_house", templatePoolFactoryContext ->
 			createTemplatePool(getEmptyPool(templatePoolFactoryContext), ImmutableList.of(Pair.of(StructurePoolElement.single(BWGStructures.PRAIRIE_HOUSE.location().toString(), getProcessor(templatePoolFactoryContext, BWGStructureProcessorLists.PRAIRIE_HOUSE)), 1)), StructureTemplatePool.Projection.RIGID));
 

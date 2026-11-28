@@ -218,6 +218,26 @@ public class ChestLootGenerator implements LootTableSubProvider {
                 lootItemWithCount(Items.EMERALD, 1, 4).setWeight(2),
                 lootItemWithCount(BWGItems.ALOE_VERA_JUICE.get(), 1, 2).setWeight(5));
 
+        createTable(output, "lonely_cabin/barrel", 3.0f, 8.0f,
+                lootItemWithCount(BWGItems.WHITE_PUFFBALL_CAP.get(), 1, 3),
+                lootItem(Items.COD).setWeight(2),
+                lootItem(Items.SALMON),
+                lootItemWithCount(Items.CHARCOAL, 1, 9).setWeight(7),
+                lootItem(Items.STRING),
+                lootItem(BWGItems.BLUEBERRIES.get()),
+                lootItemWithCount(Items.EMERALD, 1, 4).setWeight(2),
+                lootItemWithCount(BWGItems.WHITE_PUFFBALL_STEW.get(), 1, 2).setWeight(5));
+
+        createTable(output, "lonely_cabin/chest", 3.0f, 8.0f,
+                lootItem(Items.TRIAL_KEY).setWeight(1),
+                lootItem(Items.EXPLORER_POTTERY_SHERD).setWeight(2),
+                lootItem(Items.WILD_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(2),
+                lootItemWithCount(Items.BOOK, 1, 9).setWeight(7),
+                lootItem(Items.MAP),
+                lootItem(Items.TOTEM_OF_UNDYING).setWeight(1),
+                lootItemWithCount(Items.EMERALD, 1, 4).setWeight(5),
+                lootItemWithCount(BWGItems.WHITE_PUFFBALL_STEW.get(), 1, 2).setWeight(5));
+
         createTable(output, "advancement/true_traveler/better_days_music_disc", 1.0f, 1.0f,
                 lootItem(BWGItems.MUSIC_DISC_BETTER_DAYS.get())
         );

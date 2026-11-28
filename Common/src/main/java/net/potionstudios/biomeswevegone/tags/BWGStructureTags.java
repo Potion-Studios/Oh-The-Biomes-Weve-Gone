@@ -16,6 +16,7 @@ public interface BWGStructureTags {
 	TagKey<Structure> ASPEN_MANORS = create("aspen_manors");
 	TagKey<Structure> VILLAGE = create("village");
 	TagKey<Structure> BOG_TRIALS = create("bog_trials");
+	TagKey<Structure> LONELY_CABIN = create("lonely_cabin");
 
 	private static TagKey<Structure> create(String name) {
 		return TagKey.create(Registries.STRUCTURE, BiomesWeveGone.id(name));

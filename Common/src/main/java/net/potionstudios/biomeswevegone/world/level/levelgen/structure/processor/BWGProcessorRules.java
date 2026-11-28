@@ -64,6 +64,19 @@ class BWGProcessorRules {
 			createAlwaysTrueRandomBlockMatchTest(BWGBlocks.BLUEBERRY_BUSH.get(), 0.125F, Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3))
 	};
 
+	protected static final ProcessorRule[] PEAT_RANDOM_COARSE_PODZOL = new ProcessorRule[]{
+			createAlwaysTrueRandomBlockMatchTest(BWGBlocks.PEAT.get(), 0.25F, BWGBlocks.PEAT.get()),
+			createAlwaysTrueRandomBlockMatchTest(BWGBlocks.PEAT.get(), 0.25F, Blocks.COARSE_DIRT),
+			createAlwaysTrueRandomBlockMatchTest(BWGBlocks.PEAT.get(), 0.25F, Blocks.PODZOL)
+	};
+
+	protected static final ProcessorRule[] TUFF_BRICKS_RANDOM_TUFF_POLISHED_TUFF = new ProcessorRule[]{
+			createAlwaysTrueRandomBlockMatchTest(Blocks.TUFF_BRICKS, 0.25F, Blocks.TUFF_BRICKS),
+			createAlwaysTrueRandomBlockMatchTest(Blocks.TUFF_BRICKS, 0.25F, Blocks.TUFF),
+			createAlwaysTrueRandomBlockMatchTest(Blocks.TUFF_BRICKS, 0.25F, Blocks.POLISHED_TUFF)
+	};
+
+
 	protected static final ProcessorRule MOSSIFY_10_PERCENT = createAlwaysTrueRandomBlockMatchTest(Blocks.COBBLESTONE, 0.1F, Blocks.MOSSY_COBBLESTONE);
 
 	protected static final ProcessorRule[] WHITE_PUFFBALL_RANDOM_AGE = createEvenChanceAgeRules(BWGBlocks.WHITE_PUFFBALL.get(), WhitePuffballBlock.AGE, WhitePuffballBlock.MAX_AGE);

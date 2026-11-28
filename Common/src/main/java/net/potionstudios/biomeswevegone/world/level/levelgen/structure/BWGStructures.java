@@ -165,6 +165,16 @@ public class BWGStructures {
             )
     );
 
+    public static final ResourceKey<Structure> LONELY_CABIN = register("lonely_cabin", (structureFactoryBootstapContext) ->
+            createJigsaw(
+                    structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_LONELY_CABIN), TerrainAdjustment.BEARD_THIN),
+                    structureFactoryBootstapContext.lookup(Registries.TEMPLATE_POOL).getOrThrow(BWGTemplatePools.LONELY_CABIN),
+                    1,
+                    ConstantHeight.of(VerticalAnchor.absolute(1)),
+                    Heightmap.Types.WORLD_SURFACE_WG
+            )
+    );
+
     public static final ResourceKey<Structure> PRAIRIE_HOUSE = register("prairie_house", (structureFactoryBootstapContext) ->
             createJigsaw(
                     structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_PRAIRIE_HOUSE), TerrainAdjustment.BEARD_THIN),

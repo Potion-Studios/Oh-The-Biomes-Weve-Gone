@@ -523,6 +523,7 @@ public class TagsGenerator {
                     .add(BWGStructures.PUMPKIN_PATCH_VILLAGE);
             tag(StructureTags.VILLAGE).addTag(BWGStructureTags.VILLAGE);
             tag(BWGStructureTags.BOG_TRIALS).add(BWGStructures.BOG_TRIAL);
+            tag(BWGStructureTags.LONELY_CABIN).add(BWGStructures.LONELY_CABIN);
         }
     }
 
