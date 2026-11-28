@@ -1,3 +1,6 @@
+# 1.8.3
+- Fix Pumpkin Warden popping in and out of burrow at dawn/dusk
+
 # 1.8.2
 - Update schedule tick signature.
 
