@@ -251,7 +251,17 @@ class BlockLootGenerator extends BlockLootSubProvider {
                                 )
                 ));
 
-        add(BWGBlocks.FROSTED_AMBER_BLOCK.get(), noDrop());
+        add(BWGBlocks.FROSTED_AMBER_BLOCK.get(), (block) ->
+                LootTable.lootTable()
+                        .withPool(
+                                LootPool.lootPool()
+                                        .when(this.hasSilkTouch())
+                                        .add(LootItem.lootTableItem(block)))
+                        .withPool(
+                                LootPool.lootPool()
+                                        .when(this.doesNotHaveSilkTouch())
+                                        .setRolls(ConstantValue.exactly(4))
+                                        .add(LootItem.lootTableItem(BWGItems.FROSTED_AMBER_CLUMP.get()))));
         dropOther(BWGWood.FROSTED_AMBER_FIR_CONE.get(), BWGWood.FROSTED_FIR_CONE.getItem());
     }
 
