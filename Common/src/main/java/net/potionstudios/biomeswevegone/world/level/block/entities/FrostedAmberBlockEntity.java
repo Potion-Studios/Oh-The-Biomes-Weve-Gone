@@ -3,7 +3,9 @@ package net.potionstudios.biomeswevegone.world.level.block.entities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.potionstudios.biomeswevegone.world.level.block.custom.FrostedAmberBlock;
@@ -34,6 +36,16 @@ public class FrostedAmberBlockEntity extends BlockEntity {
         conversionTicks = tag.getInt("conversionTicks");
     }
 
+    @Override
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public @NotNull ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
     public int getEmptyBottles() {
         return emptyBottles;
     }
@@ -44,14 +56,25 @@ public class FrostedAmberBlockEntity extends BlockEntity {
 
     public void addBottle() {
         emptyBottles++;
+        setChangedAndUpdate();
     }
 
     public void removeFullBottles(int amount) {
         fullBottles -= amount;
+        setChangedAndUpdate();
     }
 
     public void removeEmptyBottles(int amount) {
         emptyBottles -= amount;
+        setChangedAndUpdate();
+    }
+
+    private void setChangedAndUpdate() {
+        setChanged();
+        if (level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+        }
     }
 
     public boolean isFull() {
@@ -66,6 +89,7 @@ public class FrostedAmberBlockEntity extends BlockEntity {
                 blockEntity.emptyBottles -= 4;
                 blockEntity.fullBottles += 4;
                 level.setBlockAndUpdate(pos, state.setValue(FrostedAmberBlock.CONVERTING, false));
+                blockEntity.setChangedAndUpdate();
             }
         } else if (blockEntity.getEmptyBottles() > 0 && blockEntity.getFullBottles() % 4 == 0 && !blockEntity.isFull()) {
             level.setBlockAndUpdate(pos, state.setValue(FrostedAmberBlock.CONVERTING, true));
