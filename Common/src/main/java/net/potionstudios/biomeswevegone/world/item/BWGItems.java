@@ -108,6 +108,7 @@ public class BWGItems {
     public static final Supplier<WreathItem> ROSY_WREATH = registerSimpleItem("rosy_wreath", () -> new WreathItem(new Item.Properties(), Wreath.Type.ROSY));
     public static final Supplier<WreathItem> WINTER_ROSY_WREATH = registerSimpleItem("winter_rosy_wreath", () -> new WreathItem(new Item.Properties(), Wreath.Type.WINTER_ROSY));
 
+    public static final Supplier<Item> FROSTED_AMBER_CLUMP = registerSimpleItem("frosted_amber_clump", () -> new Item(new Item.Properties()));
     public static final Supplier<FrostedAmberBottleItem> FROST_AMBER_BOTTLE = registerSimpleItem("frost_amber_bottle", () -> new FrostedAmberBottleItem(new Item.Properties()));
 
     public static final Supplier<Item> IRONWOOD_GLOW_CHERRIES = registerSimpleItem("ironwood_glow_cherries", () -> new ItemNameBlockItem(BWGBlocks.IRONWOOD_GLOW_CHERRIES.get(), new Item.Properties().food(Foods.GLOW_BERRIES)));

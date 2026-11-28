@@ -597,6 +597,25 @@ public class RecipeGenerator extends RecipeProvider {
                 .pattern("###")
                 .unlockedBy(getHasName(Items.ICE), has(Items.ICE))
                 .save(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BWGItems.FROSTED_AMBER_CLUMP.get(), 4)
+                .requires(BWGItems.FROST_AMBER_BOTTLE.get())
+                .unlockedBy(getHasName(BWGItems.FROST_AMBER_BOTTLE.get()), has(BWGItems.FROST_AMBER_BOTTLE.get()))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BWGBlocks.FROSTED_AMBER_BLOCK.get())
+                .define('X', BWGItems.FROSTED_AMBER_CLUMP.get())
+                .pattern("XX")
+                .pattern("XX")
+                .unlockedBy(getHasName(BWGItems.FROSTED_AMBER_CLUMP.get()), has(BWGItems.FROSTED_AMBER_CLUMP.get()))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase(), 4)
+                .define('X', BWGBlocks.FROSTED_AMBER_BLOCK.get())
+                .pattern("XX")
+                .pattern("XX")
+                .unlockedBy(getHasName(BWGBlocks.FROSTED_AMBER_BLOCK.get()), has(BWGBlocks.FROSTED_AMBER_BLOCK.get()))
+                .save(recipeOutput);
     }
 
     private static void oneToOneConversionRecipe(RecipeOutput recipeOutput, ItemLike result, TagKey<Item> ingredient) {

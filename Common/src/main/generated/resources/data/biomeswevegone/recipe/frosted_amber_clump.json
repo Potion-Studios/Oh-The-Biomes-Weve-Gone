@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "biomeswevegone:frost_amber_bottle"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "biomeswevegone:frosted_amber_clump"
+  }
+}
