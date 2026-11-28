@@ -1,5 +1,6 @@
 # 1.8.3
 - Fix Pumpkin Warden popping in and out of burrow at dawn/dusk
+- Fix Surface Rules bleeding underground and replacing bedrock with BWG Blocks
 
 # 1.8.2
 - Update schedule tick signature.
