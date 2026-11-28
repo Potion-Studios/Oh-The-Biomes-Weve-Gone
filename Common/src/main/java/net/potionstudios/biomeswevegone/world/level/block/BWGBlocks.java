@@ -42,6 +42,7 @@ import net.potionstudios.biomeswevegone.world.level.block.sand.BWGQuickSand;
 import net.potionstudios.biomeswevegone.world.level.block.sand.BWGSandSet;
 import net.potionstudios.biomeswevegone.world.level.block.set.BWGBlockSet;
 import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWood;
+import net.potionstudios.biomeswevegone.world.level.levelgen.feature.configured.BWGOverworldConfiguredFeatures;
 import net.potionstudios.biomeswevegone.world.level.levelgen.feature.configured.BWGOverworldVegetationConfiguredFeatures;
 
 import java.util.ArrayList;
@@ -264,7 +265,7 @@ public class BWGBlocks {
 
     public static final Supplier<TreeBranchBlock> OLIVE_MOSS_SPROUTS = registerBlockItem("olive_moss_sprouts", TreeBranchBlock::new);
     public static final Supplier<CarpetBlock> OLIVE_MOSS_CARPET = registerBlockItem("olive_moss_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.1F).sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY)));
-    public static final Supplier<MossBlock> OLIVE_MOSS_BLOCK = registerCubeAllBlockItem("olive_moss_block", () -> new MossBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.1F).sound(SoundType.MOSS).pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<MossBlock> OLIVE_MOSS_BLOCK = registerCubeAllBlockItem("olive_moss_block", () -> new BWGMossBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(0.1F).sound(SoundType.MOSS).pushReaction(PushReaction.DESTROY), BWGOverworldConfiguredFeatures.OLIVE_MOSS_PATCH_BONEMEAL));
 
     /** Desert Plants */
     public static final PottedBlock MINI_CACTUS = createPottedVariant("mini_cactus", () -> new DesertPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CACTUS).noOcclusion().noCollission(), Block.box(5.0D, 0.0D, 5.0D, 11.0D, 7.0D, 11.0D), BlockTags.SAND));

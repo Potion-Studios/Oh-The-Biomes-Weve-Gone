@@ -3,18 +3,27 @@ package net.potionstudios.biomeswevegone.world.level.levelgen.feature.configured
 import com.mojang.datafixers.util.Pair;
 import corgitaco.corgilib.math.blendingfunction.BlendingFunction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantFloat;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformFloat;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.VegetationPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
+import net.minecraft.world.level.levelgen.placement.CaveSurface;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.potionstudios.biomeswevegone.BiomesWeveGone;
 import net.potionstudios.biomeswevegone.world.level.block.BWGBlocks;
 import net.potionstudios.biomeswevegone.world.level.levelgen.BWGWorldGenerationUtil;
@@ -148,6 +157,16 @@ public class BWGOverworldConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FREEZE_TOP_LAYER = ConfiguredFeaturesUtil.createConfiguredFeature("borealis_ice_freeze_top_layer",
             BWGFeatures.CONFIGURABLE_FREEZE_TOP_LAYER,
             () -> new ConfigurableFreezeTopLayer.Config(BlockStateProvider.simple(BWGBlocks.BOREALIS_ICE.get()), BlockStateProvider.simple(Blocks.SNOW))
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_MOSS_VEGETATION = ConfiguredFeaturesUtil.createConfiguredFeature("olive_moss_vegetation",
+            Feature.SIMPLE_BLOCK,
+            () -> new SimpleBlockConfiguration(new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.FLOWERING_AZALEA.defaultBlockState(), 4).add(Blocks.AZALEA.defaultBlockState(), 7).add(BWGBlocks.OLIVE_MOSS_CARPET.get().defaultBlockState(), 25).add(Blocks.SHORT_GRASS.defaultBlockState(), 50).add(Blocks.TALL_GRASS.defaultBlockState(), 10)))
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_MOSS_PATCH_BONEMEAL = ConfiguredFeaturesUtil.createConfiguredFeature("olive_moss_patch_bonemeal",
+            Feature.VEGETATION_PATCH,
+            holder -> new VegetationPatchConfiguration(BlockTags.MOSS_REPLACEABLE, BlockStateProvider.simple(BWGBlocks.OLIVE_MOSS_BLOCK.get()), PlacementUtils.inlinePlaced(holder.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(OLIVE_MOSS_VEGETATION)), CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.6F, UniformInt.of(1, 2), 0.75F)
     );
 
     public static void init() {
