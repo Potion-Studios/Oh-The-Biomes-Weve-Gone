@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
@@ -34,8 +35,10 @@ public class BasaltBarreraExtension {
 
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
+
         for (int x = 0; x < 16; x++) {
             for (int z = 0; z < 16; z++) {
+
                 int worldX = pos.getBlockX(x);
                 int worldZ = pos.getBlockZ(z);
                 int landHeight = (chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, worldX, worldZ) / 10) * 10;
@@ -45,11 +48,13 @@ public class BasaltBarreraExtension {
 
                 mutable.set(worldX, landHeight, worldZ);
 
+                if (!region.getChunk(mutable).getStatus().isOrAfter(ChunkStatus.BIOMES))
+                    continue;
+
                 Holder<Biome> currentBiome = region.getBiome(mutable);
 
-                if (!currentBiome.is(BWGBiomes.BASALT_BARRERA)) {
+                if (!currentBiome.is(BWGBiomes.BASALT_BARRERA))
                     continue;
-                }
 
                 double hexRadiusNoiseFreq = 0.01;
 
