@@ -937,6 +937,7 @@ class BWGOverworldBiomes {
 
         addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.MAPLE_TAIGA_TREES);
         addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.AUTUMNAL_OAK_TREES);
+        addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.AUTUMNAL_SPRUCE_TREES);
         BWGOverworldDefaultFeatures.addOakBushes(generationSettings);
 
         BWGOverworldDefaultFeatures.addSparseAspenTreesShrubs(generationSettings);
