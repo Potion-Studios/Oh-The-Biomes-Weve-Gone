@@ -32,6 +32,7 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.potionstudios.biomeswevegone.config.configs.BWGMobSpawnConfig;
 import net.potionstudios.biomeswevegone.sounds.BWGSounds;
@@ -275,9 +276,21 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		this.entityData.set(BLIZZARD, blizzarding);
 	}
 
+	private void freezeWaterAround() {
+		int radius = 4;
+		BlockPos center = this.blockPosition();
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -1, -radius), center.offset(radius, -1, radius)))
+			if (pos.closerToCenterThan(this.position(), radius)
+					&& this.level().getBlockState(pos).is(Blocks.WATER)
+					&& this.level().getBlockState(pos.above()).isAir())
+				this.level().setBlockAndUpdate(pos, Blocks.FROSTED_ICE.defaultBlockState());
+	}
+
 	@Override
 	public void tick() {
 		super.tick();
+		if (!this.level().isClientSide() && this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
+			this.freezeWaterAround();
 
 		if (this.level().isClientSide() && isBlizzarding()) {
 			AABB area = this.getBoundingBox().inflate(9.0D);
