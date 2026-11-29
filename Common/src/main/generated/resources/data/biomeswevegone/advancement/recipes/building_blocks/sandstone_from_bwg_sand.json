@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cracked_sand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomeswevegone:cracked_sand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_quicksand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomeswevegone:quicksand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_sandy_dirt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomeswevegone:sandy_dirt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "biomeswevegone:sandstone_from_bwg_sand"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sand",
+      "has_cracked_sand",
+      "has_quicksand",
+      "has_sandy_dirt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "biomeswevegone:sandstone_from_bwg_sand"
+    ]
+  }
+}

@@ -2,8 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "building",
   "ingredients": [
-    "minecraft:sand",
-    "minecraft:sand",
+    [
+      "minecraft:sand",
+      "biomeswevegone:cracked_sand",
+      "biomeswevegone:quicksand"
+    ],
+    [
+      "minecraft:sand",
+      "biomeswevegone:cracked_sand",
+      "biomeswevegone:quicksand"
+    ],
     "minecraft:dirt",
     "minecraft:dirt"
   ],

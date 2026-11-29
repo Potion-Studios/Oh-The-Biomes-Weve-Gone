@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "#minecraft:sand",
+    "*": "minecraft:gunpowder"
+  },
+  "pattern": [
+    "*#*",
+    "#*#",
+    "*#*"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:tnt"
+  }
+}
