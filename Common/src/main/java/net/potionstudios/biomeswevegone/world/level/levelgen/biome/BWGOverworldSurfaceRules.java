@@ -96,6 +96,18 @@ public class BWGOverworldSurfaceRules {
             PODZOL_DIRT_SURFACE
     ));
 
+    private static final SurfaceRules.RuleSource ASPHODEL_MEADOW = biome(BWGBiomes.ASPHODEL_MEADOW, SurfaceRules.sequence(
+			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
+					SurfaceRules.sequence(
+							makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
+							makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
+					)),
+			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), TUFF_STONE_SURFACE),
+			LUSH_GRASS_LUSH_DIRT_LUSH_DIRT_SURFACE,
+			makeifTrueRule(SurfaceRules.stoneDepthCheck(10, false, CaveSurface.FLOOR), TUFF_STONE_SURFACE),
+			makeifTrueRule(SurfaceRules.stoneDepthCheck(10, false, CaveSurface.CEILING), TUFF_STONE_SURFACE)
+	));
+
     private static final SurfaceRules.RuleSource ATACAMA_OUTBACK = biome(BWGBiomes.ATACAMA_OUTBACK, SurfaceRules.sequence(
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
                     SurfaceRules.sequence(
@@ -125,6 +137,8 @@ public class BWGOverworldSurfaceRules {
             NOISE_COARSE_DIRT,
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PEAT_SURFACE)
     ));
+
+    private static final SurfaceRules.RuleSource BLACK_ICE_BANDS = biome(BWGBiomes.SHATTERED_GLACIER, new BandsRuleSource(SimpleWeightedRandomList.<BlockState>builder().add(BWGBlocks.PACKED_BLACK_ICE.get().defaultBlockState(), 3).add(BWGBlocks.BLACK_ICE.get().defaultBlockState(), 1).build(), UniformInt.of(1, 5), UniformInt.of(20, 40), 1, 10));
 
     private static final SurfaceRules.RuleSource CANADIAN_SHIELD = biome(BWGBiomes.CANADIAN_SHIELD, OVERGROWN_STONE_STONE_SURFACE);
 
@@ -172,6 +186,16 @@ public class BWGOverworldSurfaceRules {
                             )
                     )
             );
+
+    private static final SurfaceRules.RuleSource CYPRESS_WETLANDS = biome(BWGBiomes.CYPRESS_WETLANDS, SurfaceRules.sequence(
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
+                    SurfaceRules.sequence(
+                            makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
+                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
+                    )),
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PODZOL_DIRT_SURFACE),
+            PEAT_SURFACE, MUD_SURFACE
+    ));
 
     private static final SurfaceRules.RuleSource DACITE_RIDGES = biome(BWGBiomes.DACITE_RIDGES, SurfaceRules.sequence(
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
@@ -222,6 +246,16 @@ public class BWGOverworldSurfaceRules {
             PEAT_SURFACE
     ));
 
+    private static final SurfaceRules.RuleSource FIRECRACKER_CHAPARRAL = biome(BWGBiomes.FIRECRACKER_CHAPARRAL, SurfaceRules.sequence(
+			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
+					SurfaceRules.sequence(
+							makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
+							makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
+					)),
+			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), COARSE_DIRT_DIRT_SURFACE),
+			PALISADE_DIRT_DIRT_SURFACE
+	));
+
     private static final SurfaceRules.RuleSource FORGOTTEN_FOREST = biome(BWGBiomes.FORGOTTEN_FOREST, SurfaceRules.sequence(
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
                     SurfaceRules.sequence(
@@ -230,16 +264,6 @@ public class BWGOverworldSurfaceRules {
                     )),
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), NOISE_COARSE_DIRT),
             PEAT_SURFACE
-    ));
-
-    private static final SurfaceRules.RuleSource MAPLE_TAIGA = biome(BWGBiomes.MAPLE_TAIGA, SurfaceRules.sequence(
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
-                    SurfaceRules.sequence(
-                            makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
-                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
-                    )),
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PEAT_SURFACE),
-            PODZOL_DIRT_SURFACE
     ));
 
     private static final SurfaceRules.RuleSource FRAGMENT_JUNGLE = biome(BWGBiomes.FRAGMENT_JUNGLE, SurfaceRules.sequence(
@@ -295,6 +319,16 @@ public class BWGOverworldSurfaceRules {
                     new BetweenRepeatingNoiseRange(Noises.CALCITE, 0.02f, -2f, 2f, STONE, GRAVEL),
                     STONE
             ));
+
+    private static final SurfaceRules.RuleSource MAPLE_TAIGA = biome(BWGBiomes.MAPLE_TAIGA, SurfaceRules.sequence(
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
+                    SurfaceRules.sequence(
+                            makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
+                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
+                    )),
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PEAT_SURFACE),
+            PODZOL_DIRT_SURFACE
+    ));
 
     private static final SurfaceRules.RuleSource MOJAVE_DESERT = makeifTrueRule(BWGBiomes.MOJAVE_DESERT, BWGRuleSources.weightedRuleSource(
             SimpleWeightedRandomList.<SurfaceRules.RuleSource>builder()
@@ -357,17 +391,6 @@ public class BWGOverworldSurfaceRules {
             )
     );
 
-    private static final SurfaceRules.RuleSource RED_ROCK_VALLEY = biome(BWGBiomes.RED_ROCK_VALLEY, SurfaceRules.sequence(
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
-                    SurfaceRules.sequence(
-                            makeifTrueRule(SurfaceRules.ON_FLOOR, BWGBlocks.RED_ROCK_SET.getBase()),
-                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, BWGBlocks.RED_ROCK_SET.getBase())
-                    )),
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), GRASS_DIRT_DIRT_SURFACE),
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.75D), COARSE_DIRT_DIRT_SURFACE),
-            CRACKED_RED_SAND_SURFACE
-    ));
-
     private static final SurfaceRules.RuleSource RED_ROCK_PEAKS = biome(BWGBiomes.RED_ROCK_PEAKS, SurfaceRules.sequence(
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
                     SurfaceRules.sequence(
@@ -377,6 +400,17 @@ public class BWGOverworldSurfaceRules {
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), GRASS_DIRT_DIRT_SURFACE),
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.45D), RED_QUICKSAND_SURFACE),
             RAW_COPPER_SURFACE
+    ));
+
+    private static final SurfaceRules.RuleSource RED_ROCK_VALLEY = biome(BWGBiomes.RED_ROCK_VALLEY, SurfaceRules.sequence(
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
+                    SurfaceRules.sequence(
+                            makeifTrueRule(SurfaceRules.ON_FLOOR, BWGBlocks.RED_ROCK_SET.getBase()),
+                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, BWGBlocks.RED_ROCK_SET.getBase())
+                    )),
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), GRASS_DIRT_DIRT_SURFACE),
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.75D), COARSE_DIRT_DIRT_SURFACE),
+            CRACKED_RED_SAND_SURFACE
     ));
 
     private static final SurfaceRules.RuleSource REDWOOD_THICKET = biome(BWGBiomes.REDWOOD_THICKET,
@@ -422,39 +456,7 @@ public class BWGOverworldSurfaceRules {
             makeifTrueRule(SurfaceRules.stoneDepthCheck(10, false, CaveSurface.CEILING), BWGBlocks.WHITE_DACITE_SET.getBase())
     ));
 
-	private static final SurfaceRules.RuleSource ASPHODEL_MEADOW = biome(BWGBiomes.ASPHODEL_MEADOW, SurfaceRules.sequence(
-			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
-					SurfaceRules.sequence(
-							makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
-							makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
-					)),
-			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), TUFF_STONE_SURFACE),
-			LUSH_GRASS_LUSH_DIRT_LUSH_DIRT_SURFACE,
-			makeifTrueRule(SurfaceRules.stoneDepthCheck(10, false, CaveSurface.FLOOR), TUFF_STONE_SURFACE),
-			makeifTrueRule(SurfaceRules.stoneDepthCheck(10, false, CaveSurface.CEILING), TUFF_STONE_SURFACE)
-	));
-
-    private static final SurfaceRules.RuleSource CYPRESS_WETLANDS = biome(BWGBiomes.CYPRESS_WETLANDS, SurfaceRules.sequence(
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
-                    SurfaceRules.sequence(
-                            makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
-                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
-                    )),
-            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PODZOL_DIRT_SURFACE),
-            PEAT_SURFACE, MUD_SURFACE
-    ));
-
-	private static final SurfaceRules.RuleSource FIRECRACKER_CHAPARRAL = biome(BWGBiomes.FIRECRACKER_CHAPARRAL, SurfaceRules.sequence(
-			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
-					SurfaceRules.sequence(
-							makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
-							makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT)
-					)),
-			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), COARSE_DIRT_DIRT_SURFACE),
-			PALISADE_DIRT_DIRT_SURFACE
-	));
-
-	private static final SurfaceRules.RuleSource TUSCANY_PLAINS = biome(BWGBiomes.TUSCANY_PLAINS, SurfaceRules.sequence(
+    private static final SurfaceRules.RuleSource TUSCANY_PLAINS = biome(BWGBiomes.TUSCANY_PLAINS, SurfaceRules.sequence(
 			makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
 					SurfaceRules.sequence(
 							makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK),
@@ -474,7 +476,6 @@ public class BWGOverworldSurfaceRules {
             PEAT_SURFACE
     ));
 
-    private static final SurfaceRules.RuleSource BLACK_ICE_BANDS = biome(BWGBiomes.SHATTERED_GLACIER, new BandsRuleSource(SimpleWeightedRandomList.<BlockState>builder().add(BWGBlocks.PACKED_BLACK_ICE.get().defaultBlockState(), 3).add(BWGBlocks.BLACK_ICE.get().defaultBlockState(), 1).build(), UniformInt.of(1, 5), UniformInt.of(20, 40), 1, 10));
 //    public static final SurfaceRules.RuleSource BOREALIS_ICE_BANDS = biomeAbovePreliminarySurface(BWGBiomes.ERODED_BOREALIS, new BandsRuleSource(SimpleWeightedRandomList.<BlockState>builder().add(BWGBlocks.PACKED_BOREALIS_ICE.get().defaultBlockState(), 3).add(BWGBlocks.BOREALIS_ICE.get().defaultBlockState(), 1).build(), UniformInt.of(1, 5), UniformInt.of(20, 40), 1, 10));
 
     private static final SurfaceRules.RuleSource WINDSWEPT_SAND_OR_SANDSTONE_CEILING = SurfaceRules.sequence(
@@ -502,8 +503,8 @@ public class BWGOverworldSurfaceRules {
                 BEDROCK_FLOOR,
                 makeifTrueRule(SurfaceRules.abovePreliminarySurface(), SurfaceRules.sequence(
                         ASPEN_BOREAL,
+                        ASPHODEL_MEADOW,
                         ATACAMA_OUTBACK,
-		                ASPHODEL_MEADOW,
                         BAOBAB_SAVANNA,
                         BASALT_BARRERA,
                         BAYOU,
@@ -513,14 +514,16 @@ public class BWGOverworldSurfaceRules {
                         CIKA_WOODS,
                         COCONINO_MEADOW,
                         CONIFEROUS_FOREST,
-                        CYPRESS_MANGROVE,
                         CRIMSON_TUNDRA,
+                        CYPRESS_MANGROVE,
+                        CYPRESS_WETLANDS,
                         DACITE_RIDGES,
                         DACITE_SHORE,
                         DEAD_SEA,
                         EBONY_WOODS,
                         ENCHANTED_TANGLE,
                         ERODED_BOREALIS,
+                        FIRECRACKER_CHAPARRAL,
                         FORGOTTEN_FOREST,
                         FRAGMENT_JUNGLE,
                         FROSTED_CONIFEROUS_FOREST,
@@ -529,25 +532,24 @@ public class BWGOverworldSurfaceRules {
                         IRONWOOD_GOUR,
                         JACARANDA_JUNGLE,
                         LUSH_STACKS,
+                        MAPLE_TAIGA,
                         MOJAVE_DESERT,
                         OVERGROWTH_WOODLANDS,
                         PALE_BOG,
-						PALISADE_GROVE,
+                        PALISADE_GROVE,
                         PUMPKIN_VALLEY,
                         RAINBOW_BEACH,
-                        RED_ROCK_VALLEY,
                         RED_ROCK_PEAKS,
+                        RED_ROCK_VALLEY,
                         REDWOOD_THICKET,
                         RUGGED_BADLANDS,
                         SAKURA_GROVE,
                         //SHATTERED_GLACIER,
                         SIERRA_BADLANDS,
                         SKYRIS_VALE,
-		                TUSCANY_PLAINS,
+                        TUSCANY_PLAINS,
                         WEEPING_WITCH_FOREST,
-                        WINDSWEPT_DESERT,
-                        CYPRESS_WETLANDS,
-		                FIRECRACKER_CHAPARRAL
+                        WINDSWEPT_DESERT
                 ))
         );
     }
