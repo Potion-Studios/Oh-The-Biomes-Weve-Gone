@@ -70,6 +70,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	private static final EntityDataAccessor<Byte> DATA_DYE_ID = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BYTE);
 	private static final EntityDataAccessor<Boolean> BLIZZARD = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 
+	private int hopCooldown = 50;
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
 	@Nullable
 	private UUID persistentAngerTarget;
@@ -252,6 +253,9 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 				default -> event.setAndContinue(IDLE_SIT);
 			};
 
+		if (!this.onGround())
+			return event.setAndContinue(HOP);
+
 		if (event.isMoving())
 			return event.setAndContinue(WALK);
 
@@ -289,8 +293,17 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	@Override
 	public void tick() {
 		super.tick();
-		if (!this.level().isClientSide() && this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
-			this.freezeWaterAround();
+		if (!this.level().isClientSide()) {
+			if (this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
+				this.freezeWaterAround();
+
+			if (this.hopCooldown > 0)
+				this.hopCooldown--;
+			else if (this.onGround() && !this.isOrderedToSit() && !this.isBlizzarding()) {
+				this.getJumpControl().jump();
+				this.hopCooldown = 50 + this.random.nextInt(101);
+			}
+		}
 
 		if (this.level().isClientSide() && isBlizzarding()) {
 			AABB area = this.getBoundingBox().inflate(9.0D);
