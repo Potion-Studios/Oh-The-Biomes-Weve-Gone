@@ -68,6 +68,9 @@ public class RecipeGenerator extends RecipeProvider {
             ShapelessRecipeBuilder.shapeless(itemRegistry, RecipeCategory.TRANSPORTATION, set.chestBoatItem().get()).requires(Tags.Items.CHESTS_WOODEN).requires(set.boatItem().get()).group("chest_boat").unlockedBy("has_boat", has(ItemTags.BOATS)).save(output);
         });
 
+        woodFromLogs(BWGWood.PALO_VERDE_WOOD.get(), BWGWood.PALO_VERDE_LOG.get());
+        woodFromLogs(BWGWood.STRIPPED_PALO_VERDE_WOOD.get(), BWGWood.STRIPPED_PALO_VERDE_LOG.get());
+
         ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.MISC, Items.BIRCH_HANGING_SIGN, 6)
         .define('#', Ingredient.of(BWGWood.STRIPPED_PALO_VERDE_LOG.get(), Items.STRIPPED_BIRCH_LOG))
         .define('X', Items.IRON_CHAIN)
