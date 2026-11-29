@@ -238,6 +238,26 @@ public class ChestLootGenerator implements LootTableSubProvider {
                 lootItemWithCount(Items.EMERALD, 1, 4).setWeight(5),
                 lootItemWithCount(BWGItems.WHITE_PUFFBALL_STEW.get(), 1, 2).setWeight(5));
 
+        createTable(output, "eroded_fort/gravel", 3.0f, 8.0f,
+                lootItem(Items.TRIAL_KEY).setWeight(1),
+                lootItem(Items.GUSTER_POTTERY_SHERD).setWeight(4),
+                lootItem(Items.OMINOUS_TRIAL_KEY).setWeight(1),
+                lootItemWithCount(Items.BONE, 1, 9).setWeight(7),
+                lootItemWithCount(BWGItems.FROST_AMBER_BOTTLE.get(), 1, 4).setWeight(5),
+                lootItem(Items.TOTEM_OF_UNDYING).setWeight(1),
+                lootItemWithCount(Items.EMERALD, 1, 4).setWeight(5),
+                        lootItemWithCount(BWGItems.FROSTED_AMBER_CLUMP.get(), 1, 4).setWeight(4));
+
+        createTable(output, "eroded_fort/barrel", 3.0f, 8.0f,
+                lootItem(Items.SOUL_TORCH).setWeight(7),
+                lootItem(Items.GUSTER_BANNER_PATTERN).setWeight(1),
+                lootItem(Items.STRING).setWeight(5),
+                lootItemWithCount(BWGItems.FROST_AMBER_BOTTLE.get(), 1, 3).setWeight(4),
+                lootItem(Items.BONE),
+                lootItem(Items.AMETHYST_SHARD).setWeight(5),
+                lootItemWithCount(Items.EMERALD, 1, 4).setWeight(5),
+                lootItemWithCount(BWGItems.FROSTED_AMBER_CLUMP.get(), 1, 4).setWeight(6));
+
         createTable(output, "advancement/true_traveler/better_days_music_disc", 1.0f, 1.0f,
                 lootItem(BWGItems.MUSIC_DISC_BETTER_DAYS.get())
         );

@@ -524,6 +524,7 @@ public class TagsGenerator {
             tag(StructureTags.VILLAGE).addTag(BWGStructureTags.VILLAGE);
             tag(BWGStructureTags.BOG_TRIALS).add(BWGStructures.BOG_TRIAL);
             tag(BWGStructureTags.LONELY_CABIN).add(BWGStructures.LONELY_CABIN);
+            tag(BWGStructureTags.ERODED_FORTRESS).add(BWGStructures.ERODED_FORTRESS);
         }
     }
 

@@ -180,6 +180,7 @@ public final class BWGBiomeTags {
         public static final TagKey<Biome> HAS_VILLAGE_PUMPKIN_PATCH = create("has_structure/village_pumpkin_patch");
         public static final TagKey<Biome> HAS_VILLAGE_SWAMP = create("has_structure/village_swamp");
         public static final TagKey<Biome> HAS_LONELY_CABIN = create("has_structure/lonely_cabin");
+        public static final TagKey<Biome> HAS_ERODED_FORTRESS = create("has_structure/eroded_fortress");
     }
 
     private static TagKey<Biome> create(String name) {

@@ -76,6 +76,11 @@ class BWGProcessorRules {
 			createAlwaysTrueRandomBlockMatchTest(Blocks.TUFF_BRICKS, 0.25F, Blocks.POLISHED_TUFF)
 	};
 
+	protected static final ProcessorRule[] SNOW_RANDOM_POWDERED_SNOW = new ProcessorRule[]{
+			createAlwaysTrueRandomBlockMatchTest(Blocks.SNOW_BLOCK, 0.5F, Blocks.SNOW_BLOCK),
+			createAlwaysTrueRandomBlockMatchTest(Blocks.SNOW_BLOCK, 0.25F, Blocks.POWDER_SNOW),
+	};
+
 
 	protected static final ProcessorRule MOSSIFY_10_PERCENT = createAlwaysTrueRandomBlockMatchTest(Blocks.COBBLESTONE, 0.1F, Blocks.MOSSY_COBBLESTONE);
 

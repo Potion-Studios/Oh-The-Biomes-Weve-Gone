@@ -69,6 +69,8 @@ public class LangGenerator extends LanguageProvider {
         add(advancement("adventure.little_house_on_the_prairie.description"), "Find all the Prairie houses");
         add(advancement("adventure.a_lonely_cabin.title"), "A Lonely Cabin");
         add(advancement("adventure.a_lonely_cabin.description"), "Discover a Lonely Cabin");
+        add(advancement("adventure.frozen_ruins.title"), "Frozen Ruins");
+        add(advancement("adventure.frozen_ruins.description"), "Discover an Eroded Fortress");
         add(advancement("adventure.true_traveler.title"), "True Traveler");
         add(advancement("adventure.true_traveler.description"), "Find all the inhabited BWG Villages");
         add(advancement("adventure.forgotten_fae.title"), "Forgotten Fae");

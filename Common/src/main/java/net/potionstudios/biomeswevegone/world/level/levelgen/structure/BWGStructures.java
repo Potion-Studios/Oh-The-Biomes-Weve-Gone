@@ -165,6 +165,16 @@ public class BWGStructures {
             )
     );
 
+    public static final ResourceKey<Structure> ERODED_FORTRESS = register("eroded_fortress", (structureFactoryBootstapContext) ->
+            createJigsaw(
+                    structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_ERODED_FORTRESS), TerrainAdjustment.BEARD_THIN),
+                    structureFactoryBootstapContext.lookup(Registries.TEMPLATE_POOL).getOrThrow(BWGTemplatePools.ERODED_FORTRESS),
+                    1,
+                    ConstantHeight.of(VerticalAnchor.absolute(1)),
+                    Heightmap.Types.WORLD_SURFACE_WG
+            )
+    );
+
     public static final ResourceKey<Structure> LONELY_CABIN = register("lonely_cabin", (structureFactoryBootstapContext) ->
             createJigsaw(
                     structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_LONELY_CABIN), TerrainAdjustment.BEARD_THIN),

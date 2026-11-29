@@ -51,6 +51,10 @@ public class BWGStructureSets {
             ImmutableList.of(StructureSet.entry(structureHolderGetter.getOrThrow(BWGStructures.LONELY_CABIN)))
             , new RandomSpreadStructurePlacement(30, 25, RandomSpreadType.LINEAR, 603905857)));
 
+    private static final ResourceKey<StructureSet> ERODED_FORTRESS = register("eroded_fortress", structureHolderGetter -> new StructureSet(
+            ImmutableList.of(StructureSet.entry(structureHolderGetter.getOrThrow(BWGStructures.ERODED_FORTRESS)))
+            , new RandomSpreadStructurePlacement(50, 35, RandomSpreadType.LINEAR, 403905857)));
+
     private static final ResourceKey<StructureSet> RUGGED_FOSSILS = register("rugged_fossils", structureHolderGetter -> new StructureSet(
             ImmutableList.of(StructureSet.entry(structureHolderGetter.getOrThrow(BWGStructures.RUGGED_FOSSIL), 5))
             , new RandomSpreadStructurePlacement(8, 6, RandomSpreadType.LINEAR, 682594027)));

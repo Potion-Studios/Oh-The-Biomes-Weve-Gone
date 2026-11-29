@@ -98,6 +98,19 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
         Advancement.Builder.advancement()
                 .parent(adventureRoot)
                 .requirements(AdvancementRequirements.Strategy.AND)
+                .addCriterion("eroded_fortress", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(arg.holderOrThrow(BWGStructures.ERODED_FORTRESS))))
+                .display(
+                        BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase(),
+                        translateAble("adventure.frozen_ruins.title"),
+                        translateAble("adventure.frozen_ruins.description"),
+                        BiomesWeveGone.id("textures/item/lush_dirt.png"),
+                        AdvancementType.TASK, true, true, false
+                )
+                .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/frozen_ruins"), existingFileHelper);
+
+        Advancement.Builder.advancement()
+                .parent(adventureRoot)
+                .requirements(AdvancementRequirements.Strategy.AND)
                 .addCriterion("lonely_cabin", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(arg.holderOrThrow(BWGStructures.LONELY_CABIN))))
                 .display(
                         Blocks.CAMPFIRE.asItem().getDefaultInstance(),
