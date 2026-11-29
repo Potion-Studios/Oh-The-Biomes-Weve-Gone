@@ -1,7 +1,17 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_log": {
+    "has_stripped_birch_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stripped_birch_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_stripped_palo_verde_log": {
       "conditions": {
         "items": [
           {
@@ -13,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "biomeswevegone:stripped_palo_verde_wood"
+        "recipe": "biomeswevegone:birch_shelf_from_palo_verde_logs"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +31,13 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_log"
+      "has_stripped_birch_log",
+      "has_stripped_palo_verde_log"
     ]
   ],
   "rewards": {
     "recipes": [
-      "biomeswevegone:stripped_palo_verde_wood"
+      "biomeswevegone:birch_shelf_from_palo_verde_logs"
     ]
   }
 }

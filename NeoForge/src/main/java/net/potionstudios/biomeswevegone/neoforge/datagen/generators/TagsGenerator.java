@@ -107,6 +107,7 @@ public class TagsGenerator {
             tag(BWGBlockTags.PALO_VERDE_LOGS).add(BWGWood.PALO_VERDE_LOG.get(), BWGWood.STRIPPED_PALO_VERDE_LOG.get(), BWGWood.PALO_VERDE_WOOD.get(), BWGWood.STRIPPED_PALO_VERDE_WOOD.get());
             tag(BlockTags.LOGS).addTag(BWGBlockTags.PALO_VERDE_LOGS);
             tag(BlockTags.LOGS_THAT_BURN).addTag(BWGBlockTags.PALO_VERDE_LOGS);
+            tag(BlockTags.BIRCH_LOGS).addTag(BWGBlockTags.PALO_VERDE_LOGS);
 
             BWGWood.WOOD.forEach(blocks -> {
                 if (blocks.get() instanceof FlowerPotBlock)
@@ -186,7 +187,7 @@ public class TagsGenerator {
             tag(BlockTags.MAINTAINS_FARMLAND).add(BWGBlocks.ODDION_CROP.get(), BWGBlocks.ATTACHED_PALE_PUMPKIN_STEM.get(), BWGBlocks.PALE_PUMPKIN_STEM.get());
             tag(BlockTags.MINEABLE_WITH_HOE).add(BWGBlocks.ALLIUM_PETAL_BLOCK.get(), BWGBlocks.PINK_ALLIUM_PETAL_BLOCK.get(), BWGBlocks.WHITE_ALLIUM_PETAL_BLOCK.get(), BWGBlocks.ROSE_PETAL_BLOCK.get());
             tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(BWGBlockTags.BLACK_ICE).addTag(BWGBlockTags.BOREALIS_ICE).addTag(BWGBlockTags.GLOW_BOTTLE);
-            tag(BlockTags.SAND).add(BWGBlocks.SANDY_DIRT.get(), BWGBlocks.CRACKED_SAND.get());
+            tag(BlockTags.SAND).add(BWGBlocks.SANDY_DIRT.get());
             tag(Tags.Blocks.BUDDING_BLOCKS).add(BWGWood.IMBUED_BLUE_ENCHANTED_WOOD.get(), BWGWood.IMBUED_GREEN_ENCHANTED_WOOD.get());
             tag(Tags.Blocks.VILLAGER_JOB_SITES).add(BWGBlocks.FORAGERS_TABLE.get());
             tag(Tags.Blocks.VILLAGER_FARMLANDS).add(BWGBlocks.LUSH_FARMLAND.get(), BWGBlocks.SANDY_FARMLAND.get());
@@ -311,6 +312,7 @@ public class TagsGenerator {
             copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
             copy(Tags.Blocks.STRIPPED_LOGS, Tags.Items.STRIPPED_LOGS);
             copy(Tags.Blocks.STRIPPED_WOODS, Tags.Items.STRIPPED_WOODS);
+            copy(BlockTags.BIRCH_LOGS, ItemTags.BIRCH_LOGS);
             copy(Tags.Blocks.PLAYER_WORKSTATIONS_CRAFTING_TABLES, Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES);
             copy(BlockTags.SAND, ItemTags.SAND);
             copy(BWGBlockTags.ALLIUM_FLOWER_BUSHES, BWGItemTags.ALLIUM_FLOWER_BUSHES);
@@ -345,6 +347,15 @@ public class TagsGenerator {
             });
             copy(Tags.Blocks.SANDSTONE_BLOCKS, Tags.Items.SANDSTONE_BLOCKS);
             copy(Tags.Blocks.SANDS, Tags.Items.SANDS);
+            tag(ItemTags.SMELTS_TO_GLASS).add(
+                    BWGBlocks.CRACKED_RED_SAND.get().asItem(),
+                    BWGBlocks.CRACKED_SAND.get().asItem(),
+                    BWGBlocks.QUICKSAND.get().asItem(),
+                    BWGBlocks.RED_QUICKSAND.get().asItem(),
+                    BWGBlocks.SANDY_DIRT.get().asItem(),
+                    BWGBlocks.WINDSWEPT_SAND_SET.getSand().asItem()
+            );
+
             copy(BWGBlockTags.BLACK_ICE, BWGItemTags.BLACK_ICE);
             copy(BWGBlockTags.BOREALIS_ICE, BWGItemTags.BOREALIS_ICE);
             copy(Tags.Blocks.BUDDING_BLOCKS, Tags.Items.BUDDING_BLOCKS);

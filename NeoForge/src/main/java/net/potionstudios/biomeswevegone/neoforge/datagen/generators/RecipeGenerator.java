@@ -68,14 +68,26 @@ public class RecipeGenerator extends RecipeProvider {
             ShapelessRecipeBuilder.shapeless(itemRegistry, RecipeCategory.TRANSPORTATION, set.chestBoatItem().get()).requires(Tags.Items.CHESTS_WOODEN).requires(set.boatItem().get()).group("chest_boat").unlockedBy("has_boat", has(ItemTags.BOATS)).save(output);
         });
 
-        woodFromLogs(BWGWood.PALO_VERDE_WOOD.get(), BWGWood.PALO_VERDE_LOG.get());
-        woodFromLogs(BWGWood.STRIPPED_PALO_VERDE_WOOD.get(), BWGWood.STRIPPED_PALO_VERDE_LOG.get());
-        ShapelessRecipeBuilder.shapeless(itemRegistry, RecipeCategory.BUILDING_BLOCKS, Items.BIRCH_PLANKS, 4)
-                .requires(BWGItemTags.PALO_VERDE_LOGS)
-                .group("planks")
-                .unlockedBy("has_logs", has(BWGItemTags.PALO_VERDE_LOGS))
-                .save(output, BiomesWeveGone.key(Registries.RECIPE, "birch_planks_from_palo_verde_logs"));
+        ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.MISC, Items.BIRCH_HANGING_SIGN, 6)
+        .define('#', Ingredient.of(BWGWood.STRIPPED_PALO_VERDE_LOG.get(), Items.STRIPPED_BIRCH_LOG))
+        .define('X', Items.IRON_CHAIN)
+        .pattern("X X")
+        .pattern("###")
+        .pattern("###")
+        .group("hanging_sign")
+        .unlockedBy(getHasName(Items.STRIPPED_BIRCH_LOG), has(Items.STRIPPED_BIRCH_LOG))
+        .unlockedBy(getHasName(BWGWood.STRIPPED_PALO_VERDE_LOG.get()), has(BWGWood.STRIPPED_PALO_VERDE_LOG.get()))
+        .save(output, BiomesWeveGone.key(Registries.RECIPE, "birch_hanging_sign_from_palo_verde_logs"));
 
+        ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.MISC, Items.BIRCH_SHELF, 6)
+        .define('#', Ingredient.of(BWGWood.STRIPPED_PALO_VERDE_LOG.get(), Items.STRIPPED_BIRCH_LOG))
+        .pattern("###")
+        .pattern("   ")
+        .pattern("###")
+        .group("shelf")
+        .unlockedBy(getHasName(Items.STRIPPED_BIRCH_LOG), has(Items.STRIPPED_BIRCH_LOG))
+        .unlockedBy(getHasName(BWGWood.STRIPPED_PALO_VERDE_LOG.get()), has(BWGWood.STRIPPED_PALO_VERDE_LOG.get()))
+        .save(output, BiomesWeveGone.key(Registries.RECIPE, "birch_shelf_from_palo_verde_logs"));
 
         BWGSandSet.getSandSets().forEach(set -> {
             generateRecipes(set.getSmoothSandStoneFamily(), FeatureFlagSet.of(FeatureFlags.VANILLA));
@@ -115,6 +127,15 @@ public class RecipeGenerator extends RecipeProvider {
                     .unlockedBy(getHasName(set.getSandstone()), has(set.getSandstone()))
                     .save(output);
         });
+
+        ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.REDSTONE, Items.TNT)
+        .define('#', ItemTags.SAND)
+        .define('*', Items.GUNPOWDER)
+        .pattern("*#*")
+        .pattern("#*#")
+        .pattern("*#*")
+        .unlockedBy(getHasName(Items.GUNPOWDER), has(Items.GUNPOWDER))
+        .save(output, BiomesWeveGone.key(Registries.RECIPE, "tnt_from_bwg_sand"));
 
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(BWGItems.YUCCA_FRUIT.get()), RecipeCategory.FOOD, BWGItems.COOKED_YUCCA_FRUIT.get(), 0.35F, 200)
                 .unlockedBy(getHasName(BWGItems.YUCCA_FRUIT.get()), has(BWGItems.YUCCA_FRUIT.get()))
@@ -375,10 +396,32 @@ public class RecipeGenerator extends RecipeProvider {
                 .unlockedBy(getHasName(BWGBlocks.ROSE_PETAL_BLOCK.get()), has(BWGBlocks.ROSE_PETAL_BLOCK.get()))
                 .save(output, BiomesWeveGone.key(Registries.RECIPE, "red_wool_from_rose_petal_block"));
 
+        ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.BUILDING_BLOCKS, Items.SANDSTONE)
+                .define('#', Ingredient.of(Items.SAND, BWGBlocks.CRACKED_SAND.get(), BWGBlocks.QUICKSAND.get(), BWGBlocks.SANDY_DIRT.get()))
+                .pattern("##")
+                .pattern("##")
+                .unlockedBy(getHasName(Items.SAND), has(Items.SAND))
+                .unlockedBy(getHasName(BWGBlocks.CRACKED_SAND.get()), has(BWGBlocks.CRACKED_SAND.get()))
+                .unlockedBy(getHasName(BWGBlocks.QUICKSAND.get()), has(BWGBlocks.QUICKSAND.get()))
+                .unlockedBy(getHasName(BWGBlocks.SANDY_DIRT.get()), has(BWGBlocks.SANDY_DIRT.get()))
+                .save(output, BiomesWeveGone.key(Registries.RECIPE, "sandstone_from_bwg_sand"));
+
+        ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.BUILDING_BLOCKS, Items.RED_SANDSTONE)
+                .define('#', Ingredient.of(Items.RED_SAND, BWGBlocks.CRACKED_RED_SAND.get(), BWGBlocks.RED_QUICKSAND.get()))
+                .pattern("##")
+                .pattern("##")
+                .unlockedBy(getHasName(Items.RED_SAND), has(Items.RED_SAND))
+                .unlockedBy(getHasName(BWGBlocks.CRACKED_RED_SAND.get()), has(BWGBlocks.CRACKED_RED_SAND.get()))
+                .unlockedBy(getHasName(BWGBlocks.RED_QUICKSAND.get()), has(BWGBlocks.RED_QUICKSAND.get()))
+                .save(output, BiomesWeveGone.key(Registries.RECIPE, "red_sandstone_from_bwg_sand"));
+
         ShapelessRecipeBuilder.shapeless(itemRegistry, RecipeCategory.BUILDING_BLOCKS, BWGBlocks.SANDY_DIRT.get(), 4)
-                .requires(Items.SAND, 2)
+                .requires(Ingredient.of(Items.SAND, BWGBlocks.CRACKED_SAND.get(), BWGBlocks.QUICKSAND.get()))
+                .requires(Ingredient.of(Items.SAND, BWGBlocks.CRACKED_SAND.get(), BWGBlocks.QUICKSAND.get()))
                 .requires(Items.DIRT, 2)
                 .unlockedBy(getHasName(Items.SAND), has(Items.SAND))
+                .unlockedBy(getHasName(BWGBlocks.CRACKED_SAND.get()), has(BWGBlocks.CRACKED_SAND.get()))
+                .unlockedBy(getHasName(BWGBlocks.QUICKSAND.get()), has(BWGBlocks.QUICKSAND.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(itemRegistry, RecipeCategory.DECORATIONS, BWGBlocks.FORAGERS_TABLE.get())

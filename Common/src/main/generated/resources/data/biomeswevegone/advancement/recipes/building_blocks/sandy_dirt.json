@@ -1,6 +1,26 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "has_cracked_sand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomeswevegone:cracked_sand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_quicksand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomeswevegone:quicksand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "has_sand": {
       "conditions": {
         "items": [
@@ -21,7 +41,9 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_sand"
+      "has_sand",
+      "has_cracked_sand",
+      "has_quicksand"
     ]
   ],
   "rewards": {
