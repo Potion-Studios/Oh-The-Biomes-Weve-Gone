@@ -29,7 +29,9 @@ import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWood;
 import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWoodSet;
 import net.potionstudios.biomeswevegone.world.level.levelgen.biome.BWGBiomes;
 import net.potionstudios.biomeswevegone.world.level.levelgen.structure.BWGStructures;
+import net.potionstudios.biomeswevegone.world.timeline.BWGTimelines;
 import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import sereneseasons.init.ModTags;
 
 import java.util.*;
@@ -50,6 +52,7 @@ public class TagsGenerator {
         generator.addProvider(run, new PoiTagGenerator(output, lookupProvider));
         generator.addProvider(run, new DamageTypeTagGenerator(output, lookupProvider));
         generator.addProvider(run, new EnchantmentTagGenerator(output, lookupProvider));
+        generator.addProvider(run, new TimelineTagsGenerator(output, lookupProvider));
     }
 
     private static void sortTagsAlphabeticallyAndRemoveDuplicateTagEntries(Map<?, TagBuilder> tags) {
@@ -394,6 +397,7 @@ public class TagsGenerator {
             tag(ItemTags.EQUIPPABLE_ENCHANTABLE).add(BWGBlocks.CARVED_PALE_PUMPKIN.get().asItem());
             tag(ItemTags.VANISHING_ENCHANTABLE).add(BWGBlocks.CARVED_PALE_PUMPKIN.get().asItem());
             tag(ItemTags.PIGLIN_REPELLENTS).add(BWGItems.SOUL_FRUIT.get());
+            tag(ItemTags.SMELTS_TO_GLASS).add(BWGBlocks.WINDSWEPT_SAND_SET.getSand().asItem(), BWGBlocks.CRACKED_SAND.get().asItem(), BWGBlocks.CRACKED_RED_SAND.get().asItem(), BWGBlocks.QUICKSAND.get().asItem(), BWGBlocks.RED_QUICKSAND.get().asItem());
             tag(ItemTags.MAP_INVISIBILITY_EQUIPMENT).add(BWGBlocks.CARVED_PALE_PUMPKIN.get().asItem());
             tag(ItemTags.GAZE_DISGUISE_EQUIPMENT).add(BWGBlocks.CARVED_PALE_PUMPKIN.get().asItem());
             tag(BWGItemTags.WREATHS).add(BWGItems.WREATH.get(), BWGItems.HOLLY_WREATH.get(), BWGItems.MUSHROOM_WREATH.get(), BWGItems.ODDION_WREATH.get(), BWGItems.PETAL_WREATH.get(), BWGItems.ROSY_WREATH.get(), BWGItems.WINTER_ROSY_WREATH.get());
@@ -588,6 +592,18 @@ public class TagsGenerator {
         @Override
         protected void addTags(HolderLookup.@NotNull Provider provider) {
             tag(BWGEnchantmentTags.PREVENTS_PUMPKIN_WARDENS_SPAWNS_WHEN_MINING).add(Enchantments.SILK_TOUCH);
+        }
+    }
+
+    private static class TimelineTagsGenerator extends TimelineTagsProvider {
+
+        private TimelineTagsGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+            super(output, lookupProvider);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.@NonNull Provider provider) {
+            tag(TimelineTags.UNIVERSAL).add(BWGTimelines.PUMPKIN_WARDEN);
         }
     }
 }
