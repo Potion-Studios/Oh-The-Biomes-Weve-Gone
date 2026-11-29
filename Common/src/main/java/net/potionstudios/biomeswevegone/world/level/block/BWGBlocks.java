@@ -328,8 +328,9 @@ public class BWGBlocks {
     public static final BWGBlockSet PALE_MUD_BRICKS_SET = new BWGBlockSet("pale_mud_bricks", BlockBehaviour.Properties.ofFullCopy(Blocks.MUD_BRICKS));
 
     public static final Supplier<FrostedAmberBlock> FROSTED_AMBER_BLOCK = registerBlockItem("frosted_amber_block", () -> new FrostedAmberBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PACKED_ICE).noOcclusion().isValidSpawn(Blocks::never).isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false)));
-    public static final BWGBlockSet FROSTED_AMBER_BRICKS_SET = new BWGBlockSet("frosted_amber_bricks", "frosted_amber_brick", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(MapColor.ICE).sound(SoundType.GLASS));
-    public static final BWGBlockSet CHISELED_FROSTED_AMBER_BRICKS_SET = new BWGBlockSet("chiseled_frosted_amber_bricks", "chiseled_frosted_amber_brick", BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS).mapColor(MapColor.ICE).sound(SoundType.GLASS));
+    public static final BWGBlockSet FROSTED_AMBER_BRICKS_SET = new BWGBlockSet("frosted_amber_bricks", "frosted_amber_brick", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(MapColor.TERRACOTTA_PURPLE).sound(SoundType.GLASS));
+    public static final BWGBlockSet CHISELED_FROSTED_AMBER_BRICKS_SET = new BWGBlockSet("chiseled_frosted_amber_bricks", "chiseled_frosted_amber_brick", BlockBehaviour.Properties.ofFullCopy(Blocks.CHISELED_STONE_BRICKS).mapColor(MapColor.TERRACOTTA_PURPLE).sound(SoundType.GLASS));
+    public static final Supplier<RotatedPillarBlock> FROSTED_AMBER_PILLAR = registerBlockItem("frosted_amber_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_PURPLE).sound(SoundType.GLASS)));
 
     public static final Supplier<Block> WATER_SILK = registerBlock("water_silk", () -> new WaterlilyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LILY_PAD).noCollission().mapColor(MapColor.COLOR_GREEN)));
 

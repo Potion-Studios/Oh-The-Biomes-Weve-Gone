@@ -167,7 +167,12 @@ public class BWGStructures {
 
     public static final ResourceKey<Structure> ERODED_FORTRESS = register("eroded_fortress", (structureFactoryBootstapContext) ->
             createJigsaw(
-                    structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_ERODED_FORTRESS), TerrainAdjustment.BEARD_THIN),
+                    structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_ERODED_FORTRESS),
+                            Map.of(
+                                    MobCategory.MONSTER,
+                                    new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, SimpleWeightedRandomList.create(new MobSpawnSettings.SpawnerData(EntityType.STRAY, 25, 2, 4)))
+                            ),
+                            TerrainAdjustment.BEARD_THIN),
                     structureFactoryBootstapContext.lookup(Registries.TEMPLATE_POOL).getOrThrow(BWGTemplatePools.ERODED_FORTRESS),
                     1,
                     ConstantHeight.of(VerticalAnchor.absolute(1)),

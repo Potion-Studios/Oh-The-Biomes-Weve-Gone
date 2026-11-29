@@ -589,6 +589,14 @@ public class RecipeGenerator extends RecipeProvider {
                 .unlockedBy("has_tag", has(BWGItemTags.FROSTED_AMBER_BRICKS))
                 .save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.FROSTED_AMBER_PILLAR.get())
+                .define('X', BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase())
+                .pattern("X")
+                .pattern("X")
+                .pattern("X")
+                .unlockedBy(getHasName(BWGBlocks.FROSTED_AMBER_BLOCK.get()), has(BWGBlocks.FROSTED_AMBER_BLOCK.get()))
+                .save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.BLACK_ICE.get(), 8)
                 .define('#', Ingredient.of(Items.ICE, Items.BLUE_ICE))
                 .define('X', Tags.Items.DYES_BLACK)
