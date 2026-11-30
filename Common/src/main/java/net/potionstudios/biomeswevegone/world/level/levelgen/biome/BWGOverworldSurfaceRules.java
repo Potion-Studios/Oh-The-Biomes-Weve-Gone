@@ -72,6 +72,8 @@ public class BWGOverworldSurfaceRules {
     private static final SurfaceRules.RuleSource RED_QUICKSAND_SURFACE = makeifTrueRule(SurfaceRules.noiseCondition(Noises.POWDER_SNOW, 0.45, 0.5), makeifTrueRule(WATER_CHECK, SurfaceRules.sequence(makeifTrueRule(SurfaceRules.ON_FLOOR, makeStateRule(BWGBlocks.RED_QUICKSAND.get())), makeifTrueRule(SurfaceRules.UNDER_FLOOR, makeStateRule(BWGBlocks.RED_QUICKSAND.get())))));
     //private static final SurfaceRules.RuleSource RED_SANDSTONE_SURFACE = SurfaceRules.sequence(makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.RED_SANDSTONE), makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.RED_SANDSTONE));
     private static final SurfaceRules.RuleSource RAW_COPPER_SURFACE = makeifTrueRule(SurfaceRules.noiseCondition(Noises.POWDER_SNOW, 0.45, 0.5), makeifTrueRule(WATER_CHECK, SurfaceRules.sequence(makeifTrueRule(SurfaceRules.ON_FLOOR, makeStateRule(Blocks.RAW_COPPER_BLOCK)), makeifTrueRule(SurfaceRules.UNDER_FLOOR, makeStateRule(Blocks.RAW_COPPER_BLOCK)))));
+    private static final SurfaceRules.RuleSource DEEPSLATE_GOLD_SURFACE = makeifTrueRule(SurfaceRules.noiseCondition(Noises.POWDER_SNOW, 0.45, 0.5), makeifTrueRule(WATER_CHECK, SurfaceRules.sequence(makeifTrueRule(SurfaceRules.ON_FLOOR, makeStateRule(Blocks.DEEPSLATE_GOLD_ORE)), makeifTrueRule(SurfaceRules.UNDER_FLOOR, makeStateRule(Blocks.DEEPSLATE_GOLD_ORE)))));
+    private static final SurfaceRules.RuleSource DEEPSLATE_SURFACE = SurfaceRules.sequence(makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.DEEPSLATE), makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DEEPSLATE));
 
     private static final SurfaceRules.RuleSource ROOTED_DIRT_SURFACE = SurfaceRules.sequence(makeifTrueRule(WATER_CHECK, makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.ROOTED_DIRT)), makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.ROOTED_DIRT));
     private static final SurfaceRules.RuleSource GRASS_DIRT_DIRT_SURFACE = SurfaceRules.sequence(makeifTrueRule(WATER_CHECK, makeifTrueRule(SurfaceRules.ON_FLOOR, Blocks.GRASS_BLOCK)), makeifTrueRule(SurfaceRules.UNDER_FLOOR, Blocks.DIRT));
@@ -138,7 +140,16 @@ public class BWGOverworldSurfaceRules {
             makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(-0.95D), PEAT_SURFACE)
     ));
 
-    private static final SurfaceRules.RuleSource BLACK_ICE_BANDS = biome(BWGBiomes.SHATTERED_GLACIER, new BandsRuleSource(SimpleWeightedRandomList.<BlockState>builder().add(BWGBlocks.PACKED_BLACK_ICE.get().defaultBlockState(), 3).add(BWGBlocks.BLACK_ICE.get().defaultBlockState(), 1).build(), UniformInt.of(1, 5), UniformInt.of(20, 40), 1, 10));
+    private static final SurfaceRules.RuleSource SHATTERED_GLACIER = biome(BWGBiomes.SHATTERED_GLACIER, SurfaceRules.sequence(
+            makeifTrueRule(SurfaceRuleData.surfaceNoiseAbove(1.75D),
+                    SurfaceRules.sequence(
+                            makeifTrueRule(WATER_CHECK, makeifTrueRule(SurfaceRules.ON_FLOOR, BWGBlocks.BLACK_ICE.get())),
+                            makeifTrueRule(SurfaceRules.UNDER_FLOOR, BWGBlocks.PACKED_BLACK_ICE.get())
+                    )),
+            DEEPSLATE_GOLD_SURFACE,
+            DEEPSLATE_SURFACE,
+            PEAT_SURFACE
+    ));
 
     private static final SurfaceRules.RuleSource CANADIAN_SHIELD = biome(BWGBiomes.CANADIAN_SHIELD, OVERGROWN_STONE_STONE_SURFACE);
 
@@ -509,7 +520,7 @@ public class BWGOverworldSurfaceRules {
                         BASALT_BARRERA,
                         BAYOU,
                         BLACK_FOREST,
-                        BLACK_ICE_BANDS,
+                        SHATTERED_GLACIER,
                         CANADIAN_SHIELD,
                         CIKA_WOODS,
                         COCONINO_MEADOW,

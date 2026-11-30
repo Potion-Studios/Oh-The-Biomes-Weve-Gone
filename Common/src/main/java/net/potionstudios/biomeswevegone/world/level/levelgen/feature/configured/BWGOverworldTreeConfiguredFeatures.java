@@ -1250,7 +1250,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_FEATURE1 = Con
                 .leavesProvider(SimpleStateProvider.simple(BWGBlocks.PACKED_BOREALIS_ICE.get()))
                 .logTarget(Set.of(Blocks.OAK_LOG))
                 .leavesTarget(Set.of(Blocks.OAK_LEAVES))
-                .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
+                .growableOn(BlockPredicate.matchesTag(BlockTags.ICE))
                 .maxLogDepth(14)
                 .build()
 );
@@ -1265,7 +1265,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_FEATURE1 = Con
                     .leavesProvider(SimpleStateProvider.simple(BWGBlocks.PACKED_BOREALIS_ICE.get()))
                     .logTarget(Set.of(Blocks.OAK_LOG))
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
-                    .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
+                    .growableOn(BlockPredicate.matchesTag(BlockTags.ICE))
                     .maxLogDepth(14)
                     .build()
     );

@@ -1325,15 +1325,27 @@ class BWGOverworldBiomes {
         BiomeDefaultFeatures.addDefaultSprings(generationSettings);
         BiomeDefaultFeatures.addDefaultOres(generationSettings);
         BiomeDefaultFeatures.addDefaultSoftDisks(generationSettings);
-//        generationSettings.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION, BYGPlacedFeatures.BLACK_ICE_SNOW);
+
+        addRawGeneration(generationSettings, BWGPlacedFeatures.BLACK_ICE_FORMATION);
+
         BiomeDefaultFeatures.addSurfaceFreezing(generationSettings);
+
         BiomeDefaultFeatures.addFerns(generationSettings);
         BiomeDefaultFeatures.addDefaultFlowers(generationSettings);
         BiomeDefaultFeatures.addTaigaGrass(generationSettings);
         BiomeDefaultFeatures.addDefaultMushrooms(generationSettings);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generationSettings);
 
-        addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.BLACK_ICE_FEATURE);
+        addVegetal(generationSettings, BWGOverworldVegationPlacedFeatures.FROSTED_GRASS);
+        BWGOverworldDefaultFeatures.addBlueBerryBush(generationSettings);
+        BWGOverworldDefaultFeatures.addLushBlueBerryBush(generationSettings);
+        BWGOverworldDefaultFeatures.addWinterSucculent(generationSettings);
+        BWGOverworldDefaultFeatures.addWinterCyclamen(generationSettings);
+        BWGOverworldDefaultFeatures.addAbundantFrostedFairySlipper(generationSettings);
+        BWGOverworldDefaultFeatures.addSnowdrops(generationSettings);
+        BWGOverworldDefaultFeatures.addWinterScilla(generationSettings);
+        BWGOverworldDefaultFeatures.addBWGMushrooms(generationSettings);
+
         addVegetal(generationSettings, BWGOverworldVegationPlacedFeatures.WINTER_ROSE);
 
         MobSpawnSettings.Builder spawnSettings = new MobSpawnSettings.Builder();
@@ -1341,7 +1353,7 @@ class BWGOverworldBiomes {
         addSpawn(spawnSettings, EntityType.STRAY, 80, 4, 4);
 
         float temperature = -0.5F;
-        return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(temperature).downfall(1.0F).specialEffects((new BiomeSpecialEffects.Builder()).waterColor(6200521).waterFogColor(6200521).grassColorOverride(15834405).foliageColorOverride(15834405).fogColor(12638463).skyColor(12700876).ambientParticle(new AmbientParticleSettings(ParticleTypes.WHITE_ASH, 0.01428F)).ambientLoopSound(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_LOOP).build()).mobSpawnSettings(spawnSettings.build()).generationSettings(generationSettings.build()).build();
+        return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(temperature).downfall(1.0F).specialEffects((new BiomeSpecialEffects.Builder()).waterColor(6200521).waterFogColor(6200521).grassColorOverride(10075903).foliageColorOverride(11510521).fogColor(12638463).skyColor(12700876).ambientParticle(new AmbientParticleSettings(ParticleTypes.WHITE_ASH, 0.01428F)).ambientLoopSound(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_LOOP).build()).mobSpawnSettings(spawnSettings.build()).generationSettings(generationSettings.build()).build();
     }
 
     protected static Biome firecrackerChaparral(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
@@ -1472,7 +1484,8 @@ class BWGOverworldBiomes {
     protected static Biome erodedBorealis(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
         BiomeGenerationSettings.Builder generationSettings = setupDefaultOverworldGenerationWithoutLava(placedFeatureGetter, carverGetter);
 
-//        addRawGeneration(generationSettings, BWGPlacedFeatures.BOREALIS_ICE_SHARPENED_SPIKE);
+        addRawGeneration(generationSettings, BWGPlacedFeatures.BOREALIS_ICE_FORMATION);
+        addRawGeneration(generationSettings, BWGPlacedFeatures.BOREALIS_ICE_FREEZE_TOP_LAYER);
         BiomeDefaultFeatures.addFerns(generationSettings);
         BiomeDefaultFeatures.addDefaultFlowers(generationSettings);
         BiomeDefaultFeatures.addTaigaGrass(generationSettings);
@@ -1483,7 +1496,7 @@ class BWGOverworldBiomes {
         addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.FROSTED_FIR_TREES);
         addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.SPARSE_BLUE_SPRUCE_TREES);
         addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.HOLLY_TREES);
-        addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.BOREALIS_ICE_FEATURE);
+//        addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.BOREALIS_ICE_FEATURE);
         addVegetal(generationSettings, BWGOverworldVegationPlacedFeatures.FROSTED_GRASS);
         BWGOverworldDefaultFeatures.addBlueBerryBush(generationSettings);
         BWGOverworldDefaultFeatures.addLushBlueBerryBush(generationSettings);

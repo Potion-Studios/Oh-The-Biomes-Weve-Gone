@@ -25,7 +25,8 @@ public class BWGFeatures {
     public static final Supplier<LargePumpkinFeature> LARGE_PUMPKIN = create("large_pumpkin", () -> new LargePumpkinFeature(NoneFeatureConfiguration.CODEC));
     public static final Supplier<MediumPumpkinFeature> MEDIUM_PUMPKIN = create("medium_pumpkin", () -> new MediumPumpkinFeature(NoneFeatureConfiguration.CODEC));
     public static final Supplier<ConfigurableFreezeTopLayer> CONFIGURABLE_FREEZE_TOP_LAYER = create("configurable_freeze_top_layer", () -> new ConfigurableFreezeTopLayer(ConfigurableFreezeTopLayer.Config.CODEC));
-
+    public static final Supplier<BlackIceFormationFeature> BLACK_ICE_FORMATION = create("black_ice_formation", () -> new BlackIceFormationFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<BorealisFormationFeature> BOREALIS_ICE_FORMATION = create("borealis_ice_formation", () -> new BorealisFormationFeature(NoneFeatureConfiguration.CODEC));
 
     private static <C extends FeatureConfiguration, F extends Feature<C>> Supplier<F> create(String id, Supplier<F> supplier) {
         return PlatformHandler.PLATFORM_HANDLER.register(BuiltInRegistries.FEATURE, id, supplier);

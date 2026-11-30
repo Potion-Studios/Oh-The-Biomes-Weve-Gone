@@ -34,7 +34,10 @@
     "water_fog_color": 329011
   },
   "features": [
-    [],
+    [
+      "biomeswevegone:borealis_ice_formation",
+      "biomeswevegone:borealis_ice_freeze_top_layer"
+    ],
     [
       "minecraft:lake_lava_underground"
     ],
@@ -98,7 +101,6 @@
       "biomeswevegone:frosted_fir_trees",
       "biomeswevegone:sparse_blue_spruce_trees",
       "biomeswevegone:holly_trees",
-      "biomeswevegone:borealis_ice_feature",
       "biomeswevegone:frosted_grass",
       "biomeswevegone:blue_berry_bush",
       "biomeswevegone:blue_berry_bush_lush",

@@ -10,8 +10,8 @@
   "effects": {
     "ambient_sound": "minecraft:ambient.soul_sand_valley.loop",
     "fog_color": 12638463,
-    "foliage_color": 15834405,
-    "grass_color": 15834405,
+    "foliage_color": 11510521,
+    "grass_color": 10075903,
     "particle": {
       "options": {
         "type": "minecraft:white_ash"
@@ -23,7 +23,9 @@
     "water_fog_color": 6200521
   },
   "features": [
-    [],
+    [
+      "biomeswevegone:black_ice_formation"
+    ],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
@@ -84,7 +86,15 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "biomeswevegone:black_ice_feature",
+      "biomeswevegone:frosted_grass",
+      "biomeswevegone:blue_berry_bush",
+      "biomeswevegone:blue_berry_bush_lush",
+      "biomeswevegone:winter_succulent",
+      "biomeswevegone:winter_cyclamen",
+      "biomeswevegone:frosted_fairy_slipper_abundant",
+      "biomeswevegone:snowdrops",
+      "biomeswevegone:winter_scilla",
+      "biomeswevegone:mushrooms",
       "biomeswevegone:winter_rose"
     ],
     [

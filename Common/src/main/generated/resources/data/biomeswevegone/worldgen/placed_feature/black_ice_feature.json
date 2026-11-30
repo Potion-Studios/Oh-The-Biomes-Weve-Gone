@@ -1,5 +1,5 @@
 {
-  "feature": "biomeswevegone:borealis_ice_feature",
+  "feature": "biomeswevegone:black_ice_feature",
   "placement": [
     {
       "type": "minecraft:count",
@@ -7,11 +7,11 @@
         "type": "minecraft:weighted_list",
         "distribution": [
           {
-            "data": 6,
+            "data": 3,
             "weight": 3
           },
           {
-            "data": 8,
+            "data": 5,
             "weight": 1
           }
         ]

@@ -39,8 +39,13 @@ import java.util.List;
 
 public class BWGOverworldConfiguredFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_SHARPENED_SPIKE = ConfiguredFeaturesUtil.createConfiguredFeature("borealis_ice_sharpened_spike",
-            BWGFeatures.SHARPENED_ROCK,
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FORMATION = ConfiguredFeaturesUtil.createConfiguredFeature("borealis_ice_formation",
+            BWGFeatures.BOREALIS_ICE_FORMATION,
+            () -> FeatureConfiguration.NONE
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BLACK_ICE_FORMATION = ConfiguredFeaturesUtil.createConfiguredFeature("black_ice_formation",
+            BWGFeatures.BLACK_ICE_FORMATION,
             () -> FeatureConfiguration.NONE
     );
 
