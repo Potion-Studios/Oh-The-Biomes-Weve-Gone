@@ -48,7 +48,7 @@ public abstract class SurfaceSystemMixin implements BandsContext {
 
     @Inject(method = "buildSurface", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/ChunkAccess;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I", ordinal = 1))
     private void injectShatteredGlacierExtension(RandomState randomState, BiomeManager biomeManager, Registry<Biome> biomes, boolean useLegacyRandomSource, WorldGenerationContext context, ChunkAccess chunk, NoiseChunk noiseChunk, SurfaceRules.RuleSource ruleSource, CallbackInfo ci, @Local BlockColumn blockColumn, @Local(ordinal = 4) int m, @Local(ordinal = 5) int n, @Local(ordinal = 6) int o, @Local Holder<Biome> holder) {
-        if (holder.is(BWGBiomes.SHATTERED_GLACIER) || holder.is(BWGBiomes.ERODED_BOREALIS)) {
+        if (holder.is(BWGBiomes.ERODED_BOREALIS)) {
             this.erodedBadlandsExtension(blockColumn, m, n, o, chunk);
         }
     }
@@ -73,7 +73,9 @@ public abstract class SurfaceSystemMixin implements BandsContext {
         });
 
         double scaledNoise = this.surfaceSecondaryNoise.getValue(x * frequency, 0, z * frequency) * noiseScale;
-        int stateIndex = Math.floorMod(y + Math.round(scaledNoise), blockStates.length - 1);
-        return blockStates[stateIndex];
+        int stateIndex = Math.floorMod(
+                y + Math.round(scaledNoise),
+                blockStates.length
+        );        return blockStates[stateIndex];
     }
 }

@@ -1,0 +1,40 @@
+{
+  "parent": "biomeswevegone:biomeswevegone/adventure/root",
+  "criteria": {
+    "eroded_fortress": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "biomeswevegone:eroded_fortress"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "background": "biomeswevegone:textures/item/lush_dirt.png",
+    "description": {
+      "translate": "advancements.biomeswevegone.adventure.frozen_ruins.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "biomeswevegone:frosted_amber_bricks"
+    },
+    "title": {
+      "translate": "advancements.biomeswevegone.adventure.frozen_ruins.title"
+    }
+  },
+  "requirements": [
+    [
+      "eroded_fortress"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

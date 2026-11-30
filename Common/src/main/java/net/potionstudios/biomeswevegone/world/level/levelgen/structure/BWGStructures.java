@@ -92,7 +92,7 @@ public class BWGStructures {
                             new CheckedBlockPlacement(List.of(
                                     Pair.of(BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, BlockStateProvider.simple(Blocks.STONE)),
                                     Pair.of(BlockPredicate.allOf(
-                                                    new RandomChancePredicate(ConstantFloat.of(0.4F)),
+                                                    new RandomChancePredicate(ConstantFloat.of(0.035F)),
                                                     BlockPredicate.anyOf(BWGWorldGenerationUtil.blockMatchesInAllDirections(blockPos -> BlockPredicate.matchesBlocks(blockPos, Blocks.AIR, Blocks.CAVE_AIR)))
                                             ),
                                             new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(Blocks.MOSS_BLOCK.defaultBlockState()).add(Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 2))
@@ -119,7 +119,7 @@ public class BWGStructures {
                                     List.of(
                                             Pair.of(BlockPredicate.ONLY_IN_AIR_OR_WATER_PREDICATE, BlockStateProvider.simple(Blocks.STONE)),
                                             Pair.of(BlockPredicate.allOf(
-                                                            new RandomChancePredicate(ConstantFloat.of(0.4F)),
+                                                            new RandomChancePredicate(ConstantFloat.of(0.035F)),
                                                             BlockPredicate.anyOf(BWGWorldGenerationUtil.blockMatchesInAllDirections(blockPos -> BlockPredicate.matchesBlocks(blockPos, Blocks.AIR, Blocks.CAVE_AIR, Blocks.WATER)))
                                                     ),
                                                     new WeightedStateProvider(SimpleWeightedRandomList.single(Blocks.DRIPSTONE_BLOCK.defaultBlockState()))
@@ -146,7 +146,7 @@ public class BWGStructures {
                             new CheckedBlockPlacement(List.of(
                                     Pair.of(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockStateProvider.simple(BWGBlocks.RED_ROCK_SET.getBase())),
                                     Pair.of(BlockPredicate.allOf(
-                                                    new RandomChancePredicate(ConstantFloat.of(0.4F)),
+                                                    new RandomChancePredicate(ConstantFloat.of(0.035F)),
                                                     BlockPredicate.anyOf(BWGWorldGenerationUtil.blockMatchesInAllDirections(blockPos -> BlockPredicate.matchesBlocks(blockPos, Blocks.AIR, Blocks.CAVE_AIR, Blocks.WATER)))
                                             ),
                                             new WeightedStateProvider(SimpleWeightedRandomList.single(Blocks.ORANGE_TERRACOTTA.defaultBlockState()))
@@ -162,6 +162,31 @@ public class BWGStructures {
                                             .add(BlendingFunction.EaseOutBounce.INSTANCE)
                                             .build()
                             ))
+            )
+    );
+
+    public static final ResourceKey<Structure> ERODED_FORTRESS = register("eroded_fortress", (structureFactoryBootstapContext) ->
+            createJigsaw(
+                    structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_ERODED_FORTRESS),
+                            Map.of(
+                                    MobCategory.MONSTER,
+                                    new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, SimpleWeightedRandomList.create(new MobSpawnSettings.SpawnerData(EntityType.STRAY, 25, 2, 4)))
+                            ),
+                            TerrainAdjustment.BEARD_THIN),
+                    structureFactoryBootstapContext.lookup(Registries.TEMPLATE_POOL).getOrThrow(BWGTemplatePools.ERODED_FORTRESS),
+                    1,
+                    ConstantHeight.of(VerticalAnchor.absolute(1)),
+                    Heightmap.Types.WORLD_SURFACE_WG
+            )
+    );
+
+    public static final ResourceKey<Structure> LONELY_CABIN = register("lonely_cabin", (structureFactoryBootstapContext) ->
+            createJigsaw(
+                    structure(structureFactoryBootstapContext.lookup(Registries.BIOME).getOrThrow(BWGBiomeTags.StructureHasTags.HAS_LONELY_CABIN), TerrainAdjustment.BEARD_THIN),
+                    structureFactoryBootstapContext.lookup(Registries.TEMPLATE_POOL).getOrThrow(BWGTemplatePools.LONELY_CABIN),
+                    1,
+                    ConstantHeight.of(VerticalAnchor.absolute(1)),
+                    Heightmap.Types.WORLD_SURFACE_WG
             )
     );
 
