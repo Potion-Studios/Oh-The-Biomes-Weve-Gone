@@ -229,7 +229,8 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-		controllers.add(new AnimationController<GeoAnimatable>(this, "controller", 4, this::predicate));
+		controllers.add(new AnimationController<GeoAnimatable>(this, "controller", 0, this::predicate)
+				.triggerableAnim("idle1", IDLE_1));
 	}
 
 	@Override
@@ -246,12 +247,13 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		boolean finished = controller.hasAnimationFinished() || currentAnimation == null;
 
 		if (this.isOrderedToSit())
-         if (finished || (!currentAnimation.equals(SIT_IDLE_1) && !currentAnimation.equals(SIT_IDLE_2) && !currentAnimation.equals(SIT_IDLE_3)))
-			return switch (getRandom().nextInt(25)) {
-				case 1, 2, 3, 4, 5 -> event.setAndContinue(SIT_IDLE_3);
-				case 11, 12, 13, 14, 15 -> event.setAndContinue(SIT_IDLE_2);
-				default -> event.setAndContinue(SIT_IDLE_1);
-			};
+		     if (finished || (!currentAnimation.equals(SIT_IDLE_1) && !currentAnimation.equals(SIT_IDLE_2) && !currentAnimation.equals(SIT_IDLE_3)))
+				return switch (getRandom().nextInt(25)) {
+					case 1, 2, 3, 4, 5 -> event.setAndContinue(SIT_IDLE_3);
+					case 11, 12, 13, 14, 15 -> event.setAndContinue(SIT_IDLE_2);
+					default -> event.setAndContinue(SIT_IDLE_1);
+				};
+			else return PlayState.CONTINUE;
 
 		if (!this.onGround())
 			return event.setAndContinue(HOP);
@@ -343,6 +345,13 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	@Override
 	public boolean isAlliedTo(@NotNull Entity entity) {
 		return entity instanceof Bizzar || super.isAlliedTo(entity);
+	}
+
+	@Override
+	public void setOrderedToSit(boolean orderedToSit) {
+		super.setOrderedToSit(orderedToSit);
+		if (!orderedToSit)
+			triggerAnim("controller", "idle1");
 	}
 
 	private static class BizzarBlizzardGoal extends Goal {
