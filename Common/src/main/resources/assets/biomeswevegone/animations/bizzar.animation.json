@@ -1,7 +1,7 @@
 {
 	"format_version": "1.8.0",
 	"animations": {
-		"snow.model.walk": {
+		"hop": {
 			"loop": true,
 			"animation_length": 1.0417,
 			"bones": {
@@ -199,7 +199,7 @@
 				}
 			}
 		},
-		"snow.model.walk2": {
+		"walk": {
 			"loop": true,
 			"animation_length": 1.0417,
 			"bones": {
@@ -388,7 +388,7 @@
 				}
 			}
 		},
-		"snow.model.idle_stand": {
+		"idle1": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -571,7 +571,7 @@
 				}
 			}
 		},
-		"snow.model.idle_stand2": {
+		"idle2": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -835,7 +835,7 @@
 				}
 			}
 		},
-		"snow.model.idle_stand3": {
+		"idle3": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -1078,7 +1078,7 @@
 				}
 			}
 		},
-		"snow.model.idle_stand4": {
+		"idle4": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -1267,7 +1267,7 @@
 				}
 			}
 		},
-		"snow.model.idle_stand5": {
+		"idle5": {
 			"loop": true,
 			"animation_length": 2.4,
 			"bones": {
@@ -1573,7 +1573,7 @@
 				}
 			}
 		},
-		"snow.model.idle_stand6": {
+		"idle6": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -1835,7 +1835,7 @@
 				}
 			}
 		},
-		"snow.model.summon": {
+		"summon": {
 			"animation_length": 2,
 			"bones": {
 				"head": {
@@ -2042,7 +2042,7 @@
 				}
 			}
 		},
-		"snow.model.twirl_transin": {
+		"twirl_transin": {
 			"animation_length": 0.4167,
 			"bones": {
 				"head": {
@@ -2139,7 +2139,7 @@
 				}
 			}
 		},
-		"snow.model.twirl": {
+		"twirl": {
 			"loop": true,
 			"animation_length": 1.4423,
 			"bones": {
@@ -2470,7 +2470,7 @@
 				}
 			}
 		},
-		"snow.model.idle_sit": {
+		"sit_idle1": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -2674,7 +2674,7 @@
 				}
 			}
 		},
-		"snow.model.idle_sit2": {
+		"sit_idle2": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
@@ -2913,7 +2913,7 @@
 				}
 			}
 		},
-		"snow.model.idle_sit3": {
+		"sit_idle3": {
 			"loop": true,
 			"animation_length": 2,
 			"bones": {

@@ -54,18 +54,18 @@ import java.util.UUID;
 public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	private final AnimatableInstanceCache animatableInstanceCache = GeckoLibUtil.createInstanceCache(this);
 
-	private static final RawAnimation IDLE_SIT = RawAnimation.begin().thenPlay("snow.model.idle_sit");
-	private static final RawAnimation IDLE_SIT2 = RawAnimation.begin().thenPlay("snow.model.idle_sit2");
-	private static final RawAnimation IDLE_SIT3 = RawAnimation.begin().thenPlay("snow.model.idle_sit3");
-	private static final RawAnimation IDLE_STAND = RawAnimation.begin().thenPlay("snow.model.idle_stand");
-	private static final RawAnimation IDLE_STAND2 = RawAnimation.begin().thenPlay("snow.model.idle_stand2");
-	private static final RawAnimation IDLE_STAND3 = RawAnimation.begin().thenPlay("snow.model.idle_stand3");
-	private static final RawAnimation IDLE_STAND4 = RawAnimation.begin().thenPlay("snow.model.idle_stand4");
-	private static final RawAnimation IDLE_STAND5 = RawAnimation.begin().thenPlay("snow.model.idle_stand5");
-	private static final RawAnimation IDLE_STAND6 = RawAnimation.begin().thenPlay("snow.model.idle_stand6");
-	private static final RawAnimation HOP = RawAnimation.begin().thenPlay("snow.model.walk");
-	private static final RawAnimation WALK = RawAnimation.begin().thenPlay("snow.model.walk2");
-	private static final RawAnimation TWIRL = RawAnimation.begin().thenPlay("snow.model.twirl_transin").thenLoop("snow.model.twirl");
+	private static final RawAnimation SIT_IDLE_1 = RawAnimation.begin().thenLoop("sit_idle1");
+	private static final RawAnimation SIT_IDLE_2 = RawAnimation.begin().thenLoop("sit_idle2");
+	private static final RawAnimation SIT_IDLE_3 = RawAnimation.begin().thenLoop("sit_idle3");
+	private static final RawAnimation IDLE_1 = RawAnimation.begin().then("idle1", Animation.LoopType.PLAY_ONCE);
+	private static final RawAnimation IDLE_2 = RawAnimation.begin().then("idle2", Animation.LoopType.PLAY_ONCE);
+	private static final RawAnimation IDLE_3 = RawAnimation.begin().then("idle3", Animation.LoopType.PLAY_ONCE);
+	private static final RawAnimation IDLE_4 = RawAnimation.begin().then("idle4", Animation.LoopType.PLAY_ONCE);
+	private static final RawAnimation IDLE_5 = RawAnimation.begin().then("idle5", Animation.LoopType.PLAY_ONCE);
+	private static final RawAnimation IDLE_6 = RawAnimation.begin().then("idle6", Animation.LoopType.PLAY_ONCE);
+	private static final RawAnimation HOP = RawAnimation.begin().thenPlay("hop");
+	private static final RawAnimation WALK = RawAnimation.begin().thenPlay("walk");
+	private static final RawAnimation TWIRL = RawAnimation.begin().thenPlay("twirl_transin").thenLoop("twirl");
 
 	private static final EntityDataAccessor<Byte> DATA_DYE_ID = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BYTE);
 	private static final EntityDataAccessor<Boolean> BLIZZARD = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
@@ -246,11 +246,11 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		boolean finished = controller.hasAnimationFinished() || currentAnimation == null;
 
 		if (this.isOrderedToSit())
-         if (finished || (!currentAnimation.equals(IDLE_SIT) && !currentAnimation.equals(IDLE_SIT2) && !currentAnimation.equals(IDLE_SIT3)))
+         if (finished || (!currentAnimation.equals(SIT_IDLE_1) && !currentAnimation.equals(SIT_IDLE_2) && !currentAnimation.equals(SIT_IDLE_3)))
 			return switch (getRandom().nextInt(25)) {
-				case 1, 2, 3, 4, 5 -> event.setAndContinue(IDLE_SIT3);
-				case 11, 12, 13, 14, 15 -> event.setAndContinue(IDLE_SIT2);
-				default -> event.setAndContinue(IDLE_SIT);
+				case 1, 2, 3, 4, 5 -> event.setAndContinue(SIT_IDLE_3);
+				case 11, 12, 13, 14, 15 -> event.setAndContinue(SIT_IDLE_2);
+				default -> event.setAndContinue(SIT_IDLE_1);
 			};
 
 		if (!this.onGround())
@@ -259,14 +259,14 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		if (event.isMoving())
 			return event.setAndContinue(WALK);
 
-		if (finished || (!currentAnimation.equals(IDLE_STAND) && !currentAnimation.equals(IDLE_STAND2) && !currentAnimation.equals(IDLE_STAND3) && !currentAnimation.equals(IDLE_STAND4) && !currentAnimation.equals(IDLE_STAND5) && !currentAnimation.equals(IDLE_STAND6)))
+		if (finished || (!currentAnimation.equals(IDLE_1) && !currentAnimation.equals(IDLE_2) && !currentAnimation.equals(IDLE_3) && !currentAnimation.equals(IDLE_4) && !currentAnimation.equals(IDLE_5) && !currentAnimation.equals(IDLE_6)))
 			return switch (getRandom().nextInt(50)) {
-				case 0 -> event.setAndContinue(IDLE_STAND6);
-				case 1, 2, 3, 4, 5 -> event.setAndContinue(IDLE_STAND5);
-				case 6, 7, 8, 9, 10 -> event.setAndContinue(IDLE_STAND4);
-				case 11, 12, 13, 14, 15 -> event.setAndContinue(IDLE_STAND3);
-				case 16, 17, 18, 19, 20 -> event.setAndContinue(IDLE_STAND2);
-				default -> event.setAndContinue(IDLE_STAND);
+				case 0 -> event.setAndContinue(IDLE_6);
+				case 1, 2, 3, 4, 5 -> event.setAndContinue(IDLE_5);
+				case 6, 7, 8, 9, 10 -> event.setAndContinue(IDLE_4);
+				case 11, 12, 13, 14, 15 -> event.setAndContinue(IDLE_3);
+				case 16, 17, 18, 19, 20 -> event.setAndContinue(IDLE_2);
+				default -> event.setAndContinue(IDLE_1);
 			};
 
 		return PlayState.CONTINUE;
