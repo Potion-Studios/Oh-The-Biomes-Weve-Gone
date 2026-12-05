@@ -74,7 +74,7 @@ class BWGOverworldBiomes {
         addVegetal(generationSettings, BWGOverworldTreePlacedFeatures.GIANT_ALLIUMS);
 
         MobSpawnSettings.Builder spawnSettings = new MobSpawnSettings.Builder();
-        addSpawn(spawnSettings, BWGEntityType.ODDION.get(), 18, 2, 8);
+        addSpawn(spawnSettings, BWGEntityType.ODDION.get(), 18, 4, 8);
         BiomeDefaultFeatures.plainsSpawns(spawnSettings);
 
         float temperature = 0.8F;

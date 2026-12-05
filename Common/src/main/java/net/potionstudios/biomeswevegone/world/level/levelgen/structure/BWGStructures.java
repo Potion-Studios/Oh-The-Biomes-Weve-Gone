@@ -99,7 +99,7 @@ public class BWGStructures {
                                     )
                             )),
                             new ArchConfig.ArchGeneratorConfig(8, 8,
-                                    SimpleWeightedRandomList.single(new ArchConfig.GenerationConfig(UniformInt.of(10, 30), UniformFloat.of(0.05F, 0.1F))),
+                                    SimpleWeightedRandomList.single(new ArchConfig.GenerationConfig(UniformInt.of(10, 30), UniformFloat.of(0.09F, 0.2F))),
                                     SimpleWeightedRandomList.<BlendingFunction>builder()
                                             .add(BlendingFunction.EaseOutCubic.INSTANCE)
                                             .add(BlendingFunction.EaseInCirc.INSTANCE)
