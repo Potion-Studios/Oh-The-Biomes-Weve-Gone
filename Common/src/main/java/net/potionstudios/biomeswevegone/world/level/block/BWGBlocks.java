@@ -80,6 +80,8 @@ public class BWGBlocks {
     public static final Supplier<DirtPathBlock> PALISADE_DIRT_PATH = registerBlockItem("palisade_dirt_path", () -> new BWGDirtPathBlock(PALISADE_DIRT));
     public static final Supplier<HangingLeavesBlock> HANGING_PALISADE_LEAVES = registerBlockItem("hanging_palisade_leaves", () -> new HangingLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_WHITE).noCollission()));
 
+    public static final Supplier<BirdNestBlock> BIRD_NEST = registerBlockItem("bird_nest", () -> new BirdNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+
     public static final BWGSandSet BLACK_SAND_SET = new BWGSandSet("black", 5197647);
     public static final BWGSandSet WHITE_SAND_SET = new BWGSandSet("white", 15395562);
     public static final BWGSandSet BLUE_SAND_SET = new BWGSandSet("blue", 13559021);

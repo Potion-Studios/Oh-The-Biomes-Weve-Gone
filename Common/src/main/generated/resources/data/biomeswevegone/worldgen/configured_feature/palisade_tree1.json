@@ -65,6 +65,42 @@
         "exclusion_radius_y": 1,
         "probability": 0.3,
         "required_empty_blocks": 2
+      },
+      {
+        "type": "ohthetreesyoullgrow:attached_to_fruit_leaves",
+        "block_provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "biomeswevegone:hanging_palisade_leaves"
+          }
+        },
+        "directions": [
+          "down"
+        ],
+        "exclusion_radius_xz": 0,
+        "exclusion_radius_y": 0,
+        "leaves_block": "biomeswevegone:palisade_leaves",
+        "probability": 0.5,
+        "required_empty_blocks": 2
+      },
+      {
+        "type": "ohthetreesyoullgrow:attached_to_logs",
+        "block_provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "biomeswevegone:bird_nest",
+            "Properties": {
+              "sheared": "false"
+            }
+          }
+        },
+        "directions": [
+          "up"
+        ],
+        "exclusion_radius_xz": 0,
+        "exclusion_radius_y": 0,
+        "probability": 0.05,
+        "required_empty_blocks": 1
       }
     ],
     "height": {

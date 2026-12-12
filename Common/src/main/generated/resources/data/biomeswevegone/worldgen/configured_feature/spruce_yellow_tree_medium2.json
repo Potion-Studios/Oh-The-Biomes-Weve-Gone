@@ -13,7 +13,27 @@
       "type": "minecraft:true"
     },
     "canopy_location": "biomeswevegone:features/trees/spruce/spruce_tree_medium_canopy2",
-    "decorators": [],
+    "decorators": [
+      {
+        "type": "ohthetreesyoullgrow:attached_to_logs",
+        "block_provider": {
+          "type": "minecraft:simple_state_provider",
+          "state": {
+            "Name": "biomeswevegone:bird_nest",
+            "Properties": {
+              "sheared": "false"
+            }
+          }
+        },
+        "directions": [
+          "up"
+        ],
+        "exclusion_radius_xz": 0,
+        "exclusion_radius_y": 0,
+        "probability": 0.05,
+        "required_empty_blocks": 1
+      }
+    ],
     "height": {
       "type": "minecraft:biased_to_bottom",
       "max_inclusive": 15,

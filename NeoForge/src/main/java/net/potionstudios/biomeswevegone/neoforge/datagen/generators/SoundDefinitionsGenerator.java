@@ -29,6 +29,14 @@ public class SoundDefinitionsGenerator extends SoundDefinitionsProvider {
         add(BWGSounds.ODDION_DEATH, definition().with(sound(BiomesWeveGone.id("entity/oddion/oddion_death"))).subtitle(subtitle("entity.oddion_death")));
         add(BWGSounds.ODDION_HAPPY, definition().with(sound(BiomesWeveGone.id("entity/oddion/oddion_happy"))).subtitle(subtitle("entity.oddion_happy")));
         add(BWGSounds.SOUL_FRUIT_WAIL, definition().with(sound(BiomesWeveGone.id("block/soul_fruit_wail"))).subtitle(subtitle("block.soul_fruit_wail")));
+
+        add(BWGSounds.BIRD_AMBIENT, definition().with(sound(BiomesWeveGone.id("block/bird_ambient"))).subtitle(subtitle("block.bird_ambient")));
+        add(BWGSounds.BIRD_AMBIENT2, definition().with(sound(BiomesWeveGone.id("block/bird_ambient2"))).subtitle(subtitle("block.bird_ambient")));
+        add(BWGSounds.BIRD_AMBIENT3, definition().with(sound(BiomesWeveGone.id("block/bird_ambient3"))).subtitle(subtitle("block.bird_ambient")));
+        add(BWGSounds.BIRD_AMBIENT4, definition().with(sound(BiomesWeveGone.id("block/bird_ambient4"))).subtitle(subtitle("block.bird_ambient")));
+        add(BWGSounds.BIRD_AMBIENT5, definition().with(sound(BiomesWeveGone.id("block/bird_ambient5"))).subtitle(subtitle("block.bird_ambient")));
+        add(BWGSounds.BIRD_AMBIENT6, definition().with(sound(BiomesWeveGone.id("block/bird_ambient6"))).subtitle(subtitle("block.bird_ambient")));
+
         add(BWGSounds.MUSIC_DISC_PIXIE_CLUB.get().value(), definition().with(sound(BiomesWeveGone.id("music/disc/pixie_club")).stream(true)));
         add(BWGSounds.MUSIC_DISC_BETTER_DAYS.get().value(), definition().with(sound(BiomesWeveGone.id("music/disc/better_days")).stream(true)));
         add(BWGSounds.MUSIC_BIOME_PALE_BOG.get().value(), definition().with(sound(BiomesWeveGone.id("music/overworld/pale_bog"))));

@@ -31,6 +31,7 @@ import net.potionstudios.biomeswevegone.BiomesWeveGone;
 import net.potionstudios.biomeswevegone.world.level.block.BWGBlocks;
 import net.potionstudios.biomeswevegone.world.level.block.plants.bush.BWGBerryBush;
 import net.potionstudios.biomeswevegone.world.level.levelgen.feature.BWGFeatures;
+import net.potionstudios.biomeswevegone.world.level.levelgen.feature.HydrangeaBushFeature;
 import net.potionstudios.biomeswevegone.world.level.levelgen.feature.placed.PlacedFeaturesUtil;
 
 import java.util.List;
@@ -158,14 +159,17 @@ public class BWGOverworldVegetationConfiguredFeatures {
                     configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), JACARANDA_BUSH, FLOWERING_JACARANDA_BUSH, INDIGO_JACARANDA_BUSH, FLOWERING_INDIGO_JACARANDA_BUSH)
     );
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_BUSH_CONFIGURED = ConfiguredFeaturesUtil.createConfiguredFeature("hydrangea_bush_tall_taller", BWGFeatures.HYDRANGEA_BUSH_FEATURE, () -> HydrangeaBushFeature.Config.INSTANCE);
+
     public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_BUSH = createFlowerConfiguredFeature("hydrangea_bush", BWGBlocks.HYDRANGEA_BUSH);
     public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_HEDGE = createFlowerConfiguredFeature("hydrangea_hedge", BWGBlocks.HYDRANGEA_HEDGE);
     public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUB = createPatchConfiguredFeature("shrub", BWGBlocks.SHRUB, 4);
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEAS = ConfiguredFeaturesUtil.createConfiguredFeature("hydrangeas",
             Feature.RANDOM_SELECTOR,
-            (configuredFeatureBootstrapContext) -> ConfiguredFeaturesUtil.createRandomWeightedConfiguredFeature(configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), HYDRANGEA_BUSH, HYDRANGEA_HEDGE)
+            (configuredFeatureBootstrapContext) -> ConfiguredFeaturesUtil.createRandomWeightedConfiguredFeature(configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), HYDRANGEA_BUSH, HYDRANGEA_HEDGE, HYDRANGEA_BUSH_CONFIGURED)
     );
+
 
     public static final ResourceKey<ConfiguredFeature<? ,?>> GREEN_MUSHROOM = createFlowerConfiguredFeature("green_mushroom", BWGBlocks.GREEN_MUSHROOM);
     public static final ResourceKey<ConfiguredFeature<?, ?>> WEEPING_MILKCAP = createFlowerConfiguredFeature("weeping_milkcap", BWGBlocks.WEEPING_MILKCAP);

@@ -82,9 +82,11 @@ public class BWGOverworldTreeConfiguredFeatures {
     public static final Supplier<AttachedToLogsDecorator> SHELF_FUNGI = () -> new AttachedToLogsDecorator(0.3F, 0, 1, SimpleStateProvider.simple(BWGBlocks.SHELF_FUNGI.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
     public static final Supplier<AttachedToLogsDecorator> FIR_BRANCH = () -> new AttachedToLogsDecorator(0.55F, 0, 1, SimpleStateProvider.simple(BWGBlocks.FIR_BRANCH.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
     public static final Supplier<AttachedToLogsDecorator> FROSTED_FIR_BRANCH = () -> new AttachedToLogsDecorator(0.55F, 0, 1, SimpleStateProvider.simple(BWGBlocks.FROSTED_FIR_BRANCH.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
+    public static final Supplier<AttachedToLogsDecorator> BIRD_NEST = () -> new AttachedToLogsDecorator(0.05F, 0, 0, SimpleStateProvider.simple(BWGBlocks.BIRD_NEST.get()), 1, List.of(Direction.UP));
 
     private static final Supplier<AttachedToLeavesDecorator> FIR_CONE = () -> new AttachedToFruitLeavesDecorator(0.2F, 2, 0, BWGWood.FIR.leaves(), SimpleStateProvider.simple(BWGWood.FIR_CONE.get().defaultBlockState().setValue(BWGConeBlock.HANGING, true)), 2, List.of(Direction.DOWN));
     private static final Supplier<AttachedToLeavesDecorator> FROSTED_FIR_CONE = () -> new AttachedToFruitLeavesDecorator(0.2F, 2, 0, BWGWood.FROSTED_FIR.leaves(), SimpleStateProvider.simple(BWGWood.FROSTED_FIR_CONE.get().defaultBlockState().setValue(BWGConeBlock.HANGING, true)), 2, List.of(Direction.DOWN));
+    private static final Supplier<AttachedToLeavesDecorator> HANGING_PALISADE_LEAVES = () -> new AttachedToFruitLeavesDecorator(0.5F, 0, 0, BWGWood.PALISADE_LEAVES.get(), SimpleStateProvider.simple(BWGBlocks.HANGING_PALISADE_LEAVES.get().defaultBlockState()), 2, List.of(Direction.DOWN));
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_TREE1 = ConfiguredFeaturesUtil.createConfiguredFeature("ancient_tree1",
             TYGFeatures.TREE_FROM_NBT_V1,
@@ -98,7 +100,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.DARK_OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -114,7 +116,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ANCIENT_TREE3 = ConfiguredFeaturesUtil.createConfiguredFeature("ancient_tree3",
@@ -129,7 +131,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -174,7 +176,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(4)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE2 = ConfiguredFeaturesUtil.createConfiguredFeature("aspen_tree2",
@@ -189,7 +191,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(8)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE3 = ConfiguredFeaturesUtil.createConfiguredFeature("aspen_tree3",
@@ -204,7 +206,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(4)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE4 = ConfiguredFeaturesUtil.createConfiguredFeature("aspen_tree4",
@@ -219,7 +221,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(4)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> ASPEN_TREE5 = ConfiguredFeaturesUtil.createConfiguredFeature("aspen_tree5",
@@ -234,7 +236,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(4)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -310,7 +312,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -326,7 +328,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -342,7 +344,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -358,7 +360,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -374,7 +376,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_BIRCH_TREE2 = ConfiguredFeaturesUtil.createConfiguredFeature("brown_birch_tree2",
@@ -403,7 +405,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BROWN_BIRCH_TREE4 = ConfiguredFeaturesUtil.createConfiguredFeature("brown_birch_tree4",
@@ -433,7 +435,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIRCH_ORANGE_TREE2 = ConfiguredFeaturesUtil.createConfiguredFeature("orange_birch_tree2",
@@ -476,7 +478,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -506,7 +508,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_BIRCH_TREE3 = ConfiguredFeaturesUtil.createConfiguredFeature("red_birch_tree3",
@@ -521,7 +523,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> RED_BIRCH_TREE4 = ConfiguredFeaturesUtil.createConfiguredFeature("red_birch_tree4",
@@ -551,7 +553,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_BIRCH_TREE2 = ConfiguredFeaturesUtil.createConfiguredFeature("yellow_birch_tree2",
@@ -580,7 +582,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_BIRCH_TREE4 = ConfiguredFeaturesUtil.createConfiguredFeature("yellow_birch_tree4",
@@ -897,6 +899,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(14)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CIKA_TREE2 = ConfiguredFeaturesUtil.createConfiguredFeature("cika_tree2",
@@ -911,6 +914,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(12)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> CIKA_TREE3 = ConfiguredFeaturesUtil.createConfiguredFeature("cika_tree3",
@@ -925,6 +929,7 @@ public class BWGOverworldTreeConfiguredFeatures {
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(14)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -1389,7 +1394,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get()))
+                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -1407,7 +1412,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get()))
+                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -1425,7 +1430,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get()))
+                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -1443,7 +1448,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get()))
+                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -1461,7 +1466,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get()))
+                    .treeDecorators(ImmutableList.of(WITCH_HAZEL_BLOSSOM.get(), WITCH_HAZEL_BRANCH.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -2625,7 +2630,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -2641,7 +2646,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -2657,7 +2662,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -2673,7 +2678,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -2689,7 +2694,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -2705,7 +2710,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -3160,7 +3165,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(BWGWood.PALISADE_LEAVES.get().defaultBlockState().getBlock()))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get(), HANGING_PALISADE_LEAVES.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -3180,7 +3185,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(BWGWood.PALISADE_LEAVES.get().defaultBlockState().getBlock()))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get(), HANGING_PALISADE_LEAVES.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -3200,7 +3205,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(BWGWood.PALISADE_LEAVES.get().defaultBlockState().getBlock()))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get(), HANGING_PALISADE_LEAVES.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -3220,7 +3225,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(BWGWood.PALISADE_LEAVES.get().defaultBlockState().getBlock()))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(VETAL_FRUIT.get(), SHELF_FUNGI.get(), HANGING_PALISADE_LEAVES.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -3236,6 +3241,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3251,6 +3257,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3266,6 +3273,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3281,6 +3289,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3380,6 +3389,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3395,6 +3405,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3410,6 +3421,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3626,6 +3638,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3641,6 +3654,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3656,6 +3670,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3686,6 +3701,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3701,6 +3717,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3731,6 +3748,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3746,6 +3764,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3762,6 +3781,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3777,6 +3797,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3837,6 +3858,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3852,6 +3874,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3867,6 +3890,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3882,6 +3906,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3973,6 +3998,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -3988,6 +4014,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -4018,6 +4045,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -4154,6 +4182,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -4259,6 +4288,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -4274,6 +4304,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
 
@@ -4289,6 +4320,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.SPRUCE_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
+                    .treeDecorators(ImmutableList.of(BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_SHRUB1 = ConfiguredFeaturesUtil.createConfiguredFeature("tropical_shrub1",
@@ -4335,7 +4367,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F)))
+                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4351,7 +4383,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F)))
+                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4367,7 +4399,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F)))
+                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.4F), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), new CocoaDecorator(0.2F), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4383,7 +4415,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.2F), GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(new TYGLeavesVineDecorator((VineBlock) Blocks.VINE, 0.2F), GLOW_BERRY_DECORATOR.get(), new TrunkVineDecorator(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4399,7 +4431,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4415,7 +4447,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4431,7 +4463,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
 
@@ -4447,7 +4479,7 @@ public static final ResourceKey<ConfiguredFeature<?, ?>> BOREALIS_ICE_FEATURE = 
                     .leavesTarget(Set.of(Blocks.OAK_LEAVES))
                     .growableOn(BlockPredicate.matchesTag(BlockTags.DIRT))
                     .maxLogDepth(5)
-                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), MOSS_CARPET.get(), SHELF_FUNGI.get()))
+                    .treeDecorators(ImmutableList.of(GLOW_BERRY_DECORATOR.get(), new TYGTrunkVineDecorator((VineBlock) Blocks.VINE, 1F), MOSS_CARPET.get(), SHELF_FUNGI.get(), BIRD_NEST.get()))
                     .build()
     );
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILLOW_DEAD_TREE1 = ConfiguredFeaturesUtil.createConfiguredFeature("dead_willow_tree1",

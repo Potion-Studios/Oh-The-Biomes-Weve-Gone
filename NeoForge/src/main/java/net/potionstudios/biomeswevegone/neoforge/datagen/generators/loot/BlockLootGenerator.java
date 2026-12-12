@@ -180,7 +180,9 @@ class BlockLootGenerator extends BlockLootSubProvider {
 
         add(BWGBlocks.PALISADE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block, BWGBlocks.PALISADE_DIRT.get()));
         dropOther(BWGBlocks.PALISADE_DIRT_PATH.get(), BWGBlocks.PALISADE_DIRT.get());
-        
+
+        add(BWGBlocks.BIRD_NEST.get(), block -> createSingleItemTableWithSilkTouch(block, Items.STICK));
+
         add(BWGBlocks.WHITE_DACITE_SET.getBase(), createSingleItemTableWithSilkTouch(BWGBlocks.WHITE_DACITE_SET.getBase(), BWGBlocks.WHITE_DACITE_COBBLESTONE_SET.getBase()));
         add(BWGBlocks.WHITE_PODZOL_DACITE.get(), createSingleItemTableWithSilkTouch(BWGBlocks.WHITE_PODZOL_DACITE.get(), BWGBlocks.WHITE_DACITE_COBBLESTONE_SET.getBase()));
         add(BWGBlocks.WHITE_OVERGROWN_DACITE.get(), createSingleItemTableWithSilkTouch(BWGBlocks.WHITE_OVERGROWN_DACITE.get(), BWGBlocks.WHITE_DACITE_COBBLESTONE_SET.getBase()));

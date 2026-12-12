@@ -1,4 +1,40 @@
 {
+  "bird.ambient": {
+    "sounds": [
+      "biomeswevegone:block/bird_ambient"
+    ],
+    "subtitle": "subtitles.block.bird_ambient"
+  },
+  "bird.ambient2": {
+    "sounds": [
+      "biomeswevegone:block/bird_ambient2"
+    ],
+    "subtitle": "subtitles.block.bird_ambient"
+  },
+  "bird.ambient3": {
+    "sounds": [
+      "biomeswevegone:block/bird_ambient3"
+    ],
+    "subtitle": "subtitles.block.bird_ambient"
+  },
+  "bird.ambient4": {
+    "sounds": [
+      "biomeswevegone:block/bird_ambient4"
+    ],
+    "subtitle": "subtitles.block.bird_ambient"
+  },
+  "bird.ambient5": {
+    "sounds": [
+      "biomeswevegone:block/bird_ambient5"
+    ],
+    "subtitle": "subtitles.block.bird_ambient"
+  },
+  "bird.ambient6": {
+    "sounds": [
+      "biomeswevegone:block/bird_ambient6"
+    ],
+    "subtitle": "subtitles.block.bird_ambient"
+  },
   "bizzar.ambient": {
     "sounds": [
       "biomeswevegone:entity/bizzar/bizzar_ambient"

@@ -383,6 +383,14 @@ public class ModelGenerators {
             
             defaultModelFile(BWGBlocks.BARREL_CACTUS.get(), BWGBlocks.FLOWERING_BARREL_CACTUS.get());
 
+            ModelFile birdNestModel = models().getExistingFile(
+                    blockBWGTexture(BWGBlocks.BIRD_NEST.get())
+            );
+
+            simpleBlock(BWGBlocks.BIRD_NEST.get(), birdNestModel);
+            simpleBlockItem(BWGBlocks.BIRD_NEST.get(), birdNestModel);
+
+
             getVariantBuilder(BWGBlocks.CARVED_BARREL_CACTUS.get()).forAllStates(state -> {
                 LiquidType liquid = state.getValue(CarvedBarrelCactusBlock.LIQUID);
                if (liquid.equals(LiquidType.EMPTY))
