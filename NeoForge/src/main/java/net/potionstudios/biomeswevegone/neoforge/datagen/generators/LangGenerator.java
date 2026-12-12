@@ -55,6 +55,7 @@ public class LangGenerator extends LanguageProvider {
         add(BWGEntityType.BIZZAR.get(), "Bizzar");
         add(BWGEntityType.BWG_BOAT.get(), "Boat");
         add(BWGEntityType.BWG_CHEST_BOAT.get(), "Boat with Chest");
+        add(BWGEntityType.FROST_AMBER_BOTTLE.get(), "Frost Amber Bottle");
         BWGBiomes.BIOME_FACTORIES.forEach((key, factory) -> add("biome." + BiomesWeveGone.MOD_ID + "." + key.location().getPath(), getBiomeName(key)));
 
         add(advancement("title.root"), "Oh The Biomes We've Gone");

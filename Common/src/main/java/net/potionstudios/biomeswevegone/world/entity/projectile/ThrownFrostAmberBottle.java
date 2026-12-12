@@ -1,0 +1,51 @@
+package net.potionstudios.biomeswevegone.world.entity.projectile;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.potionstudios.biomeswevegone.world.entity.BWGEntityType;
+import net.potionstudios.biomeswevegone.world.item.BWGItems;
+import net.potionstudios.biomeswevegone.world.item.custom.FrostedAmberBottleItem;
+import org.jetbrains.annotations.NotNull;
+
+public class ThrownFrostAmberBottle extends ThrowableItemProjectile {
+	private static final double EFFECT_RADIUS = 8.0D;
+	private static final double EFFECT_RADIUS_SQUARED = EFFECT_RADIUS * EFFECT_RADIUS;
+
+	public ThrownFrostAmberBottle(EntityType<? extends ThrownFrostAmberBottle> entityType, Level level) {
+		super(entityType, level);
+	}
+
+	public ThrownFrostAmberBottle(Level level, LivingEntity owner) {
+		super(BWGEntityType.FROST_AMBER_BOTTLE.get(), owner, level);
+	}
+
+	public ThrownFrostAmberBottle(Level level, double x, double y, double z) {
+		super(BWGEntityType.FROST_AMBER_BOTTLE.get(), x, y, z, level);
+	}
+
+	@Override
+	protected @NotNull Item getDefaultItem() {
+		return BWGItems.FROST_AMBER_BOTTLE.get();
+	}
+
+	@Override
+	protected void onHit(@NotNull HitResult hitResult) {
+		Vec3 impactPosition = this.position();
+		super.onHit(hitResult);
+		if (!this.level().isClientSide) {
+			this.level().levelEvent(2002, this.blockPosition(), 0xD6B946);
+			AABB effectArea = new AABB(impactPosition, impactPosition).inflate(EFFECT_RADIUS);
+			for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, effectArea, entity -> entity.distanceToSqr(impactPosition) <= EFFECT_RADIUS_SQUARED)) {
+				FrostedAmberBottleItem.applyEffects(entity);
+				entity.hurt(this.level().damageSources().magic(), 8.0F);
+			}
+			this.discard();
+		}
+	}
+}
