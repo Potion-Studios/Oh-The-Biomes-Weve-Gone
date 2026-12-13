@@ -38,6 +38,8 @@ public class BizzarModel<T extends Bizzar> extends GeoModel<T> {
 
 	@Override
 	public ResourceLocation getTextureResource(T animatable) {
+		if (!animatable.isTame() || !animatable.hasColorBeenSet())
+			return DEFAULT_TEXTURE;
 		return BIZZAR_TEXTURES.getOrDefault(animatable.getColor(), DEFAULT_TEXTURE);
 	}
 

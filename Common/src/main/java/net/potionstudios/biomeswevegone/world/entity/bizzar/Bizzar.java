@@ -69,6 +69,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	private static final RawAnimation TWIRL = RawAnimation.begin().thenPlay("twirl_transin").thenLoop("twirl");
 
 	private static final EntityDataAccessor<Byte> DATA_DYE_ID = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BYTE);
+	private static final EntityDataAccessor<Boolean> DATA_COLOR_SET = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> BLIZZARD = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 
 	private int hopCooldown = 50;
@@ -102,6 +103,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	protected void defineSynchedData(SynchedEntityData.@NotNull Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(DATA_DYE_ID, (byte) 0);
+		builder.define(DATA_COLOR_SET, false);
 		builder.define(BLIZZARD, false);
 	}
 
@@ -109,12 +111,14 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.addAdditionalSaveData(compound);
 		compound.putByte("Color", (byte)this.getColor().getId());
+		compound.putBoolean("ColorSet", this.hasColorBeenSet());
 	}
 
 	@Override
 	public void readAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.readAdditionalSaveData(compound);
 		this.setColor(DyeColor.byId(compound.getByte("Color")));
+		this.entityData.set(DATA_COLOR_SET, compound.contains("ColorSet") ? compound.getBoolean("ColorSet") : this.getColor() != DyeColor.WHITE);
 	}
 
 	public static boolean checkBizzarSpawnRules(EntityType<? extends Bizzar> entity, LevelAccessor world, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
@@ -132,6 +136,11 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	public void setColor(DyeColor dyeColor) {
 		byte b = this.entityData.get(DATA_DYE_ID);
 		this.entityData.set(DATA_DYE_ID, (byte)(b & 240 | dyeColor.getId() & 15));
+		this.entityData.set(DATA_COLOR_SET, true);
+	}
+
+	public boolean hasColorBeenSet() {
+		return this.entityData.get(DATA_COLOR_SET);
 	}
 
 	@Override
