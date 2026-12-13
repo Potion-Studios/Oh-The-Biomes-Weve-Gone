@@ -3,6 +3,7 @@ package net.potionstudios.biomeswevegone.world.entity.projectile;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
@@ -47,8 +48,10 @@ public class ThrownFrostAmberBottle extends ThrowableItemProjectile {
 			spawnLingeringParticles(serverLevel, impactPosition);
 			AABB effectArea = new AABB(impactPosition, impactPosition).inflate(EFFECT_RADIUS);
 			for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, effectArea, entity -> entity.distanceToSqr(impactPosition) <= EFFECT_RADIUS_SQUARED)) {
-				FrostedAmberBottleItem.applyEffects(entity);
-				entity.hurt(this.level().damageSources().magic(), 6.0F);
+				if (!entity.getType().is(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES)) {
+					FrostedAmberBottleItem.applyEffects(entity);
+					entity.hurt(this.level().damageSources().magic(), 6.0F);
+				}
 			}
 			this.discard();
 		}

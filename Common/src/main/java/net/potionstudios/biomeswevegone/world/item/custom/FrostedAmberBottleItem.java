@@ -38,7 +38,7 @@ public class FrostedAmberBottleItem extends Item implements ProjectileItem {
 			ThrownFrostAmberBottle bottle = new ThrownFrostAmberBottle(level, player);
 			bottle.setItem(itemStack.copyWithCount(1));
 			bottle.shootFromRotation(player, player.getXRot(), player.getYRot(), -20.0F, 0.7F, 1.0F);
-			if (!level.isClientSide) {
+			if (!level.isClientSide()) {
 				level.addFreshEntity(bottle);
 			}
 			player.playSound(SoundEvents.SPLASH_POTION_THROW, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
@@ -64,7 +64,7 @@ public class FrostedAmberBottleItem extends Item implements ProjectileItem {
 
 	@Override
 	public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity) {
-		if (!level.isClientSide) {
+		if (!level.isClientSide()) {
 			applyEffects(entity);
 		}
 
