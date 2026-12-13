@@ -23,7 +23,8 @@ public class BWGSounds {
     public static final Supplier<SoundEvent> BIZZAR_HURT = createFixedRangeEvent("bizzar.hurt", 8F);
     public static final Supplier<SoundEvent> BIZZAR_AMBIENT = createFixedRangeEvent("bizzar.ambient", 8F);
     public static final Supplier<SoundEvent> BIZZAR_AMBIENT2 = createFixedRangeEvent("bizzar.ambient2", 8F);
-    public static final Supplier<SoundEvent> BIZZAR_BLIZZARD_START = createFixedRangeEvent("bizzar.happy", 8F);
+    public static final Supplier<SoundEvent> BIZZAR_BLIZZARD_START = createFixedRangeEvent("bizzar.blizzard_start", 12F);
+    public static final Supplier<SoundEvent> BIZZAR_BLIZZARD = createFixedRangeEvent("bizzar.blizzard", 12F);
 
     public static final Supplier<SoundEvent> SOUL_FRUIT_WAIL = createVariableRangeEvent("soul_fruit.wail");
 

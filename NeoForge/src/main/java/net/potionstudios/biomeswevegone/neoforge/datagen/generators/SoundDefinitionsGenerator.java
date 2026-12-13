@@ -51,6 +51,7 @@ public class SoundDefinitionsGenerator extends SoundDefinitionsProvider {
         add(BWGSounds.BIZZAR_HURT, definition().with(sound(BiomesWeveGone.id("entity/bizzar/bizzar_hurt"))).subtitle(subtitle("entity.bizzar_hurt")));
         add(BWGSounds.BIZZAR_DEATH, definition().with(sound(BiomesWeveGone.id("entity/bizzar/bizzar_death"))).subtitle(subtitle("entity.bizzar_death")));
         add(BWGSounds.BIZZAR_BLIZZARD_START, definition().with(sound(BiomesWeveGone.id("entity/bizzar/bizzar_blizzard_start"))).subtitle(subtitle("entity.bizzar_blizzard_start")));
+        add(BWGSounds.BIZZAR_BLIZZARD, definition().with(sound(BiomesWeveGone.id("entity/bizzar/bizzar_blizzard"))).subtitle(subtitle("entity.bizzar_blizzard")));
     }
 
     private String subtitle(String subtitle) {

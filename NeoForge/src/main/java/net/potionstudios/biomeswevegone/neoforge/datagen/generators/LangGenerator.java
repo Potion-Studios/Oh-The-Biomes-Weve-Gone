@@ -108,12 +108,21 @@ public class LangGenerator extends LanguageProvider {
         add("subtitles.entity.oddion_death", "Oddion dies");
         add("subtitles.entity.oddion_happy", "Oddion happy purrs");
 
+        add("subtitles.entity.bizzar_ambient", "Bizzar oinks");
+        add("subtitles.entity.bizzar_ambient2", "Bizzar oinks");
+        add("subtitles.entity.bizzar_hurt", "Bizzar hurts");
+        add("subtitles.entity.bizzar_death", "Bizzar dies");
+        add("subtitles.entity.bizzar_blizzard_start", "Bizzar blizzard starts");
+        add("subtitles.entity.bizzar_blizzard", "Bizzar blizzard");
+
         add("subtitles.block.soul_fruit_wail", "Soul Fruit wails");
 
         add(death("inQuicksand"), "%s tried to swim in the desert");
         add(death("cattailExplosion"), "%s got too curious and put a cattail in a campfire");
 
         add("filled_map.bog_trial", "Bog Trial Explorer Map");
+        add("filled_map.lonely_cabin", "Lonely Cabin Explorer Map");
+        add("filled_map.eroded_fortress", "Eroded Fortress Explorer Map");
 
         add("biomeswevegone.commands.reload.success", "Successfully reloaded all configs");
         add("biomeswevegone.commands.reload.misc.success", "Successfully reloaded misc config");

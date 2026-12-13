@@ -1,5 +1,6 @@
 package net.potionstudios.biomeswevegone.world.entity.bizzar;
 
+import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -67,10 +68,14 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	private static final RawAnimation HOP = RawAnimation.begin().thenPlay("hop");
 	private static final RawAnimation WALK = RawAnimation.begin().thenPlay("walk");
 	private static final RawAnimation TWIRL = RawAnimation.begin().thenPlay("twirl_transin").thenLoop("twirl");
+	private static final RawAnimation SUMMON = RawAnimation.begin().thenPlay("summon");
 
 	private static final EntityDataAccessor<Byte> DATA_DYE_ID = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BYTE);
 	private static final EntityDataAccessor<Boolean> DATA_COLOR_SET = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> BLIZZARD = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> BLIZZARD_COOLDOWN = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
+
+	@Nullable private BizzarBlizzardGoal blizzardGoal;
 
 	private int hopCooldown = 50;
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
@@ -86,17 +91,20 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	protected void registerGoals() {
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
-		this.goalSelector.addGoal(3, new BizzarBlizzardGoal(this));
+
+		this.blizzardGoal = new BizzarBlizzardGoal(this);
+		this.goalSelector.addGoal(3, this.blizzardGoal);
+
 		this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0F, 10.0F, 2.0F));
 		this.goalSelector.addGoal(7, new BreedGoal(this, 1.0F));
 		this.goalSelector.addGoal(8, new TemptGoal(this, 1.25D, this::isFood, false));
-
 		this.goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.5F));
 		this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
+
 		this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
-		this.targetSelector.addGoal(3, (new HurtByTargetGoal(this)).setAlertOthers());
+		this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setAlertOthers());
 	}
 
 	@Override
@@ -105,6 +113,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		builder.define(DATA_DYE_ID, (byte) 0);
 		builder.define(DATA_COLOR_SET, false);
 		builder.define(BLIZZARD, false);
+		builder.define(BLIZZARD_COOLDOWN, false);
 	}
 
 	@Override
@@ -162,8 +171,11 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 			}
 		} else if (!isTame() && isFood(itemStack) && !this.isAngry()) {
 			itemStack.consume(1, player);
-			this.tryToTame(player);
-			return InteractionResult.SUCCESS;
+
+			if (!this.level().isClientSide())
+				this.tryToTame(player);
+
+			return InteractionResult.sidedSuccess(this.level().isClientSide());
 		}
 
 		InteractionResult interactionResult = super.mobInteract(player, hand);
@@ -239,8 +251,8 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-		controllers.add(new AnimationController<GeoAnimatable>(this, "controller", 0, this::predicate)
-				.triggerableAnim("idle1", IDLE_1));
+		controllers.add(new AnimationController<GeoAnimatable>(
+				this, "controller", 0, this::predicate).triggerableAnim("summon", SUMMON));
 	}
 
 	@Override
@@ -254,25 +266,44 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		AnimationController<E> controller = event.getController();
 		RawAnimation currentAnimation = controller.getCurrentRawAnimation();
+
 		boolean finished = controller.hasAnimationFinished() || currentAnimation == null;
 
-		if (this.isOrderedToSit())
-		     if (finished || (!currentAnimation.equals(SIT_IDLE_1) && !currentAnimation.equals(SIT_IDLE_2) && !currentAnimation.equals(SIT_IDLE_3)))
-				return switch (getRandom().nextInt(25)) {
+		// Sitting animations
+		if (this.isInSittingPose()) {
+			if (finished || (
+					!currentAnimation.equals(SIT_IDLE_1) &&
+							!currentAnimation.equals(SIT_IDLE_2) &&
+							!currentAnimation.equals(SIT_IDLE_3)
+			)) {
+				return switch (this.getRandom().nextInt(25)) {
 					case 1, 2, 3, 4, 5 -> event.setAndContinue(SIT_IDLE_3);
 					case 11, 12, 13, 14, 15 -> event.setAndContinue(SIT_IDLE_2);
 					default -> event.setAndContinue(SIT_IDLE_1);
 				};
-			else return PlayState.CONTINUE;
+			}
 
+			return PlayState.CONTINUE;
+		}
+
+		// Jumping
 		if (!this.onGround())
 			return event.setAndContinue(HOP);
 
+		// Walking
 		if (event.isMoving())
 			return event.setAndContinue(WALK);
 
-		if (finished || (!currentAnimation.equals(IDLE_1) && !currentAnimation.equals(IDLE_2) && !currentAnimation.equals(IDLE_3) && !currentAnimation.equals(IDLE_4) && !currentAnimation.equals(IDLE_5) && !currentAnimation.equals(IDLE_6)))
-			return switch (getRandom().nextInt(50)) {
+		// Standing idle animations
+		if (finished || (
+				!currentAnimation.equals(IDLE_1) &&
+						!currentAnimation.equals(IDLE_2) &&
+						!currentAnimation.equals(IDLE_3) &&
+						!currentAnimation.equals(IDLE_4) &&
+						!currentAnimation.equals(IDLE_5) &&
+						!currentAnimation.equals(IDLE_6)
+		)) {
+			return switch (this.getRandom().nextInt(50)) {
 				case 0 -> event.setAndContinue(IDLE_6);
 				case 1, 2, 3, 4, 5 -> event.setAndContinue(IDLE_5);
 				case 6, 7, 8, 9, 10 -> event.setAndContinue(IDLE_4);
@@ -280,8 +311,31 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 				case 16, 17, 18, 19, 20 -> event.setAndContinue(IDLE_2);
 				default -> event.setAndContinue(IDLE_1);
 			};
+		}
 
 		return PlayState.CONTINUE;
+	}
+
+	@Override
+	public void tryToTeleportToOwner() {
+		double oldX = this.getX();
+		double oldY = this.getY();
+		double oldZ = this.getZ();
+
+		super.tryToTeleportToOwner();
+
+		// Only trigger if the teleport actually succeeded.
+		if (this.distanceToSqr(oldX, oldY, oldZ) > 1.0D) {
+			this.triggerAnim("controller", "summon");
+		}
+	}
+
+	public boolean isBlizzardOnCooldown() {
+		return this.entityData.get(BLIZZARD_COOLDOWN);
+	}
+
+	public void setBlizzardOnCooldown(boolean cooldown) {
+		this.entityData.set(BLIZZARD_COOLDOWN, cooldown);
 	}
 
 	public boolean isBlizzarding() {
@@ -305,6 +359,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	@Override
 	public void tick() {
 		super.tick();
+
 		if (!this.level().isClientSide()) {
 			if (this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
 				this.freezeWaterAround();
@@ -317,7 +372,23 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 			}
 		}
 
-		if (this.level().isClientSide() && isBlizzarding()) {
+		// Blizzard cooldown particles
+		if (this.level().isClientSide() && this.isBlizzardOnCooldown()) {
+			if (this.random.nextInt(12) == 0) {
+				this.level().addParticle(
+						ParticleTypes.END_ROD,
+						this.getX() + (this.random.nextDouble() - 0.5D) * 0.2D,
+						this.getY() + this.getBbHeight() + 0.15D,
+						this.getZ() + (this.random.nextDouble() - 0.5D) * 0.2D,
+						0.0D,
+						0.015D,
+						0.0D
+				);
+			}
+		}
+
+		// Blizzard attack particles
+		if (this.level().isClientSide() && this.isBlizzarding()) {
 			AABB area = this.getBoundingBox().inflate(9.0D);
 			double minX = area.minX;
 			double maxX = area.maxX;
@@ -326,7 +397,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 			double minZ = area.minZ;
 			double maxZ = area.maxZ;
 
-			for (int i = 0; i < 12; i++) {
+			for (int i = 0; i < 9; i++) {
 				double x = minX + this.random.nextDouble() * (maxX - minX);
 				double y = minY + this.random.nextDouble() * (maxY - minY);
 				double z = minZ + this.random.nextDouble() * (maxZ - minZ);
@@ -357,27 +428,33 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		return entity instanceof Bizzar || super.isAlliedTo(entity);
 	}
 
-	@Override
-	public void setOrderedToSit(boolean orderedToSit) {
-		super.setOrderedToSit(orderedToSit);
-		if (!orderedToSit)
-			triggerAnim("controller", "idle1");
-	}
-
 	private static class BizzarBlizzardGoal extends Goal {
 		private final Bizzar bizzar;
 		private int activeTicks = 0;
 		private int cooldownTicks = 0;
+		private int breezeSoundTimer = 0;
+		private static final SoundEvent[] BLIZZARD_SOUNDS = {
+				SoundEvents.BREEZE_IDLE_GROUND,
+				SoundEvents.BREEZE_WHIRL
+		};
 
 		private BizzarBlizzardGoal(Bizzar bizzar) {
 			this.bizzar = bizzar;
 			this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
 		}
 
+		public boolean isOnCooldown() {
+			return this.cooldownTicks > 0;
+		}
+
 		@Override
 		public boolean canUse() {
 			if (this.cooldownTicks > 0) {
 				this.cooldownTicks--;
+
+				if (this.cooldownTicks == 0)
+					this.bizzar.setBlizzardOnCooldown(false);
+
 				return false;
 			}
 
@@ -395,26 +472,52 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		@Override
 		public void start() {
 			this.activeTicks = 0;
+			this.breezeSoundTimer = 20 + this.bizzar.getRandom().nextInt(21);
+
 			this.bizzar.setBlizzarding(true);
 			this.bizzar.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 1, false, false, true));
 			this.bizzar.playSound(BWGSounds.BIZZAR_BLIZZARD_START.get(), 1.0F, 1.0F);
+			this.bizzar.playSound(BWGSounds.BIZZAR_BLIZZARD.get(), 1.5F, 1.0F);
 		}
 
 		@Override
 		public void tick() {
 			activeTicks++;
-			for (Monster hostile : getNearbyHostiles())
+
+			// Occasional random breeze sound
+			if (--this.breezeSoundTimer <= 0) {
+				SoundEvent sound = BLIZZARD_SOUNDS[
+						this.bizzar.getRandom().nextInt(BLIZZARD_SOUNDS.length)
+						];
+
+				this.bizzar.level().playSound(
+						null,
+						this.bizzar.blockPosition(),
+						sound,
+						SoundSource.AMBIENT,
+						0.75F,
+						0.85F + this.bizzar.getRandom().nextFloat() * 0.3F
+				);
+
+				this.breezeSoundTimer = 100 + this.bizzar.getRandom().nextInt(201);
+			}
+
+			for (Monster hostile : getNearbyHostiles()) {
 				if (hostile.canFreeze()) {
 					int required = hostile.getTicksRequiredToFreeze();
 					hostile.setTicksFrozen(required + 4);
 				}
+			}
 		}
 
 		@Override
 		public void stop() {
 			this.activeTicks = 0;
 			this.cooldownTicks = 500;
+
 			this.bizzar.setBlizzarding(false);
+			this.bizzar.setBlizzardOnCooldown(true);
+
 			this.bizzar.removeEffect(MobEffects.DAMAGE_RESISTANCE);
 		}
 

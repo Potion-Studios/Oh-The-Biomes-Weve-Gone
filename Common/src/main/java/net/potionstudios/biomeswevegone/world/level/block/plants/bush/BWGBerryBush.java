@@ -65,14 +65,6 @@ public class BWGBerryBush extends SweetBerryBushBlock {
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (entity instanceof LivingEntity && entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
             entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75F, 0.8F));
-            if (!level.isClientSide && state.getValue(AGE) > 0 && (entity.xOld != entity.getX() || entity.zOld != entity.getZ())) {
-                double d = Math.abs(entity.getX() - entity.xOld);
-                double e = Math.abs(entity.getZ() - entity.zOld);
-                if (d >= (double)0.003F || e >= (double)0.003F) {
-                    entity.hurt(level.damageSources().sweetBerryBush(), 0.0F);
-                }
-            }
-
         }
     }
 

@@ -47,17 +47,23 @@
     ],
     "subtitle": "subtitles.entity.bizzar_ambient2"
   },
+  "bizzar.blizzard": {
+    "sounds": [
+      "biomeswevegone:entity/bizzar/bizzar_blizzard"
+    ],
+    "subtitle": "subtitles.entity.bizzar_blizzard"
+  },
+  "bizzar.blizzard_start": {
+    "sounds": [
+      "biomeswevegone:entity/bizzar/bizzar_blizzard_start"
+    ],
+    "subtitle": "subtitles.entity.bizzar_blizzard_start"
+  },
   "bizzar.die": {
     "sounds": [
       "biomeswevegone:entity/bizzar/bizzar_death"
     ],
     "subtitle": "subtitles.entity.bizzar_death"
-  },
-  "bizzar.happy": {
-    "sounds": [
-      "biomeswevegone:entity/bizzar/bizzar_blizzard_start"
-    ],
-    "subtitle": "subtitles.entity.bizzar_blizzard_start"
   },
   "bizzar.hurt": {
     "sounds": [
