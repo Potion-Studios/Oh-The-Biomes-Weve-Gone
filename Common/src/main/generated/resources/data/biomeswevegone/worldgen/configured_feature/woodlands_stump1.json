@@ -88,7 +88,7 @@
         ],
         "exclusion_radius_xz": 0,
         "exclusion_radius_y": 0,
-        "probability": 0.05,
+        "probability": 0.03,
         "required_empty_blocks": 1
       }
     ],

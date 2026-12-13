@@ -17,7 +17,7 @@ import net.potionstudios.biomeswevegone.world.item.custom.FrostedAmberBottleItem
 import org.jetbrains.annotations.NotNull;
 
 public class ThrownFrostAmberBottle extends ThrowableItemProjectile {
-	private static final double EFFECT_RADIUS = 8.0D;
+	private static final double EFFECT_RADIUS = 4.0D;
 	private static final double EFFECT_RADIUS_SQUARED = EFFECT_RADIUS * EFFECT_RADIUS;
 	private static final int ICE_PARTICLE_COLOR = 0xADD8E6;
 
@@ -48,7 +48,7 @@ public class ThrownFrostAmberBottle extends ThrowableItemProjectile {
 			AABB effectArea = new AABB(impactPosition, impactPosition).inflate(EFFECT_RADIUS);
 			for (LivingEntity entity : this.level().getEntitiesOfClass(LivingEntity.class, effectArea, entity -> entity.distanceToSqr(impactPosition) <= EFFECT_RADIUS_SQUARED)) {
 				FrostedAmberBottleItem.applyEffects(entity);
-				entity.hurt(this.level().damageSources().magic(), 8.0F);
+				entity.hurt(this.level().damageSources().magic(), 6.0F);
 			}
 			this.discard();
 		}

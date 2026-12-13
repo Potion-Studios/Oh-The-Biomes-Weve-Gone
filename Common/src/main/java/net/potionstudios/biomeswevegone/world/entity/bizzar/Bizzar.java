@@ -34,6 +34,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.potionstudios.biomeswevegone.client.particle.BWGParticles;
 import net.potionstudios.biomeswevegone.config.configs.BWGMobSpawnConfig;
 import net.potionstudios.biomeswevegone.sounds.BWGSounds;
 import net.potionstudios.biomeswevegone.tags.BWGBlockTags;
@@ -326,14 +327,14 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 				double velocityZ = (this.random.nextDouble() - 0.5D) * 0.7D;
 
 				this.level().addParticle(
-						ParticleTypes.SNOWFLAKE,
+						BWGParticles.BOREALIS_GLINT.get(),
 						x, y, z,
 						velocityX, velocityY, velocityZ
 				);
 
 				if (i % 3 == 0) {
 					this.level().addParticle(
-							ParticleTypes.CLOUD,
+							BWGParticles.WHITE_ALLIUM_POLLEN.get(),
 							x, y, z,
 							velocityX * 0.5D, -0.02D, velocityZ * 0.5D
 					);
