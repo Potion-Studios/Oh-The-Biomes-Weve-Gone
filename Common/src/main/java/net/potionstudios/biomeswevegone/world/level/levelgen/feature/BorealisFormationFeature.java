@@ -31,7 +31,7 @@ public class BorealisFormationFeature extends Feature<NoneFeatureConfiguration> 
     private static final int MIN_PEAKS = 3;
     private static final int MAX_PEAKS = 7;
 
-    private static final int EMBED_DEPTH = 5;
+    private static final int EMBED_DEPTH = 12;
 
     private static final double PEAK_FLATNESS = 0.25D;
     private static final double SHAPE_POWER = 1.5D;

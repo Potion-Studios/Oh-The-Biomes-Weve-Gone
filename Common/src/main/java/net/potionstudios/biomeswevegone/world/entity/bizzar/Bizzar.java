@@ -317,7 +317,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 			double minZ = area.minZ;
 			double maxZ = area.maxZ;
 
-			for (int i = 0; i < 40; i++) {
+			for (int i = 0; i < 12; i++) {
 				double x = minX + this.random.nextDouble() * (maxX - minX);
 				double y = minY + this.random.nextDouble() * (maxY - minY);
 				double z = minZ + this.random.nextDouble() * (maxZ - minZ);

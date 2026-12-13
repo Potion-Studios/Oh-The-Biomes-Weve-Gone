@@ -95,7 +95,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 )
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/little_house_on_the_prairie"), existingFileHelper);
 
-        Advancement.Builder.advancement()
+        AdvancementHolder FrostAmberRoot = Advancement.Builder.advancement()
                 .parent(adventureRoot)
                 .requirements(AdvancementRequirements.Strategy.AND)
                 .addCriterion("eroded_fortress", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(arg.holderOrThrow(BWGStructures.ERODED_FORTRESS))))
@@ -107,6 +107,19 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                         AdvancementType.TASK, true, true, false
                 )
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/frozen_ruins"), existingFileHelper);
+
+        Advancement.Builder.advancement()
+                .parent(FrostAmberRoot)
+                .requirements(AdvancementRequirements.Strategy.AND)
+                .addCriterion("frost_amber_bottle", InventoryChangeTrigger.TriggerInstance.hasItems(BWGItems.FROST_AMBER_BOTTLE.get()))
+                .display(
+                        BWGItems.FROST_AMBER_BOTTLE.get(),
+                        translateAble("adventure.frost_amber.title"),
+                        translateAble("adventure.frost_amber.description"),
+                        BiomesWeveGone.id("textures/item/lush_dirt.png"),
+                        AdvancementType.TASK, true, true, false
+                )
+                .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/frost_amber"), existingFileHelper);
 
         Advancement.Builder.advancement()
                 .parent(adventureRoot)
@@ -214,7 +227,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/husbandry/berrily_alive"), existingFileHelper);
 
         Advancement.Builder.advancement()
-                .parent(husbandryRoot)
+                .parent(grannySmith)
                 .requirements(AdvancementRequirements.Strategy.AND)
                 .addCriterion("blueberry_pie", InventoryChangeTrigger.TriggerInstance.hasItems(BWGItems.BLUEBERRY_PIE.get()))
                 .addCriterion("green_apple_pie", InventoryChangeTrigger.TriggerInstance.hasItems(BWGItems.GREEN_APPLE_PIE.get()))
@@ -247,7 +260,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                         BWGItems.CATTAIL_SPROUT.get(),
                         translateAble("husbandry.hot_diggity_not_dog.title"),
                         translateAble("husbandry.hot_diggity_not_dog.description"),
-                        null, AdvancementType.TASK, true, true, false)
+                        null, AdvancementType.CHALLENGE, true, true, false)
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/husbandry/hot_diggity_not_dog"), existingFileHelper);
 
         Advancement.Builder.advancement()

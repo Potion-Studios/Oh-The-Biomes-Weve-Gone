@@ -79,9 +79,9 @@ public class BWGOverworldTreeConfiguredFeatures {
 
     public static final Supplier<GlowBerryDecorator> GLOW_BERRY_DECORATOR = () -> new GlowBerryDecorator(ConstantFloat.of(0.1F), UniformInt.of(2, 6), UniformFloat.of(0.25F, 0.5F));
     public static final Supplier<AttachedToLogsDecorator> MOSS_CARPET = () -> new AttachedToLogsDecorator(0.9F, 0, 0, SimpleStateProvider.simple(Blocks.MOSS_CARPET), 1, List.of(Direction.UP));
-    public static final Supplier<AttachedToLogsDecorator> SHELF_FUNGI = () -> new AttachedToLogsDecorator(0.3F, 0, 1, SimpleStateProvider.simple(BWGBlocks.SHELF_FUNGI.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
-    public static final Supplier<AttachedToLogsDecorator> FIR_BRANCH = () -> new AttachedToLogsDecorator(0.55F, 0, 1, SimpleStateProvider.simple(BWGBlocks.FIR_BRANCH.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
-    public static final Supplier<AttachedToLogsDecorator> FROSTED_FIR_BRANCH = () -> new AttachedToLogsDecorator(0.55F, 0, 1, SimpleStateProvider.simple(BWGBlocks.FROSTED_FIR_BRANCH.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
+    public static final Supplier<AttachedToLogsDecorator> SHELF_FUNGI = () -> new AttachedToLogsDecorator(0.1F, 0, 1, SimpleStateProvider.simple(BWGBlocks.SHELF_FUNGI.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
+    public static final Supplier<AttachedToLogsDecorator> FIR_BRANCH = () -> new AttachedToLogsDecorator(0.5F, 0, 1, SimpleStateProvider.simple(BWGBlocks.FIR_BRANCH.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
+    public static final Supplier<AttachedToLogsDecorator> FROSTED_FIR_BRANCH = () -> new AttachedToLogsDecorator(0.5F, 0, 1, SimpleStateProvider.simple(BWGBlocks.FROSTED_FIR_BRANCH.get()), 2, List.of(Direction.WEST, Direction.NORTH, Direction.SOUTH, Direction.EAST));
     public static final Supplier<AttachedToLogsDecorator> BIRD_NEST = () -> new AttachedToLogsDecorator(0.03F, 0, 0, SimpleStateProvider.simple(BWGBlocks.BIRD_NEST.get()), 1, List.of(Direction.UP));
 
     private static final Supplier<AttachedToLeavesDecorator> FIR_CONE = () -> new AttachedToFruitLeavesDecorator(0.2F, 2, 0, BWGWood.FIR.leaves(), SimpleStateProvider.simple(BWGWood.FIR_CONE.get().defaultBlockState().setValue(BWGConeBlock.HANGING, true)), 2, List.of(Direction.DOWN));

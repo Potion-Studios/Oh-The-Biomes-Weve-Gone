@@ -1,0 +1,34 @@
+{
+  "parent": "biomeswevegone:biomeswevegone/adventure/frozen_ruins",
+  "criteria": {
+    "frost_amber_bottle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "biomeswevegone:frost_amber_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "biomeswevegone:textures/item/lush_dirt.png",
+    "description": {
+      "translate": "advancements.biomeswevegone.adventure.frost_amber.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "biomeswevegone:frost_amber_bottle"
+    },
+    "title": {
+      "translate": "advancements.biomeswevegone.adventure.frost_amber.title"
+    }
+  },
+  "requirements": [
+    [
+      "frost_amber_bottle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
