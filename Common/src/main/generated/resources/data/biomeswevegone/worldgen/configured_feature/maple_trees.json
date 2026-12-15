@@ -23,14 +23,14 @@
       {
         "chance": 0.2,
         "feature": {
-          "feature": "biomeswevegone:maple_tree3",
+          "feature": "biomeswevegone:maple_tree4",
           "placement": []
         }
       },
       {
         "chance": 0.2,
         "feature": {
-          "feature": "biomeswevegone:maple_tree2",
+          "feature": "biomeswevegone:maple_tree5",
           "placement": []
         }
       }

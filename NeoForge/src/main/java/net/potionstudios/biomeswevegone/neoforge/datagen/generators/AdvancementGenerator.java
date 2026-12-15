@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.potionstudios.biomeswevegone.BiomesWeveGone;
@@ -93,6 +94,45 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                         AdvancementType.TASK, true, true, false
                 )
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/little_house_on_the_prairie"), existingFileHelper);
+
+        AdvancementHolder FrostAmberRoot = Advancement.Builder.advancement()
+                .parent(adventureRoot)
+                .requirements(AdvancementRequirements.Strategy.AND)
+                .addCriterion("eroded_fortress", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(arg.holderOrThrow(BWGStructures.ERODED_FORTRESS))))
+                .display(
+                        BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase(),
+                        translateAble("adventure.frozen_ruins.title"),
+                        translateAble("adventure.frozen_ruins.description"),
+                        BiomesWeveGone.id("textures/item/lush_dirt.png"),
+                        AdvancementType.TASK, true, true, false
+                )
+                .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/frozen_ruins"), existingFileHelper);
+
+        Advancement.Builder.advancement()
+                .parent(FrostAmberRoot)
+                .requirements(AdvancementRequirements.Strategy.AND)
+                .addCriterion("frost_amber_bottle", InventoryChangeTrigger.TriggerInstance.hasItems(BWGItems.FROST_AMBER_BOTTLE.get()))
+                .display(
+                        BWGItems.FROST_AMBER_BOTTLE.get(),
+                        translateAble("adventure.frost_amber.title"),
+                        translateAble("adventure.frost_amber.description"),
+                        BiomesWeveGone.id("textures/item/lush_dirt.png"),
+                        AdvancementType.TASK, true, true, false
+                )
+                .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/frost_amber"), existingFileHelper);
+
+        Advancement.Builder.advancement()
+                .parent(adventureRoot)
+                .requirements(AdvancementRequirements.Strategy.AND)
+                .addCriterion("lonely_cabin", PlayerTrigger.TriggerInstance.located(LocationPredicate.Builder.inStructure(arg.holderOrThrow(BWGStructures.LONELY_CABIN))))
+                .display(
+                        Blocks.CAMPFIRE.asItem().getDefaultInstance(),
+                        translateAble("adventure.a_lonely_cabin.title"),
+                        translateAble("adventure.a_lonely_cabin.description"),
+                        BiomesWeveGone.id("textures/item/lush_dirt.png"),
+                        AdvancementType.TASK, true, true, false
+                )
+                .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/adventure/a_lonely_cabin"), existingFileHelper);
 
         Advancement.Builder.advancement()
                 .parent(adventureRoot)
@@ -187,7 +227,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/husbandry/berrily_alive"), existingFileHelper);
 
         Advancement.Builder.advancement()
-                .parent(husbandryRoot)
+                .parent(grannySmith)
                 .requirements(AdvancementRequirements.Strategy.AND)
                 .addCriterion("blueberry_pie", InventoryChangeTrigger.TriggerInstance.hasItems(BWGItems.BLUEBERRY_PIE.get()))
                 .addCriterion("green_apple_pie", InventoryChangeTrigger.TriggerInstance.hasItems(BWGItems.GREEN_APPLE_PIE.get()))
@@ -220,7 +260,7 @@ public class AdvancementGenerator implements AdvancementProvider.AdvancementGene
                         BWGItems.CATTAIL_SPROUT.get(),
                         translateAble("husbandry.hot_diggity_not_dog.title"),
                         translateAble("husbandry.hot_diggity_not_dog.description"),
-                        null, AdvancementType.TASK, true, true, false)
+                        null, AdvancementType.CHALLENGE, true, true, false)
                 .save(consumer, BiomesWeveGone.id(BiomesWeveGone.MOD_ID + "/husbandry/hot_diggity_not_dog"), existingFileHelper);
 
         Advancement.Builder.advancement()

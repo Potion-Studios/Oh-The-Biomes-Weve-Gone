@@ -42,8 +42,8 @@
           "data": {
             "noise_frequency": {
               "type": "minecraft:uniform",
-              "max_exclusive": 0.1,
-              "min_inclusive": 0.05
+              "max_exclusive": 0.2,
+              "min_inclusive": 0.09
             },
             "thickness": {
               "type": "minecraft:uniform",
@@ -96,7 +96,7 @@
           "predicates": [
             {
               "type": "biomeswevegone:random_chance",
-              "chance": 0.4
+              "chance": 0.035
             },
             {
               "type": "minecraft:any_of",

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 403905857,
+    "separation": 50,
+    "spacing": 75
+  },
+  "structures": [
+    {
+      "structure": "biomeswevegone:eroded_fortress",
+      "weight": 1
+    }
+  ]
+}

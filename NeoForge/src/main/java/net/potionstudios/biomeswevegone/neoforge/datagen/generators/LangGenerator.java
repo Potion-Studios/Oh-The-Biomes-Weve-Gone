@@ -52,8 +52,10 @@ public class LangGenerator extends LanguageProvider {
         add(BWGEntityType.MAN_O_WAR.get(), "Man O' War");
         add(BWGEntityType.PUMPKIN_WARDEN.get(), "Pumpkin Warden");
         add(BWGEntityType.ODDION.get(), "Oddion");
+        add(BWGEntityType.BIZZAR.get(), "Bizzar");
         add(BWGEntityType.BWG_BOAT.get(), "Boat");
         add(BWGEntityType.BWG_CHEST_BOAT.get(), "Boat with Chest");
+        add(BWGEntityType.FROST_AMBER_BOTTLE.get(), "Frost Amber Bottle");
         BWGBiomes.BIOME_FACTORIES.forEach((key, factory) -> add("biome." + BiomesWeveGone.MOD_ID + "." + key.location().getPath(), getBiomeName(key)));
 
         add(advancement("title.root"), "Oh The Biomes We've Gone");
@@ -66,6 +68,12 @@ public class LangGenerator extends LanguageProvider {
         add(advancement("adventure.inside_quicksand.description"), "Fall into quicksand");
         add(advancement("adventure.little_house_on_the_prairie.title"), "Little House on the Prairie");
         add(advancement("adventure.little_house_on_the_prairie.description"), "Find all the Prairie houses");
+        add(advancement("adventure.a_lonely_cabin.title"), "A Lonely Cabin");
+        add(advancement("adventure.a_lonely_cabin.description"), "Discover a Lonely Cabin");
+        add(advancement("adventure.frozen_ruins.title"), "Frozen Ruins");
+        add(advancement("adventure.frozen_ruins.description"), "Discover an Eroded Fortress");
+        add(advancement("adventure.frost_amber.title"), "Pretty But Dangerous");
+        add(advancement("adventure.frost_amber.description"), "Obtain a Frost Amber Bottle");
         add(advancement("adventure.true_traveler.title"), "True Traveler");
         add(advancement("adventure.true_traveler.description"), "Find all the inhabited BWG Villages");
         add(advancement("adventure.forgotten_fae.title"), "Forgotten Fae");
@@ -100,12 +108,21 @@ public class LangGenerator extends LanguageProvider {
         add("subtitles.entity.oddion_death", "Oddion dies");
         add("subtitles.entity.oddion_happy", "Oddion happy purrs");
 
+        add("subtitles.entity.bizzar_ambient", "Bizzar oinks");
+        add("subtitles.entity.bizzar_ambient2", "Bizzar oinks");
+        add("subtitles.entity.bizzar_hurt", "Bizzar hurts");
+        add("subtitles.entity.bizzar_death", "Bizzar dies");
+        add("subtitles.entity.bizzar_blizzard_start", "Bizzar blizzard starts");
+        add("subtitles.entity.bizzar_blizzard", "Bizzar blizzard");
+
         add("subtitles.block.soul_fruit_wail", "Soul Fruit wails");
 
         add(death("inQuicksand"), "%s tried to swim in the desert");
         add(death("cattailExplosion"), "%s got too curious and put a cattail in a campfire");
 
         add("filled_map.bog_trial", "Bog Trial Explorer Map");
+        add("filled_map.lonely_cabin", "Lonely Cabin Explorer Map");
+        add("filled_map.eroded_fortress", "Eroded Fortress Explorer Map");
 
         add("biomeswevegone.commands.reload.success", "Successfully reloaded all configs");
         add("biomeswevegone.commands.reload.misc.success", "Successfully reloaded misc config");

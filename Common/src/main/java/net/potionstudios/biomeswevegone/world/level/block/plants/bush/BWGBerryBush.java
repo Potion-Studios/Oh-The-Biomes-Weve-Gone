@@ -1,10 +1,14 @@
 package net.potionstudios.biomeswevegone.world.level.block.plants.bush;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -19,29 +23,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Supplier;
-
 public class BWGBerryBush extends SweetBerryBushBlock {
-
-    protected final Supplier<Supplier<Item>> item;
+    protected final ResourceKey<Item> item;
     private final boolean hurtEntityInside;
 
-    public BWGBerryBush(Properties properties, Supplier<Supplier<Item>> item, boolean hurtEntityInside) {
+    public BWGBerryBush(Properties properties, ResourceKey<Item> item, boolean hurtEntityInside) {
         super(properties);
         this.item = item;
         this.hurtEntityInside = hurtEntityInside;
     }
 
-    public BWGBerryBush(Supplier<Supplier<Item>> item, boolean hurtEntityInside) {
+    public BWGBerryBush(ResourceKey<Item> item, boolean hurtEntityInside) {
         this(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH), item, hurtEntityInside);
     }
 
     @Override
     public @NotNull ItemStack getCloneItemStack(@NotNull LevelReader level, @NotNull BlockPos pos, @NotNull BlockState state) {
-        return item.get().get().getDefaultInstance();
+        return level.registryAccess().registryOrThrow(Registries.ITEM).getOrThrow(item).getDefaultInstance();
     }
 
     @Override
@@ -49,7 +51,7 @@ public class BWGBerryBush extends SweetBerryBushBlock {
         int age = state.getValue(AGE);
         if (age > 1) {
             int numberOfItems = 1 + level.random.nextInt(2);
-            popResource(level, pos, new ItemStack(item.get().get(), numberOfItems + ((age == MAX_AGE) ? 1 : 0)));
+            popResource(level, pos, new ItemStack(level.registryAccess().registryOrThrow(Registries.ITEM).getOrThrow(item), numberOfItems + ((age == MAX_AGE) ? 1 : 0)));
             level.playSound(player, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
             BlockState blockState = state.setValue(AGE, 1);
             level.setBlock(pos, blockState, 2);
@@ -60,8 +62,10 @@ public class BWGBerryBush extends SweetBerryBushBlock {
     }
 
     @Override
-    public void entityInside(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Entity entity) {
-        if (hurtEntityInside) super.entityInside(state, level, pos, entity);
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (entity instanceof LivingEntity && entity.getType() != EntityType.FOX && entity.getType() != EntityType.BEE) {
+            entity.makeStuckInBlock(state, new Vec3(0.8F, 0.75F, 0.8F));
+        }
     }
 
     /**
