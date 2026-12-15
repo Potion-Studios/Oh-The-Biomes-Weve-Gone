@@ -23,6 +23,7 @@ import net.potionstudios.biomeswevegone.world.level.block.plants.cactus.BWGCactu
 import net.potionstudios.biomeswevegone.world.level.block.plants.tree.fruit.BWGFruitBlock;
 import net.potionstudios.biomeswevegone.world.level.block.plants.vegetation.GlowCaneBlock;
 import net.potionstudios.biomeswevegone.world.level.block.plants.vegetation.cattail.CattailSproutBlock;
+import net.potionstudios.biomeswevegone.world.level.block.wood.AmberFirConeBlock;
 import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWood;
 
 import java.util.Objects;
@@ -63,8 +64,8 @@ public class BiomesWeveGoneClientFabric implements ClientModInitializer, ModelLo
     }
 
     private void renderTypeBlock(Block block) {
-        if (block instanceof BWGFruitBlock || block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof BushBlock || block instanceof GlowCaneBlock || block instanceof LanternBlock || block instanceof GrowingPlantBlock
-        || block instanceof HangingLeavesBlock)
+        if (block instanceof BWGFruitBlock || block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof BushBlock || block instanceof GlowCaneBlock ||
+                block instanceof LanternBlock || block instanceof GrowingPlantBlock || block instanceof HangingLeavesBlock || block instanceof AmberFirConeBlock)
             BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
         else if (block instanceof LeavesBlock || block instanceof VineBlock || block instanceof MangroveRootsBlock
                 || block instanceof FlowerPotBlock || block instanceof BWGCactusBlock || block instanceof CattailSproutBlock
