@@ -1,6 +1,5 @@
 package net.potionstudios.biomeswevegone.world.entity.bizzar;
 
-import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -11,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.TimeUtil;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -22,6 +22,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
@@ -65,8 +66,8 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	private static final RawAnimation IDLE_4 = RawAnimation.begin().then("idle4", Animation.LoopType.PLAY_ONCE);
 	private static final RawAnimation IDLE_5 = RawAnimation.begin().then("idle5", Animation.LoopType.PLAY_ONCE);
 	private static final RawAnimation IDLE_6 = RawAnimation.begin().then("idle6", Animation.LoopType.PLAY_ONCE);
-	private static final RawAnimation HOP = RawAnimation.begin().thenPlay("hop");
-	private static final RawAnimation WALK = RawAnimation.begin().thenPlay("walk");
+	private static final RawAnimation HOP = RawAnimation.begin().thenLoop("hop");
+	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
 	private static final RawAnimation TWIRL = RawAnimation.begin().thenPlay("twirl_transin").thenLoop("twirl");
 	private static final RawAnimation SUMMON = RawAnimation.begin().thenPlay("summon");
 
@@ -74,16 +75,20 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	private static final EntityDataAccessor<Boolean> DATA_COLOR_SET = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> BLIZZARD = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> BLIZZARD_COOLDOWN = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
+	private static final EntityDataAccessor<Boolean> DATA_HOPPING = SynchedEntityData.defineId(Bizzar.class, EntityDataSerializers.BOOLEAN);
 
 	@Nullable private BizzarBlizzardGoal blizzardGoal;
 
 	private int hopCooldown = 50;
+	private boolean walkingMode;
+	private boolean wasNavigating;
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
 	@Nullable
 	private UUID persistentAngerTarget;
 
 	public Bizzar(EntityType<? extends TamableAnimal> entityType, Level level) {
 		super(entityType, level);
+		this.moveControl = new BizzarMoveControl(this);
 		this.xpReward = 6;
 	}
 
@@ -95,7 +100,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		this.blizzardGoal = new BizzarBlizzardGoal(this);
 		this.goalSelector.addGoal(3, this.blizzardGoal);
 
-		this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0F, 10.0F, 2.0F));
+		this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.0F, 6.0F, 2.0F));
 		this.goalSelector.addGoal(7, new BreedGoal(this, 1.0F));
 		this.goalSelector.addGoal(8, new TemptGoal(this, 1.25D, this::isFood, false));
 		this.goalSelector.addGoal(8, new WaterAvoidingRandomStrollGoal(this, 0.5F));
@@ -114,6 +119,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		builder.define(DATA_COLOR_SET, false);
 		builder.define(BLIZZARD, false);
 		builder.define(BLIZZARD_COOLDOWN, false);
+		builder.define(DATA_HOPPING, false);
 	}
 
 	@Override
@@ -287,7 +293,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		}
 
 		// Jumping
-		if (!this.onGround())
+		if (!this.onGround() || this.isHopping())
 			return event.setAndContinue(HOP);
 
 		// Walking
@@ -361,12 +367,18 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		super.tick();
 
 		if (!this.level().isClientSide()) {
+			boolean navigating = !this.getNavigation().isDone();
+			if (navigating && !this.wasNavigating)
+				this.walkingMode = this.random.nextInt(5) == 0;
+			this.wasNavigating = navigating;
+			this.entityData.set(DATA_HOPPING, navigating && !this.walkingMode && !this.isInWater() && !this.isInLava());
+
 			if (this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
 				this.freezeWaterAround();
 
 			if (this.hopCooldown > 0)
 				this.hopCooldown--;
-			else if (this.onGround() && !this.isOrderedToSit() && !this.isBlizzarding()) {
+			else if (!navigating && this.onGround() && !this.isOrderedToSit() && !this.isBlizzarding()) {
 				this.getJumpControl().jump();
 				this.hopCooldown = 50 + this.random.nextInt(101);
 			}
@@ -426,6 +438,53 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	@Override
 	public boolean isAlliedTo(@NotNull Entity entity) {
 		return entity instanceof Bizzar || super.isAlliedTo(entity);
+	}
+
+	public boolean isHopping() {
+		return this.entityData.get(DATA_HOPPING);
+	}
+
+	private static class BizzarMoveControl extends MoveControl {
+		private final Bizzar bizzar;
+		private int hopDelay;
+
+		private BizzarMoveControl(Bizzar bizzar) {
+			super(bizzar);
+			this.bizzar = bizzar;
+		}
+
+		@Override
+		public void tick() {
+			if (this.bizzar.walkingMode || this.bizzar.isInWater() || this.bizzar.isInLava() || this.bizzar.isOrderedToSit() || this.operation != Operation.MOVE_TO) {
+				super.tick();
+				return;
+			}
+
+			double deltaX = this.wantedX - this.bizzar.getX();
+			double deltaY = this.wantedY - this.bizzar.getY();
+			double deltaZ = this.wantedZ - this.bizzar.getZ();
+			if (deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ < 2.5E-7D) {
+				this.bizzar.setSpeed(0.0F);
+				this.operation = Operation.WAIT;
+				return;
+			}
+
+			float targetYaw = (float)(Mth.atan2(deltaZ, deltaX) * (180.0D / Math.PI)) - 90.0F;
+			this.bizzar.setYRot(Mth.rotLerp(90.0F, this.bizzar.getYRot(), targetYaw));
+			this.bizzar.yHeadRot = this.bizzar.getYRot();
+
+			float speed = (float)(this.speedModifier * this.bizzar.getAttributeValue(Attributes.MOVEMENT_SPEED));
+			if (!this.bizzar.onGround()) {
+				this.bizzar.setSpeed(speed);
+			} else if (this.hopDelay > 0) {
+				this.hopDelay--;
+				this.bizzar.setSpeed(0.0F);
+			} else {
+				this.bizzar.setSpeed(speed);
+				this.bizzar.getJumpControl().jump();
+				this.hopDelay = 10;
+			}
+		}
 	}
 
 	private static class BizzarBlizzardGoal extends Goal {
