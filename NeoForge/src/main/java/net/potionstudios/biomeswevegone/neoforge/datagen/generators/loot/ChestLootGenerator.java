@@ -3,7 +3,9 @@ package net.potionstudios.biomeswevegone.neoforge.datagen.generators.loot;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
@@ -16,12 +18,15 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer
 import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction;
 import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.potionstudios.biomeswevegone.BiomesWeveGone;
+import net.potionstudios.biomeswevegone.tags.BWGStructureTags;
 import net.potionstudios.biomeswevegone.world.item.BWGItems;
 import net.potionstudios.biomeswevegone.world.level.block.BWGBlocks;
 import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWood;
+import net.potionstudios.biomeswevegone.world.level.saveddata.maps.BWGMapDecorationTypes;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.function.BiConsumer;
@@ -64,7 +69,25 @@ public class ChestLootGenerator implements LootTableSubProvider {
                 lootItemWithCount(Items.EMERALD, 1, 4).setWeight(9),
                 lootItemWithCount(Items.SKULL_POTTERY_SHERD, 1, 2).setWeight(3),
                 lootItemWithCount(Items.DANGER_POTTERY_SHERD, 1, 2).setWeight(2),
-                lootItemWithCount(BWGItems.MUSIC_DISC_PIXIE_CLUB.get(), 1, 1).setWeight(1));
+                lootItemWithCount(BWGItems.MUSIC_DISC_PIXIE_CLUB.get(), 1, 1).setWeight(1),
+                lootItem(Items.MAP)
+                        .setWeight(1)
+                        .apply(ExplorationMapFunction.makeExplorationMap()
+                                .setDestination(BWGStructureTags.LONELY_CABIN)
+                                .setMapDecoration(BWGMapDecorationTypes.LONELY_CABIN.get()))
+                        .apply(SetNameFunction.setName(
+                                Component.translatable("filled_map.lonely_cabin"),
+                                SetNameFunction.Target.ITEM_NAME
+                        )),
+                lootItem(Items.MAP)
+                        .setWeight(1)
+                        .apply(ExplorationMapFunction.makeExplorationMap()
+                                .setDestination(StructureTags.ON_TRIAL_CHAMBERS_MAPS)
+                                .setMapDecoration(MapDecorationTypes.TRIAL_CHAMBERS))
+                        .apply(SetNameFunction.setName(
+                                Component.translatable("filled_map.trial_chambers"),
+                                SetNameFunction.Target.ITEM_NAME
+                )));
 
         createTable(output,"village/forgotten/temple", 3.0f, 8.0f,
                 lootItemWithCount(Blocks.SCULK, 1, 4).setWeight(1),
@@ -97,8 +120,25 @@ public class ChestLootGenerator implements LootTableSubProvider {
                 lootItem(Items.BOOK),
                 lootItem(BWGWood.SKYRIS.bookshelf()),
                 lootItemWithCount(Items.EMERALD, 1, 4).setWeight(2),
-                lootItem(Items.BOOK).apply(EnchantWithLevelsFunction.enchantWithLevels(lookupProvider, ConstantValue.exactly(30))),
-                lootItem(Items.MAP).apply(ExplorationMapFunction.makeExplorationMap().setZoom((byte)1).setMapDecoration(MapDecorationTypes.RED_X).setSkipKnownStructures(false)));
+                lootItem(Items.MAP)
+                        .setWeight(1)
+                        .apply(ExplorationMapFunction.makeExplorationMap()
+                                .setDestination(BWGStructureTags.ASPEN_MANORS)
+                                .setMapDecoration(BWGMapDecorationTypes.ASPEN_MANOR.get()))
+                        .apply(SetNameFunction.setName(
+                                Component.translatable("filled_map.aspen_manor"),
+                                SetNameFunction.Target.ITEM_NAME
+                        )),
+                lootItem(Items.MAP)
+                        .setWeight(1)
+                        .apply(ExplorationMapFunction.makeExplorationMap()
+                                .setDestination(BWGStructureTags.LONELY_CABIN)
+                                .setMapDecoration(BWGMapDecorationTypes.LONELY_CABIN.get()))
+                        .apply(SetNameFunction.setName(
+                                Component.translatable("filled_map.lonely_cabin"),
+                                SetNameFunction.Target.ITEM_NAME
+                        )),
+                lootItem(Items.BOOK).apply(EnchantWithLevelsFunction.enchantWithLevels(lookupProvider, ConstantValue.exactly(30))));
 
         createTable(output,"village/swamp/house", 3.0f, 8.0f,
                 lootItemWithCount(BWGItems.CATTAIL_SPROUT.get(), 1, 4).setWeight(9),
@@ -228,15 +268,32 @@ public class ChestLootGenerator implements LootTableSubProvider {
                 lootItemWithCount(Items.EMERALD, 1, 4).setWeight(2),
                 lootItemWithCount(BWGItems.WHITE_PUFFBALL_STEW.get(), 1, 2).setWeight(5));
 
-        createTable(output, "lonely_cabin/chest", 3.0f, 8.0f,
-                lootItem(Items.TRIAL_KEY).setWeight(1),
+        createTableWithExtraPool(output, "lonely_cabin/chest", 3.0f, 8.0f,
+
+                LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(lootItem(Items.MAP)
+                                .setWeight(1)
+                                        .apply(ExplorationMapFunction.makeExplorationMap().setDestination(BWGStructureTags.ASPEN_MANORS).setMapDecoration(BWGMapDecorationTypes.ASPEN_MANOR.get()))
+                                        .apply(SetNameFunction.setName(Component.translatable("filled_map.aspen_manor"), SetNameFunction.Target.ITEM_NAME))
+                                )
+
+                        .add(lootItem(Items.MAP)
+                                .setWeight(1)
+                                .apply(ExplorationMapFunction.makeExplorationMap()
+                                        .setDestination(BWGStructureTags.ASPEN_MANORS).setMapDecoration(BWGMapDecorationTypes.ASPEN_MANOR.get())))
+                        .add(lootItem(Items.MAP)
+                                .setWeight(1)
+                                .apply(ExplorationMapFunction.makeExplorationMap()
+                                        .setDestination(BWGStructureTags.ERODED_FORTRESS).setMapDecoration(BWGMapDecorationTypes.ERODED_FORTRESS.get()))),
+
                 lootItem(Items.EXPLORER_POTTERY_SHERD).setWeight(2),
                 lootItem(Items.WILD_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(2),
-                lootItemWithCount(Items.BOOK, 1, 9).setWeight(7),
-                lootItem(Items.MAP),
+                lootItemWithCount(Items.BOOK, 1, 9).setWeight(8),
                 lootItem(Items.TOTEM_OF_UNDYING).setWeight(1),
                 lootItemWithCount(Items.EMERALD, 1, 4).setWeight(5),
-                lootItemWithCount(BWGItems.WHITE_PUFFBALL_STEW.get(), 1, 2).setWeight(5));
+                lootItemWithCount(BWGItems.WHITE_PUFFBALL_STEW.get(), 1, 2).setWeight(5)
+        );
 
         createTable(output, "eroded_fort/gravel", 3.0f, 8.0f,
                 lootItem(Items.TRIAL_KEY).setWeight(1),
@@ -275,5 +332,27 @@ public class ChestLootGenerator implements LootTableSubProvider {
         LootPool.Builder pool = LootPool.lootPool().setRolls(UniformGenerator.between(minRolls, maxRolls));
         for (LootPoolEntryContainer.Builder<?> entry : entriesBuilder) pool.add(entry);
         output.accept(BiomesWeveGone.key(Registries.LOOT_TABLE, "chests/" + id), LootTable.lootTable().withPool(pool));
+    }
+
+    private void createTableWithExtraPool(
+            BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output,
+            String id,
+            float minRolls,
+            float maxRolls,
+            LootPool.Builder extraPool,
+            LootPoolEntryContainer.Builder<?>... entriesBuilder
+    ) {
+        LootPool.Builder pool = LootPool.lootPool()
+                .setRolls(UniformGenerator.between(minRolls, maxRolls));
+
+        for (LootPoolEntryContainer.Builder<?> entry : entriesBuilder)
+            pool.add(entry);
+
+        output.accept(
+                BiomesWeveGone.key(Registries.LOOT_TABLE, "chests/" + id),
+                LootTable.lootTable()
+                        .withPool(pool)
+                        .withPool(extraPool)
+        );
     }
 }

@@ -6,10 +6,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:trial_key"
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:explorer_pottery_sherd",
           "weight": 2
         },
@@ -32,11 +28,7 @@
             }
           ],
           "name": "minecraft:book",
-          "weight": 7
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:map"
+          "weight": 8
         },
         {
           "type": "minecraft:item",
@@ -80,6 +72,52 @@
         "max": 8.0,
         "min": 3.0
       }
+    },
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "decoration": "biomeswevegone:aspen_manor",
+              "destination": "biomeswevegone:aspen_manors",
+              "function": "minecraft:exploration_map"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "filled_map.aspen_manor"
+              },
+              "target": "item_name"
+            }
+          ],
+          "name": "minecraft:map"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "decoration": "biomeswevegone:aspen_manor",
+              "destination": "biomeswevegone:aspen_manors",
+              "function": "minecraft:exploration_map"
+            }
+          ],
+          "name": "minecraft:map"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "decoration": "biomeswevegone:eroded_fortress",
+              "destination": "biomeswevegone:eroded_fortress",
+              "function": "minecraft:exploration_map"
+            }
+          ],
+          "name": "minecraft:map"
+        }
+      ],
+      "rolls": 1.0
     }
   ],
   "random_sequence": "biomeswevegone:chests/lonely_cabin/chest"

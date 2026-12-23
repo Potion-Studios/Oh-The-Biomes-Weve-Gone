@@ -143,7 +143,7 @@ public class ModelGenerators {
             simpleBlockItem(BWGBlocks.LUSH_DIRT_PATH.get(), models().getExistingFile(blockBWGTexture(BWGBlocks.LUSH_DIRT_PATH.get())));
             models().withExistingParent(name(BWGBlocks.SANDY_DIRT_PATH.get()), mcLoc("block/dirt_path")).texture("particle", blockBWGTexture(BWGBlocks.SANDY_DIRT.get())).texture("top", mcLoc("block/dirt_path_top")).texture("side", blockBWGTexture(BWGBlocks.SANDY_DIRT_PATH.get(), "side")).texture("bottom", blockBWGTexture(BWGBlocks.SANDY_DIRT.get()));
             simpleBlockItem(BWGBlocks.SANDY_DIRT_PATH.get(), models().getExistingFile(blockBWGTexture(BWGBlocks.SANDY_DIRT_PATH.get())));
-            models().withExistingParent(name(BWGBlocks.PALISADE_DIRT_PATH.get()), mcLoc("block/dirt_path")).texture("particle", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get())).texture("top", mcLoc("block/dirt_path_top")).texture("side", blockBWGTexture(BWGBlocks.PALISADE_DIRT_PATH.get(), "side")).texture("bottom", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get()));
+            models().withExistingParent(name(BWGBlocks.PALISADE_DIRT_PATH.get()), mcLoc("block/dirt_path")).texture("particle", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get())).texture("top", blockBWGTexture(BWGBlocks.PALISADE_DIRT_PATH.get(), "top")).texture("side", blockBWGTexture(BWGBlocks.PALISADE_DIRT_PATH.get(), "side")).texture("bottom", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get()));
             simpleBlockItem(BWGBlocks.PALISADE_DIRT_PATH.get(), models().getExistingFile(blockBWGTexture(BWGBlocks.PALISADE_DIRT_PATH.get())));
             models().withExistingParent(name(BWGBlocks.LUSH_GRASS_BLOCK.get()), mcLoc("block/grass_block")).texture("particle", blockBWGTexture(BWGBlocks.LUSH_DIRT.get())).texture("top", blockBWGTexture(BWGBlocks.LUSH_GRASS_BLOCK.get(), "top")).texture("side", blockBWGTexture(BWGBlocks.LUSH_GRASS_BLOCK.get(), "side")).texture("bottom", blockBWGTexture(BWGBlocks.LUSH_DIRT.get())).texture("overlay", blockBWGTexture(BWGBlocks.LUSH_GRASS_BLOCK.get(), "side_overlay")).renderType("cutout_mipped");
             models().withExistingParent(name(BWGBlocks.PALISADE_GRASS_BLOCK.get()), mcLoc("block/grass_block")).texture("particle", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get())).texture("top", blockBWGTexture(BWGBlocks.PALISADE_GRASS_BLOCK.get(), "top")).texture("side", blockBWGTexture(BWGBlocks.PALISADE_GRASS_BLOCK.get(), "side")).texture("bottom", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get())).texture("overlay", blockBWGTexture(BWGBlocks.PALISADE_GRASS_BLOCK.get(), "side_overlay")).renderType("cutout_mipped");
@@ -354,7 +354,7 @@ public class ModelGenerators {
                     models().cubeBottomTop(name(BWGBlocks.WHITE_PODZOL_DACITE.get()), blockBWGTexture(BWGBlocks.WHITE_PODZOL_DACITE.get()), blockBWGTexture(BWGBlocks.WHITE_DACITE_SET.getBase()), mcLoc("block/podzol_top")));
 
             simpleBlockWithItem(BWGBlocks.BOG_PODZOL.get(),
-                    models().cubeBottomTop(name(BWGBlocks.BOG_PODZOL.get()), blockBWGTexture(BWGBlocks.BOG_PODZOL.get(), "side"), blockTexture(Blocks.DIRT), blockBWGTexture(BWGBlocks.BOG_PODZOL.get(), "top")));
+                    models().cubeBottomTop(name(BWGBlocks.BOG_PODZOL.get()), blockBWGTexture(BWGBlocks.BOG_PODZOL.get()), blockTexture(Blocks.DIRT), blockBWGTexture(BWGBlocks.BOG_PODZOL.get(), "top")));
 
             registerSlab(BWGBlocks.CATTAIL_THATCH_SLAB.get(), BWGBlocks.CATTAIL_THATCH.get());
             registerStairs(BWGBlocks.CATTAIL_THATCH_STAIRS.get(), BWGBlocks.CATTAIL_THATCH.get());
@@ -402,6 +402,18 @@ public class ModelGenerators {
             });
 
             simpleBlockItemExistingModel(BWGBlocks.CARVED_BARREL_CACTUS.get());
+
+            getVariantBuilder(BWGBlocks.PALISADE_FARMLAND.get()).forAllStates(state -> {
+                if (state.getValue(BWGFarmLandBlock.MOISTURE) == BWGFarmLandBlock.MAX_MOISTURE) return ConfiguredModel.builder()
+                        .modelFile(models().withExistingParent(name(BWGBlocks.PALISADE_FARMLAND.get()) + "_moist", "template_farmland")
+                                .texture("dirt", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get()))
+                                .texture("top", blockBWGTexture(BWGBlocks.PALISADE_FARMLAND.get(), "moist"))).build();
+                else return ConfiguredModel.builder()
+                        .modelFile(models().withExistingParent(name(BWGBlocks.PALISADE_FARMLAND.get()), "template_farmland")
+                                .texture("dirt", blockBWGTexture(BWGBlocks.PALISADE_DIRT.get()))
+                                .texture("top", blockBWGTexture(BWGBlocks.PALISADE_FARMLAND.get()))).build();
+            });
+            simpleBlockItemExistingModel(BWGBlocks.PALISADE_FARMLAND.get());
 
             getVariantBuilder(BWGBlocks.SANDY_FARMLAND.get()).forAllStates(state -> {
                 if (state.getValue(BWGFarmLandBlock.MOISTURE) == BWGFarmLandBlock.MAX_MOISTURE) return ConfiguredModel.builder()

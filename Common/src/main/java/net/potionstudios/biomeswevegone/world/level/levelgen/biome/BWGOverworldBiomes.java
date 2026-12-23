@@ -610,8 +610,8 @@ class BWGOverworldBiomes {
         BiomeDefaultFeatures.addLushCavesVegetationFeatures(generationSettings);
 
         MobSpawnSettings.Builder spawnSettings = new MobSpawnSettings.Builder();
-        addSpawn(spawnSettings, BWGEntityType.MAN_O_WAR.get(), 180, 20, 50);
-        BiomeDefaultFeatures.warmOceanSpawns(spawnSettings, 10, 4);
+        addSpawn(spawnSettings, BWGEntityType.MAN_O_WAR.get(), 25, 4, 6);
+        BiomeDefaultFeatures.warmOceanSpawns(spawnSettings, 1, 1);
         float temperature = 1.0F;
         return new Biome.BiomeBuilder().hasPrecipitation(true).temperature(temperature).downfall(0.8F).specialEffects((new BiomeSpecialEffects.Builder()).waterColor(4445678).waterFogColor(270131).grassColorOverride(10275901).foliageColorOverride(10275901).waterFogColor(2835532).fogColor(12638463).skyColor(OverworldBiomes.calculateSkyColor(temperature)).ambientMoodSound(AmbientMoodSettings.LEGACY_CAVE_SETTINGS).build()).mobSpawnSettings(spawnSettings.build()).generationSettings(generationSettings.build()).build();
     }

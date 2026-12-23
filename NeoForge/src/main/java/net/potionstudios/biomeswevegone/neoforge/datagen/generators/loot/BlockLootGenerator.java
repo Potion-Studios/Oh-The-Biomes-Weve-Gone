@@ -180,6 +180,7 @@ class BlockLootGenerator extends BlockLootSubProvider {
 
         add(BWGBlocks.PALISADE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block, BWGBlocks.PALISADE_DIRT.get()));
         dropOther(BWGBlocks.PALISADE_DIRT_PATH.get(), BWGBlocks.PALISADE_DIRT.get());
+        dropOther(BWGBlocks.PALISADE_FARMLAND.get(), BWGBlocks.PALISADE_DIRT.get());
 
         add(BWGBlocks.BIRD_NEST.get(), block -> createSingleItemTableWithSilkTouch(block, Items.STICK));
 

@@ -187,15 +187,15 @@
     "water_creature": [
       {
         "type": "biomeswevegone:man_o_war",
-        "maxCount": 50,
-        "minCount": 20,
-        "weight": 180
+        "maxCount": 6,
+        "minCount": 4,
+        "weight": 25
       },
       {
         "type": "minecraft:squid",
         "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
+        "minCount": 1,
+        "weight": 1
       },
       {
         "type": "minecraft:dolphin",

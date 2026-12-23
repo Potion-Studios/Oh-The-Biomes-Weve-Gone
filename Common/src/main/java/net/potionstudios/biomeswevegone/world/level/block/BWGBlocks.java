@@ -64,7 +64,7 @@ public class BWGBlocks {
 
     public static final Supplier<Block> FORAGERS_TABLE = registerBlockItem("foragers_table", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.FLETCHING_TABLE)));
 
-    public static final Supplier<SnowyDirtBlock> BOG_PODZOL = registerBlockItem("bog_podzol", () -> new SnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PODZOL).mapColor(MapColor.TERRACOTTA_RED)));
+    public static final Supplier<BWGBonemealableSnowyDirtBlock> BOG_PODZOL = registerBlockItem("bog_podzol", () -> new BWGBonemealableSnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PODZOL).mapColor(MapColor.TERRACOTTA_RED), BWGOverworldConfiguredFeatures.BOG_PODZOL_PATCH_BONEMEAL));
     public static final Supplier<Block> PEAT = registerBasicBlockWithItem("peat", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
     public static final Supplier<Block> SANDY_DIRT = registerBasicBlockWithItem("sandy_dirt", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
     public static final Supplier<DirtPathBlock> SANDY_DIRT_PATH = registerBlockItem("sandy_dirt_path", () -> new BWGDirtPathBlock(SANDY_DIRT));
@@ -78,9 +78,7 @@ public class BWGBlocks {
     public static final Supplier<Block> PALISADE_DIRT = registerBasicBlockWithItem("palisade_dirt", BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT));
     public static final Supplier<BWGSpreadableBlock> PALISADE_GRASS_BLOCK = registerBlockItem("palisade_grass_block", () -> new BWGSpreadableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK), PALISADE_DIRT));
     public static final Supplier<DirtPathBlock> PALISADE_DIRT_PATH = registerBlockItem("palisade_dirt_path", () -> new BWGDirtPathBlock(PALISADE_DIRT));
-    public static final Supplier<HangingLeavesBlock> HANGING_PALISADE_LEAVES = registerBlockItem("hanging_palisade_leaves", () -> new HangingLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_WHITE).noCollission()));
-
-    public static final Supplier<BirdNestBlock> BIRD_NEST = registerBlockItem("bird_nest", () -> new BirdNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+    public static final Supplier<BWGFarmLandBlock> PALISADE_FARMLAND = registerBlockItem("palisade_farmland", PlatformHandler.PLATFORM_HANDLER.bwgFarmLandBlock(PALISADE_DIRT));
 
     public static final BWGSandSet BLACK_SAND_SET = new BWGSandSet("black", 5197647);
     public static final BWGSandSet WHITE_SAND_SET = new BWGSandSet("white", 15395562);
@@ -149,12 +147,13 @@ public class BWGBlocks {
 
     /** Roses */
     public static final FlowerBlockFeature ROSE = registerFlower("rose", Block.box(5.0, 0.0, 5.0, 11.0, 12.0, 11.0));
+    public static final Supplier<Block> ROSE_PETAL_BLOCK = registerBasicBlockWithItem("rose_petal_block", BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.AZALEA));
     public static final FlowerBlockFeature OSIRIA_ROSE = registerFlower("osiria_rose", Block.box(5.0, 0.0, 5.0, 11.0, 12.0, 11.0));
     public static final FlowerBlockFeature BLACK_ROSE = registerFlower("black_rose", Block.box(5.0, 0.0, 5.0, 11.0, 12.0, 11.0));
+    public static final FlowerBlockFeature WINTER_ROSE = registerFlower("winter_rose", Block.box(5.0, 0.0, 5.0, 11.0, 12.0, 11.0));
     public static final FlowerBlockFeature CYAN_ROSE = registerFlower("cyan_rose", Block.box(5.0, 0.0, 5.0, 11.0, 12.0, 11.0));
     public static final FlowerBlockFeature BLUE_ROSE = registerFlower("blue_rose", Block.box(5.0, 0.0, 5.0, 11.0, 12.0, 11.0));
     public static final Supplier<TallFlowerBlock> BLUE_ROSE_BUSH = registerTallFlower("blue_rose_bush");
-    public static final Supplier<Block> ROSE_PETAL_BLOCK = registerBasicBlockWithItem("rose_petal_block", BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.AZALEA));
 
     /** Tulips */
     public static final FlowerBlockFeature CYAN_TULIP = registerFlower("cyan_tulip", Block.box(5.0, 0.0, 5.0, 11.0, 13.0, 11.0));
@@ -216,10 +215,9 @@ public class BWGBlocks {
     public static final FlowerBlockFeature WINTER_SUCCULENT = registerFlower("winter_succulent", Block.box(4.0, 0.0, 4.0, 12.0, 15.0, 12.0));
 
     /** Snowy Plants */
-    public static final PottedBlock SNOWDROPS = createPottedVariant("snowdrops", () -> new BWGPlacementBushBlock(BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(0.0f).noCollission().noOcclusion(), Block.box(2.0D, 0.0D, 2.0D, 14.0D, 14.0D, 14.0D), BWGBlockTags.SNOWY_PLANT_PLACEABLE));
-    public static final PottedBlock WINTER_CYCLAMEN = createPottedVariant("winter_cyclamen", () -> new BWGPlacementBushBlock(BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(0.0f).noCollission().noOcclusion(), Block.box(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D), BWGBlockTags.SNOWY_PLANT_PLACEABLE));
-    public static final PottedBlock WINTER_ROSE = createPottedVariant("winter_rose", () -> new BWGPlacementBushBlock(BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(0.0f).noCollission().noOcclusion(), Block.box(5.0D, 0.0D, 5.0D, 11.0D, 12.0D, 11.0D), BWGBlockTags.SNOWY_PLANT_PLACEABLE));
-    public static final PottedBlock WINTER_SCILLA = createPottedVariant("winter_scilla", () -> new BWGPlacementBushBlock(BlockBehaviour.Properties.of().sound(SoundType.GRASS).strength(0.0f).noCollission().noOcclusion(), Block.box(3.0D, 0.0D, 3.0D, 13.0D, 11.0D, 13.0D), BWGBlockTags.SNOWY_PLANT_PLACEABLE));
+    public static final PottedBlock SNOWDROPS = registerFlower("snowdrops", Block.box(2.0D, 0.0D, 2.0D, 14.0D, 14.0D, 14.0D));
+    public static final PottedBlock WINTER_CYCLAMEN = registerFlower("winter_cyclamen", Block.box(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D));
+    public static final PottedBlock WINTER_SCILLA = registerFlower("winter_scilla", Block.box(3.0D, 0.0D, 3.0D, 13.0D, 11.0D, 13.0D));
 
     /** Cattails */
     public static final Supplier<CattailPlantBlock> CATTAIL = registerBlock("cattail", () -> new CattailPlantBlock(BWGItemReferences.CATTAIL_SPROUT));
@@ -260,10 +258,14 @@ public class BWGBlocks {
 
     public static final Supplier<PoisonIvyBlock> POISON_IVY = registerBlockItem("poison_ivy", PoisonIvyBlock::new);
     public static final Supplier<VineBlock> SKYRIS_VINE = registerBlockItem("skyris_vine", () -> new VineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.VINE)));
+    public static final Supplier<HangingLeavesBlock> HANGING_PALISADE_LEAVES = registerBlockItem("hanging_palisade_leaves", () -> new HangingLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_WHITE).noCollission()));
 
-    public static final Supplier<TreeBranchBlock> WITCH_HAZEL_BRANCH = registerBlockItem("witch_hazel_branch", TreeBranchBlock::new);
+    public static final Supplier<BirdNestBlock> BIRD_NEST = registerBlockItem("bird_nest", () -> new BirdNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+
     public static final Supplier<WitchHazelBlossomBlock> WITCH_HAZEL_BLOSSOM = registerBlockItem("witch_hazel_blossom", WitchHazelBlossomBlock::new);
-
+    public static final Supplier<TreeBranchBlock> WITCH_HAZEL_BRANCH = registerBlockItem("witch_hazel_branch", TreeBranchBlock::new);
+    public static final Supplier<TreeBranchBlock> FIR_BRANCH = registerBlockItem("fir_branch", TreeBranchBlock::new);
+    public static final Supplier<TreeBranchBlock> FROSTED_FIR_BRANCH = registerBlockItem("frosted_fir_branch", TreeBranchBlock::new);
     public static final Supplier<TreeBranchBlock> SHELF_FUNGI = registerBlockItem("shelf_fungi", TreeBranchBlock::new);
 
     public static final Supplier<TreeBranchBlock> OLIVE_MOSS_SPROUTS = registerBlockItem("olive_moss_sprouts", TreeBranchBlock::new);
@@ -290,6 +292,8 @@ public class BWGBlocks {
     public static final Supplier<BWGFruitBlock> YUCCA_FRUIT_BLOCK = registerBlock("yucca_fruit", () -> new BWGFruitBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).randomTicks().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY), BWGItemReferences.YUCCA_FRUIT, BWGBlockReferences.RIPE_YUCCA_LEAVES));
     public static final Supplier<SoulFruitBlock> SOUL_FRUIT_BLOCK = registerBlock("soul_fruit", SoulFruitBlock::new);
     public static final Supplier<BWGFruitBlock> VETAL_FRUIT_BLOCK = registerBlock("vetal_fruit", () -> new BWGFruitBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).randomTicks().sound(SoundType.SWEET_BERRY_BUSH).pushReaction(PushReaction.DESTROY), BWGItemReferences.VETAL, BWGBlockReferences.RIPE_PALISADE_LEAVES));
+    public static final Supplier<CaveVinesBlock> IRONWOOD_GLOW_CHERRIES = registerBlock("ironwood_glow_cherries", () -> new BWGCaveVinesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES), BWGItemReferences.IRONWOOD_GLOW_CHERRIES, () -> BWGBlocks.IRONWOOD_GLOW_CHERRIES_PLANT.get()));
+    public static final Supplier<CaveVinesPlantBlock> IRONWOOD_GLOW_CHERRIES_PLANT = registerBlock("ironwood_glow_cherries_plant", () -> new BWGCaveVinesPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES_PLANT), BWGItemReferences.IRONWOOD_GLOW_CHERRIES, BWGBlocks.IRONWOOD_GLOW_CHERRIES));
 
     public static final BWGBlockSet DACITE_SET = new BWGBlockSet("dacite", MapColor.TERRACOTTA_BROWN);
     public static final BWGBlockSet DACITE_BRICKS_SET = new BWGBlockSet("dacite_bricks", "dacite_brick", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(MapColor.TERRACOTTA_BROWN));
@@ -299,8 +303,8 @@ public class BWGBlocks {
     public static final BWGBlockSet DACITE_COBBLESTONE_SET = new BWGBlockSet("dacite_cobblestone", BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE).mapColor(MapColor.TERRACOTTA_BROWN));
     public static final Supplier<RotatedPillarBlock> DACITE_PILLAR = registerBlockItem("dacite_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN)));
     public static final BWGBlockSet DACITE_TILES_SET = new BWGBlockSet("dacite_tiles", "dacite_tile", MapColor.TERRACOTTA_BROWN);
-    public static final Supplier<SnowyDirtBlock> PODZOL_DACITE = registerBlockItem("podzol_dacite", () -> new SnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN)));
     public static final Supplier<BWGSpreadableBlock> OVERGROWN_DACITE = registerBlockItem("overgrown_dacite", () -> new BWGSpreadableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).randomTicks(), DACITE_SET::getBase));
+    public static final Supplier<BWGBonemealableSnowyDirtBlock> PODZOL_DACITE = registerBlockItem("podzol_dacite", () -> new BWGBonemealableSnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN), BWGOverworldConfiguredFeatures.PODZOL_DACITE_PATCH_BONEMEAL));
 
     public static final BWGBlockSet WHITE_DACITE_SET = new BWGBlockSet("white_dacite", MapColor.TERRACOTTA_WHITE);
     public static final BWGBlockSet WHITE_DACITE_BRICKS_SET = new BWGBlockSet("white_dacite_bricks", "white_dacite_brick", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(MapColor.TERRACOTTA_WHITE));
@@ -310,8 +314,8 @@ public class BWGBlocks {
     public static final BWGBlockSet WHITE_DACITE_COBBLESTONE_SET = new BWGBlockSet("white_dacite_cobblestone", BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE).mapColor(MapColor.TERRACOTTA_WHITE));
     public static final Supplier<RotatedPillarBlock> WHITE_DACITE_PILLAR = registerBlockItem("white_dacite_pillar", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_WHITE)));
     public static final BWGBlockSet WHITE_DACITE_TILES_SET = new BWGBlockSet("white_dacite_tiles", "white_dacite_tile", MapColor.TERRACOTTA_WHITE);
-    public static final Supplier<SnowyDirtBlock> WHITE_PODZOL_DACITE = registerBlockItem("white_podzol_dacite", () -> new SnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_WHITE)));
     public static final Supplier<BWGSpreadableBlock> WHITE_OVERGROWN_DACITE = registerBlockItem("white_overgrown_dacite", () -> new BWGSpreadableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).randomTicks(), WHITE_DACITE_SET::getBase));
+    public static final Supplier<BWGBonemealableSnowyDirtBlock> WHITE_PODZOL_DACITE = registerBlockItem("white_podzol_dacite", () -> new BWGBonemealableSnowyDirtBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_WHITE), BWGOverworldConfiguredFeatures.WHITE_PODZOL_DACITE_PATCH_BONEMEAL));
 
     public static final Supplier<BWGSpreadableBlock> OVERGROWN_STONE = registerBlockItem("overgrown_stone", () -> new BWGSpreadableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).randomTicks(), () -> Blocks.STONE));
 
@@ -348,12 +352,6 @@ public class BWGBlocks {
     public static final Supplier<EquipableCarvedPalePumpkinBlock> CARVED_PALE_PUMPKIN = registerBlockItem("carved_pale_pumpkin", EquipableCarvedPalePumpkinBlock::new);
     public static final Supplier<PaleCarvedPumpkinBlock> PALE_JACK_O_LANTERN = registerBlockItem("pale_jack_o_lantern", PaleCarvedPumpkinBlock::new);
     public static final Supplier<PumpkinBurrowBlock> PUMPKIN_BURROW = registerBlock("pumpkin_burrow", () -> new PumpkinBurrowBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PUMPKIN)));
-
-    public static final Supplier<CaveVinesBlock> IRONWOOD_GLOW_CHERRIES = registerBlock("ironwood_glow_cherries", () -> new BWGCaveVinesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES), BWGItemReferences.IRONWOOD_GLOW_CHERRIES, () -> BWGBlocks.IRONWOOD_GLOW_CHERRIES_PLANT.get()));
-    public static final Supplier<CaveVinesPlantBlock> IRONWOOD_GLOW_CHERRIES_PLANT = registerBlock("ironwood_glow_cherries_plant", () -> new BWGCaveVinesPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAVE_VINES_PLANT), BWGItemReferences.IRONWOOD_GLOW_CHERRIES, BWGBlocks.IRONWOOD_GLOW_CHERRIES));
-
-    public static final Supplier<TreeBranchBlock> FIR_BRANCH = registerBlockItem("fir_branch", TreeBranchBlock::new);
-    public static final Supplier<TreeBranchBlock> FROSTED_FIR_BRANCH = registerBlockItem("frosted_fir_branch", TreeBranchBlock::new);
 
     private static FlowerBlockFeature registerFlower(String key) {
         Supplier<? extends Block> flower = registerBlockItem(key, () -> new BWGFlowerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_TULIP).noOcclusion()));

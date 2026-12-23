@@ -33,6 +33,10 @@ public final class BWGBlockTags {
     public static final TagKey<Block> WHITE_DACITE_BRICKS = create("white_dacite_bricks");
     public static final TagKey<Block> FROSTED_AMBER_BRICKS = create("frosted_amber_bricks");
 
+    public static final TagKey<Block> DACITE_REPLACEABLE = create("dacite_replaceable");
+    public static final TagKey<Block> WHITE_DACITE_REPLACEABLE = create("white_dacite_replaceable");
+    public static final TagKey<Block> BOG_PODZOL_REPLACEABLE = create("bog_podzol_replaceable");
+
     public static final TagKey<Block> GLOWCANE = create("glowcane");
     public static final TagKey<Block> GLOW_BOTTLE = create("glow_bottle");
 

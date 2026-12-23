@@ -156,6 +156,10 @@ public class TagsGenerator {
             tag(BWGBlockTags.FROSTED_AMBER_BRICKS).add(BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase(), BWGBlocks.CHISELED_FROSTED_AMBER_BRICKS_SET.getBase());
             tag(BWGBlockTags.GLOW_BOTTLE).add(BWGBlocks.BLUE_GLOW_BOTTLE.get(), BWGBlocks.GREEN_GLOW_BOTTLE.get(), BWGBlocks.RED_GLOW_BOTTLE.get(), BWGBlocks.YELLOW_GLOW_BOTTLE.get());
 
+            tag(BWGBlockTags.DACITE_REPLACEABLE).add(BWGBlocks.DACITE_SET.getBase());
+            tag(BWGBlockTags.WHITE_DACITE_REPLACEABLE).add(BWGBlocks.WHITE_DACITE_SET.getBase());
+            tag(BWGBlockTags.BOG_PODZOL_REPLACEABLE).add(Blocks.DIRT);
+
             tag(BWGBlockTags.BLACK_ICE).add(BWGBlocks.BLACK_ICE.get(), BWGBlocks.PACKED_BLACK_ICE.get());
             tag(BWGBlockTags.BOREALIS_ICE).add(BWGBlocks.BOREALIS_ICE.get(), BWGBlocks.PACKED_BOREALIS_ICE.get());
             tag(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON).addTag(BWGBlockTags.BLACK_ICE).addTag(BWGBlockTags.BOREALIS_ICE);
@@ -183,7 +187,7 @@ public class TagsGenerator {
             tag(BlockTags.SAND).add(BWGBlocks.SANDY_DIRT.get(), BWGBlocks.CRACKED_SAND.get());
             tag(Tags.Blocks.BUDDING_BLOCKS).add(BWGWood.IMBUED_BLUE_ENCHANTED_WOOD.get(), BWGWood.IMBUED_GREEN_ENCHANTED_WOOD.get());
             tag(Tags.Blocks.VILLAGER_JOB_SITES).add(BWGBlocks.FORAGERS_TABLE.get());
-            tag(Tags.Blocks.VILLAGER_FARMLANDS).add(BWGBlocks.LUSH_FARMLAND.get(), BWGBlocks.SANDY_FARMLAND.get());
+            tag(Tags.Blocks.VILLAGER_FARMLANDS).add(BWGBlocks.LUSH_FARMLAND.get(), BWGBlocks.PALISADE_FARMLAND.get(),BWGBlocks.SANDY_FARMLAND.get());
             tag(BlockTags.ENDERMAN_HOLDABLE).add(BWGBlocks.PALE_PUMPKIN.get(), BWGBlocks.CARVED_PALE_PUMPKIN.get(),
                     BWGBlocks.WINDSWEPT_SAND_SET.getSand(), BWGBlocks.BLACK_SAND_SET.getSand(), BWGBlocks.WHITE_SAND_SET.getSand(), BWGBlocks.BLUE_SAND_SET.getSand(), BWGBlocks.PURPLE_SAND_SET.getSand(), BWGBlocks.PINK_SAND_SET.getSand(),
                     BWGBlocks.GREEN_MUSHROOM.get(), BWGBlocks.WEEPING_MILKCAP.get(), BWGBlocks.WOOD_BLEWIT.get());
@@ -331,6 +335,11 @@ public class TagsGenerator {
             copy(BlockTags.WOOL_CARPETS, ItemTags.WOOL_CARPETS);
             copy(BWGBlockTags.RED_ROCK_BRICKS, BWGItemTags.RED_ROCK_BRICKS);
             copy(BWGBlockTags.DACITE_BRICKS, BWGItemTags.DACITE_BRICKS);
+
+            copy(BWGBlockTags.DACITE_REPLACEABLE, BWGItemTags.DACITE_REPLACEABLE);
+            copy(BWGBlockTags.WHITE_DACITE_REPLACEABLE, BWGItemTags.WHITE_DACITE_REPLACEABLE);
+            copy(BWGBlockTags.BOG_PODZOL_REPLACEABLE, BWGItemTags.BOG_PODZOL_REPLACEABLE);
+
             copy(BWGBlockTags.WHITE_DACITE_BRICKS, BWGItemTags.WHITE_DACITE_BRICKS);
             copy(BWGBlockTags.FROSTED_AMBER_BRICKS, BWGItemTags.FROSTED_AMBER_BRICKS);
             copy(BWGBlockTags.GLOW_BOTTLE, BWGItemTags.GLOW_BOTTLE);

@@ -80,6 +80,7 @@ public class BWGItems {
 
     public static final Supplier<Item> BLUEBERRIES = registerSimpleItem("blueberries", () -> new ItemNameBlockItem(BWGBlocks.BLUEBERRY_BUSH.get() , new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())));
     public static final Supplier<Item> BLUEBERRY_PIE = registerSimpleItem("blueberry_pie", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.3f).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Supplier<Item> IRONWOOD_GLOW_CHERRIES = registerSimpleItem("ironwood_glow_cherries", () -> new ItemNameBlockItem(BWGBlocks.IRONWOOD_GLOW_CHERRIES.get(), new Item.Properties().food(Foods.GLOW_BERRIES)));
 
     public static final Supplier<Item> ODDION_BULB = registerSimpleItem("oddion_bulb", () -> new ItemNameBlockItem(BWGBlocks.ODDION_CROP.get(), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.35f).build())));
     public static final Supplier<Item> COOKED_ODDION_BULB = registerSimpleItem("cooked_oddion_bulb", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5f).build())));
@@ -111,7 +112,6 @@ public class BWGItems {
     public static final Supplier<Item> FROSTED_AMBER_CLUMP = registerSimpleItem("frosted_amber_clump", () -> new Item(new Item.Properties()));
     public static final Supplier<FrostedAmberBottleItem> FROST_AMBER_BOTTLE = registerSimpleItem("frost_amber_bottle", () -> new FrostedAmberBottleItem(new Item.Properties()));
 
-    public static final Supplier<Item> IRONWOOD_GLOW_CHERRIES = registerSimpleItem("ironwood_glow_cherries", () -> new ItemNameBlockItem(BWGBlocks.IRONWOOD_GLOW_CHERRIES.get(), new Item.Properties().food(Foods.GLOW_BERRIES)));
 
     private static Supplier<SpawnEggItem> registerSpawnEgg(String id, Supplier<EntityType<? extends Mob>> entity, int backgroundColor, int highlightColor) {
         Supplier<SpawnEggItem> supplier = PlatformHandler.PLATFORM_HANDLER.createSpawnEgg(entity, backgroundColor, highlightColor);

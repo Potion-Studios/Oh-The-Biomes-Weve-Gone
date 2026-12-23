@@ -4,6 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.potionstudios.biomeswevegone.BiomesWeveGone;
 
 /**
@@ -36,6 +37,10 @@ public final class BWGItemTags {
     public static final TagKey<Item> DACITE_BRICKS = create("dacite_bricks");
     public static final TagKey<Item> WHITE_DACITE_BRICKS = create("white_dacite_bricks");
     public static final TagKey<Item> FROSTED_AMBER_BRICKS = create("frosted_amber_bricks");
+
+    public static final TagKey<Item> DACITE_REPLACEABLE = create("dacite_replaceable");
+    public static final TagKey<Item> WHITE_DACITE_REPLACEABLE = create("white_dacite_replaceable");
+    public static final TagKey<Item> BOG_PODZOL_REPLACEABLE = create("bog_podzol_replaceable");
 
     public static final TagKey<Item> GLOWCANE_POWDER = create("glowcane_powder");
     public static final TagKey<Item> GLOWCANE_SHOOT = create("glowcane_shoot");

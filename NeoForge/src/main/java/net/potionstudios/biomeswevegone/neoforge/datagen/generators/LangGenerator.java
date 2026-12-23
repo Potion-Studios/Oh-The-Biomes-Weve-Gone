@@ -123,6 +123,7 @@ public class LangGenerator extends LanguageProvider {
         add("filled_map.bog_trial", "Bog Trial Explorer Map");
         add("filled_map.lonely_cabin", "Lonely Cabin Explorer Map");
         add("filled_map.eroded_fortress", "Eroded Fortress Explorer Map");
+        add("filled_map.aspen_manor", "Aspen Manor Explorer Map");
 
         add("biomeswevegone.commands.reload.success", "Successfully reloaded all configs");
         add("biomeswevegone.commands.reload.misc.success", "Successfully reloaded misc config");

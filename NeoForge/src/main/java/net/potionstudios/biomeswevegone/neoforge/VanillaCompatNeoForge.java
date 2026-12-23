@@ -69,6 +69,8 @@ public class VanillaCompatNeoForge {
                 event.setFinalState(BWGBlocks.LUSH_FARMLAND.get().defaultBlockState());
             else if (state.is(BWGBlocks.SANDY_DIRT.get()))
                 event.setFinalState(BWGBlocks.SANDY_FARMLAND.get().defaultBlockState());
+            else if (state.is(BWGBlocks.PALISADE_DIRT.get()))
+                event.setFinalState(BWGBlocks.PALISADE_FARMLAND.get().defaultBlockState());
             else if (state.is(BWGBlocks.PEAT.get()))
                 event.setFinalState(Blocks.FARMLAND.defaultBlockState());
             else if (state.is(BWGBlocks.BOG_PODZOL.get()))

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
     "bottom": "minecraft:block/dirt",
-    "side": "biomeswevegone:block/bog_podzol_side",
+    "side": "biomeswevegone:block/bog_podzol",
     "top": "biomeswevegone:block/bog_podzol_top"
   }
 }

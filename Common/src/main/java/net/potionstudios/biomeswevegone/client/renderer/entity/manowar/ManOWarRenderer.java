@@ -32,18 +32,21 @@ public class ManOWarRenderer<T extends ManOWar> extends GeoEntityRenderer<T> {
     }
 
     @Override
-    protected void applyRotations(T animatable, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTick, float nativeScale) {
-        float i = Mth.lerp(partialTick, animatable.xBodyRotO, animatable.xBodyRot);
-        float j = Mth.lerp(partialTick, animatable.zBodyRotO, animatable.zBodyRot);
-        poseStack.translate(0.0D, 0.5D, 0.0D);
+    protected void applyRotations(T animatable, PoseStack poseStack, float ageInTicks,
+                                  float rotationYaw, float partialTick, float nativeScale) {
+        float xRot = Mth.lerp(partialTick, animatable.xBodyRotO, animatable.xBodyRot);
+        float zRot = Mth.lerp(partialTick, animatable.zBodyRotO, animatable.zBodyRot);
+
+        poseStack.translate(0.0D, 0.0D, 0.0D);
+
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - rotationYaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(i));
-        poseStack.mulPose(Axis.YP.rotationDegrees(j));
-        poseStack.translate(0.0D, -1.2000000476837158D, 0.0D);
+        poseStack.mulPose(Axis.XP.rotationDegrees(xRot));
+        poseStack.mulPose(Axis.YP.rotationDegrees(zRot));
     }
 
     @Override
     protected float getShadowRadius(@NotNull T entity) {
-	    return entity.isBaby() ? 0.5f : 0.8f;
+        return 0.0F;
     }
+
 }

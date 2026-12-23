@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.potionstudios.biomeswevegone.BiomesWeveGone;
+import net.potionstudios.biomeswevegone.tags.BWGBlockTags;
 import net.potionstudios.biomeswevegone.world.level.block.BWGBlocks;
 import net.potionstudios.biomeswevegone.world.level.block.wood.BWGWood;
 import net.potionstudios.biomeswevegone.world.level.levelgen.BWGWorldGenerationUtil;
@@ -164,6 +165,11 @@ public class BWGOverworldConfiguredFeatures {
             () -> new ConfigurableFreezeTopLayer.Config(BlockStateProvider.simple(BWGBlocks.BOREALIS_ICE.get()), BlockStateProvider.simple(Blocks.SNOW))
     );
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PODZOL_DACITE_VEGETATION = ConfiguredFeaturesUtil.createConfiguredFeature("podzol_dacite_vegetation",
+            Feature.SIMPLE_BLOCK,
+            () -> new SimpleBlockConfiguration(new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BWGBlocks.SHRUB.getBlockState(), 1).add(Blocks.FERN.defaultBlockState(), 25).add(Blocks.LARGE_FERN.defaultBlockState(), 15).add(BWGBlocks.GREEN_MUSHROOM.get().defaultBlockState(), 2).add(BWGBlocks.WEEPING_MILKCAP.get().defaultBlockState(), 2)))
+    );
+
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_MOSS_VEGETATION = ConfiguredFeaturesUtil.createConfiguredFeature("olive_moss_vegetation",
             Feature.SIMPLE_BLOCK,
             () -> new SimpleBlockConfiguration(new WeightedStateProvider(new SimpleWeightedRandomList.Builder<BlockState>().add(BWGBlocks.SHRUB.getBlockState(), 4).add(BWGWood.TUSCANY_CYPRESS_SAPLING.getBlockState(), 7).add(BWGBlocks.OLIVE_MOSS_CARPET.get().defaultBlockState(), 25).add(BWGBlocks.PRAIRIE_GRASS.get().defaultBlockState(), 50).add(BWGBlocks.TALL_PRAIRIE_GRASS.get().defaultBlockState(), 10)))
@@ -172,6 +178,21 @@ public class BWGOverworldConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> OLIVE_MOSS_PATCH_BONEMEAL = ConfiguredFeaturesUtil.createConfiguredFeature("olive_moss_patch_bonemeal",
             Feature.VEGETATION_PATCH,
             holder -> new VegetationPatchConfiguration(BlockTags.MOSS_REPLACEABLE, BlockStateProvider.simple(BWGBlocks.OLIVE_MOSS_BLOCK.get()), PlacementUtils.inlinePlaced(holder.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(OLIVE_MOSS_VEGETATION)), CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.6F, UniformInt.of(1, 2), 0.75F)
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PODZOL_DACITE_PATCH_BONEMEAL = ConfiguredFeaturesUtil.createConfiguredFeature("podzol_dacite_patch_bonemeal",
+            Feature.VEGETATION_PATCH,
+            holder -> new VegetationPatchConfiguration(BWGBlockTags.DACITE_BRICKS, BlockStateProvider.simple(BWGBlocks.PODZOL_DACITE.get()), PlacementUtils.inlinePlaced(holder.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(PODZOL_DACITE_VEGETATION)), CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.2F, UniformInt.of(1, 2), 0.75F)
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_PODZOL_DACITE_PATCH_BONEMEAL = ConfiguredFeaturesUtil.createConfiguredFeature("white_podzol_dacite_patch_bonemeal",
+            Feature.VEGETATION_PATCH,
+            holder -> new VegetationPatchConfiguration(BWGBlockTags.WHITE_DACITE_BRICKS, BlockStateProvider.simple(BWGBlocks.PODZOL_DACITE.get()), PlacementUtils.inlinePlaced(holder.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(PODZOL_DACITE_VEGETATION)), CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.2F, UniformInt.of(1, 2), 0.75F)
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> BOG_PODZOL_PATCH_BONEMEAL = ConfiguredFeaturesUtil.createConfiguredFeature("bog_podzol_patch_bonemeal",
+            Feature.VEGETATION_PATCH,
+            holder -> new VegetationPatchConfiguration(BlockTags.DIRT, BlockStateProvider.simple(BWGBlocks.BOG_PODZOL.get()), PlacementUtils.inlinePlaced(holder.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(PODZOL_DACITE_VEGETATION)), CaveSurface.FLOOR, ConstantInt.of(1), 0.0F, 5, 0.2F, UniformInt.of(1, 2), 0.75F)
     );
 
     public static void init() {
