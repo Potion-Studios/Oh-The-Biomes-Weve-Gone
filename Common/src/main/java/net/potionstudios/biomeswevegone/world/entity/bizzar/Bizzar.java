@@ -22,6 +22,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.JumpControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -35,7 +36,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.potionstudios.biomeswevegone.client.particle.BWGParticles;
 import net.potionstudios.biomeswevegone.config.configs.BWGMobSpawnConfig;
 import net.potionstudios.biomeswevegone.sounds.BWGSounds;
@@ -79,9 +82,8 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 	@Nullable private BizzarBlizzardGoal blizzardGoal;
 
-	private int hopCooldown = 50;
-	private boolean walkingMode;
-	private boolean wasNavigating;
+	private int jumpDelayTicks;
+	private boolean wasOnGround;
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
 	@Nullable
 	private UUID persistentAngerTarget;
@@ -89,6 +91,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	public Bizzar(EntityType<? extends TamableAnimal> entityType, Level level) {
 		super(entityType, level);
 		this.moveControl = new BizzarMoveControl(this);
+		this.jumpControl = new BizzarJumpControl(this);
 		this.xpReward = 6;
 	}
 
@@ -368,20 +371,10 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		if (!this.level().isClientSide()) {
 			boolean navigating = !this.getNavigation().isDone();
-			if (navigating && !this.wasNavigating)
-				this.walkingMode = this.random.nextInt(5) == 0;
-			this.wasNavigating = navigating;
-			this.entityData.set(DATA_HOPPING, navigating && !this.walkingMode && !this.isInWater() && !this.isInLava());
+			this.entityData.set(DATA_HOPPING, navigating && !this.isInWater() && !this.isInLava() && !this.isOrderedToSit() && !this.isBlizzarding());
 
 			if (this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
 				this.freezeWaterAround();
-
-			if (this.hopCooldown > 0)
-				this.hopCooldown--;
-			else if (!navigating && this.onGround() && !this.isOrderedToSit() && !this.isBlizzarding()) {
-				this.getJumpControl().jump();
-				this.hopCooldown = 50 + this.random.nextInt(101);
-			}
 		}
 
 		// Blizzard cooldown particles
@@ -436,6 +429,84 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	}
 
 	@Override
+	public void customServerAiStep() {
+		super.customServerAiStep();
+
+		if (this.jumpDelayTicks > 0)
+			this.jumpDelayTicks--;
+
+		if (this.isInWater() || this.isInLava() || this.isOrderedToSit() || this.isBlizzarding()) {
+			this.wasOnGround = this.onGround();
+			return;
+		}
+
+		if (this.onGround()) {
+			if (!this.wasOnGround) {
+				this.setJumping(false);
+				this.setLandingDelay();
+			}
+
+			BizzarJumpControl jumpControl = (BizzarJumpControl)this.jumpControl;
+			if (!jumpControl.wantJump()) {
+				if (this.moveControl.hasWanted() && this.jumpDelayTicks == 0) {
+					Path path = this.getNavigation().getPath();
+					Vec3 nextPosition = new Vec3(this.moveControl.getWantedX(), this.moveControl.getWantedY(), this.moveControl.getWantedZ());
+					if (path != null && !path.isDone())
+						nextPosition = path.getNextEntityPos(this);
+
+					this.facePoint(nextPosition.x, nextPosition.z);
+					this.startJumping();
+				}
+			} else if (!jumpControl.canJump()) {
+				jumpControl.setCanJump(true);
+			}
+		}
+
+		this.wasOnGround = this.onGround();
+	}
+
+	@Override
+	protected float getJumpPower() {
+		float jumpPower = 0.3F;
+		if (this.horizontalCollision || this.moveControl.hasWanted() && this.moveControl.getWantedY() > this.getY() + 0.5D)
+			jumpPower = 0.5F;
+
+		Path path = this.getNavigation().getPath();
+		if (path != null && !path.isDone() && path.getNextEntityPos(this).y > this.getY() + 0.5D)
+			jumpPower = 0.5F;
+
+		if (this.moveControl.getSpeedModifier() <= 0.6D)
+			jumpPower = 0.2F;
+
+		return super.getJumpPower(jumpPower / 0.42F);
+	}
+
+	@Override
+	public void jumpFromGround() {
+		super.jumpFromGround();
+		if (this.moveControl.getSpeedModifier() > 0.0D && this.getDeltaMovement().horizontalDistanceSqr() < 0.01D)
+			this.moveRelative(0.1F, new Vec3(0.0D, 0.0D, 1.0D));
+	}
+
+	private void startJumping() {
+		this.setJumping(true);
+	}
+
+	private void facePoint(double x, double z) {
+		this.setYRot((float)(Mth.atan2(z - this.getZ(), x - this.getX()) * 180.0F / (float)Math.PI) - 90.0F);
+	}
+
+	private void setLandingDelay() {
+		this.jumpDelayTicks = this.moveControl.getSpeedModifier() < 2.2 ? 10 : 1;
+		((BizzarJumpControl)this.jumpControl).setCanJump(false);
+	}
+
+	private void setSpeedModifier(double speedModifier) {
+		this.getNavigation().setSpeedModifier(speedModifier);
+		this.moveControl.setWantedPosition(this.moveControl.getWantedX(), this.moveControl.getWantedY(), this.moveControl.getWantedZ(), speedModifier);
+	}
+
+	@Override
 	public boolean isAlliedTo(@NotNull Entity entity) {
 		return entity instanceof Bizzar || super.isAlliedTo(entity);
 	}
@@ -444,9 +515,39 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		return this.entityData.get(DATA_HOPPING);
 	}
 
+	private static class BizzarJumpControl extends JumpControl {
+		private final Bizzar bizzar;
+		private boolean canJump;
+
+		private BizzarJumpControl(Bizzar bizzar) {
+			super(bizzar);
+			this.bizzar = bizzar;
+		}
+
+		private boolean wantJump() {
+			return this.jump;
+		}
+
+		private boolean canJump() {
+			return this.canJump;
+		}
+
+		private void setCanJump(boolean canJump) {
+			this.canJump = canJump;
+		}
+
+		@Override
+		public void tick() {
+			if (this.jump) {
+				this.bizzar.startJumping();
+				this.jump = false;
+			}
+		}
+	}
+
 	private static class BizzarMoveControl extends MoveControl {
 		private final Bizzar bizzar;
-		private int hopDelay;
+		private double nextJumpSpeed;
 
 		private BizzarMoveControl(Bizzar bizzar) {
 			super(bizzar);
@@ -455,35 +556,23 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		@Override
 		public void tick() {
-			if (this.bizzar.walkingMode || this.bizzar.isInWater() || this.bizzar.isInLava() || this.bizzar.isOrderedToSit() || this.operation != Operation.MOVE_TO) {
-				super.tick();
-				return;
+			if (this.bizzar.onGround() && !this.bizzar.jumping && !((BizzarJumpControl)this.bizzar.jumpControl).wantJump()) {
+				this.bizzar.setSpeedModifier(0.0);
+			} else if (this.hasWanted()) {
+				this.bizzar.setSpeedModifier(this.nextJumpSpeed);
 			}
 
-			double deltaX = this.wantedX - this.bizzar.getX();
-			double deltaY = this.wantedY - this.bizzar.getY();
-			double deltaZ = this.wantedZ - this.bizzar.getZ();
-			if (deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ < 2.5E-7D) {
-				this.bizzar.setSpeed(0.0F);
-				this.operation = Operation.WAIT;
-				return;
-			}
+			super.tick();
+		}
 
-			float targetYaw = (float)(Mth.atan2(deltaZ, deltaX) * (180.0D / Math.PI)) - 90.0F;
-			this.bizzar.setYRot(Mth.rotLerp(90.0F, this.bizzar.getYRot(), targetYaw));
-			this.bizzar.yHeadRot = this.bizzar.getYRot();
+		@Override
+		public void setWantedPosition(double x, double y, double z, double speed) {
+			if (this.bizzar.isInWater())
+				speed = 1.5;
 
-			float speed = (float)(this.speedModifier * this.bizzar.getAttributeValue(Attributes.MOVEMENT_SPEED));
-			if (!this.bizzar.onGround()) {
-				this.bizzar.setSpeed(speed);
-			} else if (this.hopDelay > 0) {
-				this.hopDelay--;
-				this.bizzar.setSpeed(0.0F);
-			} else {
-				this.bizzar.setSpeed(speed);
-				this.bizzar.getJumpControl().jump();
-				this.hopDelay = 10;
-			}
+			super.setWantedPosition(x, y, z, speed);
+			if (speed > 0.0)
+				this.nextJumpSpeed = speed;
 		}
 	}
 
