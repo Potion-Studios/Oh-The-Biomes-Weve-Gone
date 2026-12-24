@@ -260,7 +260,7 @@ public class BWGBlocks {
     public static final Supplier<VineBlock> SKYRIS_VINE = registerBlockItem("skyris_vine", () -> new VineBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.VINE)));
     public static final Supplier<HangingLeavesBlock> HANGING_PALISADE_LEAVES = registerBlockItem("hanging_palisade_leaves", () -> new HangingLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_WHITE).noCollission()));
 
-    public static final Supplier<BirdNestBlock> BIRD_NEST = registerBlockItem("bird_nest", () -> new BirdNestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+    public static final Supplier<BirdNestBlock> BIRD_NEST = registerBlockItem("bird_nest", () -> new BirdNestBlock(BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.DESTROY).noCollission().noOcclusion().sound(SoundType.CHERRY_WOOD).mapColor(MapColor.COLOR_BROWN)));
 
     public static final Supplier<WitchHazelBlossomBlock> WITCH_HAZEL_BLOSSOM = registerBlockItem("witch_hazel_blossom", WitchHazelBlossomBlock::new);
     public static final Supplier<TreeBranchBlock> WITCH_HAZEL_BRANCH = registerBlockItem("witch_hazel_branch", TreeBranchBlock::new);

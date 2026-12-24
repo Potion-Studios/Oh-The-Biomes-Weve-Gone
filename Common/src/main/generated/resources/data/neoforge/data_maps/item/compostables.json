@@ -51,6 +51,9 @@
     "biomeswevegone:begonia": {
       "chance": 0.65
     },
+    "biomeswevegone:bird_nest": {
+      "chance": 0.3
+    },
     "biomeswevegone:bistort": {
       "chance": 0.65
     },
