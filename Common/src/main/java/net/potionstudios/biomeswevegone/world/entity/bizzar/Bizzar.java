@@ -84,6 +84,8 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 	private int jumpDelayTicks;
 	private boolean wasOnGround;
+	private boolean walkingMode;
+	private boolean wasNavigating;
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(20, 39);
 	@Nullable
 	private UUID persistentAngerTarget;
@@ -371,7 +373,10 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		if (!this.level().isClientSide()) {
 			boolean navigating = !this.getNavigation().isDone();
-			this.entityData.set(DATA_HOPPING, navigating && !this.isInWater() && !this.isInLava() && !this.isOrderedToSit() && !this.isBlizzarding());
+			if (navigating && !this.wasNavigating)
+				this.walkingMode = this.random.nextInt(5) == 0;
+			this.wasNavigating = navigating;
+			this.entityData.set(DATA_HOPPING, navigating && !this.walkingMode && !this.isInWater() && !this.isInLava() && !this.isOrderedToSit() && !this.isBlizzarding());
 
 			if (this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
 				this.freezeWaterAround();
@@ -435,7 +440,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		if (this.jumpDelayTicks > 0)
 			this.jumpDelayTicks--;
 
-		if (this.isInWater() || this.isInLava() || this.isOrderedToSit() || this.isBlizzarding()) {
+		if (this.walkingMode || this.isInWater() || this.isInLava() || this.isOrderedToSit() || this.isBlizzarding()) {
 			this.wasOnGround = this.onGround();
 			return;
 		}
@@ -556,6 +561,17 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		@Override
 		public void tick() {
+			if (this.bizzar.isBlizzarding()) {
+				this.bizzar.setSpeed(0.0F);
+				this.operation = Operation.WAIT;
+				return;
+			}
+
+			if (this.bizzar.walkingMode) {
+				super.tick();
+				return;
+			}
+
 			if (this.bizzar.onGround() && !this.bizzar.jumping && !((BizzarJumpControl)this.bizzar.jumpControl).wantJump()) {
 				this.bizzar.setSpeedModifier(0.0);
 			} else if (this.hasWanted()) {
@@ -623,6 +639,9 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 			this.breezeSoundTimer = 20 + this.bizzar.getRandom().nextInt(21);
 
 			this.bizzar.setBlizzarding(true);
+			this.bizzar.getNavigation().stop();
+			this.bizzar.setDeltaMovement(0.0D, this.bizzar.getDeltaMovement().y, 0.0D);
+			this.bizzar.setJumping(false);
 			this.bizzar.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 300, 1, false, false, true));
 			this.bizzar.playSound(BWGSounds.BIZZAR_BLIZZARD_START.get(), 1.0F, 1.0F);
 			this.bizzar.playSound(BWGSounds.BIZZAR_BLIZZARD.get(), 1.5F, 1.0F);

@@ -1,7 +1,6 @@
 package net.potionstudios.biomeswevegone.world.level.levelgen.feature.placed;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraft.data.worldgen.placement.MiscOverworldPlacements;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.ConstantInt;
