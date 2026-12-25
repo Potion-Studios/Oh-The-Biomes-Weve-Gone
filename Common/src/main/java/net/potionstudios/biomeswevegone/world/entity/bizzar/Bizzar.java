@@ -472,16 +472,13 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 	@Override
 	protected float getJumpPower() {
-		float jumpPower = 0.3F;
+		float jumpPower = this.moveControl.getSpeedModifier() <= 0.6D ? 0.2F : 0.3F;
 		if (this.horizontalCollision || this.moveControl.hasWanted() && this.moveControl.getWantedY() > this.getY() + 0.5D)
 			jumpPower = 0.5F;
 
 		Path path = this.getNavigation().getPath();
 		if (path != null && !path.isDone() && path.getNextEntityPos(this).y > this.getY() + 0.5D)
 			jumpPower = 0.5F;
-
-		if (this.moveControl.getSpeedModifier() <= 0.6D)
-			jumpPower = 0.2F;
 
 		return super.getJumpPower(jumpPower / 0.42F);
 	}
