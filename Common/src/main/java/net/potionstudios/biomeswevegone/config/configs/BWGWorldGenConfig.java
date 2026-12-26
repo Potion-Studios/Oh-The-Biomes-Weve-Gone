@@ -17,9 +17,9 @@ public class BWGWorldGenConfig {
     public static BWGWorldGenConfig INSTANCE = ConfigLoader.loadConfig(BWGWorldGenConfig.class, "world_generation");
 
     public Map<ResourceLocation, Boolean> biomes = getDefaultBiomes();
-    public int region_1_weight = 8;
-    public int region_2_weight = 8;
-    public int region_3_weight = 8;
+    public int region_1_weight = 10;
+    public int region_2_weight = 10;
+    public int region_3_weight = 10;
     public ConfigUtils.CommentValue<Boolean> vanilla_additions = ConfigUtils.CommentValue.of("Setting this to False will disable all vanilla additions, making the enabled_vanilla_additions section ignored.  (Only Available on Fabric and NeoForge)", true);
     public Map<ResourceLocation, ConfigUtils.CommentValue<Boolean>> individual_vanilla_additions = getVanillaPlacedFeatureAdditions();
 
@@ -29,7 +29,6 @@ public class BWGWorldGenConfig {
                 .sorted(Comparator.comparing(ResourceLocation::toString))
                 .collect(Collectors.toMap(loc -> loc, loc -> true, (a, b) -> a, LinkedHashMap::new));
 
-        enabledBiomes.replace(BWGBiomes.ERODED_BOREALIS.location(), true);
         return enabledBiomes;
     }
 
