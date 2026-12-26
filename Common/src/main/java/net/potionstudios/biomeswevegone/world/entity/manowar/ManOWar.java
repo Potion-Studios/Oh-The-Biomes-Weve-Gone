@@ -38,6 +38,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.potionstudios.biomeswevegone.config.configs.BWGMobSpawnConfig;
 import net.potionstudios.biomeswevegone.world.entity.BWGEntityType;
@@ -127,7 +128,9 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
     }
 
     public static boolean checkManOWarSpawnRules(EntityType<? extends ManOWar> entity, LevelAccessor world, MobSpawnType spawnType, BlockPos pos, RandomSource rand) {
-        return BWGMobSpawnConfig.INSTANCE.man_o_war && pos.getY() <= (world.getSeaLevel() - 2) && world.getFluidState(pos.below()).is(FluidTags.WATER);
+        return BWGMobSpawnConfig.INSTANCE.man_o_war
+                && pos.getY() <= (world.getSeaLevel() - 2)
+                && world.getFluidState(pos).is(FluidTags.WATER);
     }
 
     private static final TagKey<Biome> DRY_BIOMES = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath("c", "is_dry"));
@@ -146,9 +149,7 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
 
     @Override
     public @NotNull InteractionResult mobInteract(@NotNull Player player, @NotNull InteractionHand hand) {
-        if (this.isBaby())
             return Bucketable.bucketMobPickup(player, hand, this).orElse(super.mobInteract(player, hand));
-        return super.mobInteract(player, hand);
     }
 
     @Override
@@ -165,6 +166,23 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
                 player.kill();
             }
         }
+    }
+
+    @Override
+    public boolean canCollideWith(Entity entity) {
+        return false;
+    }
+
+    @Override
+    public AABB makeBoundingBox() {
+        return new AABB(
+                this.getX() - 0.4D,
+                this.getY(),
+                this.getZ() - 0.4D,
+                this.getX() + 0.4D,
+                this.getY() + 0.8D,
+                this.getZ() + 0.4D
+        );
     }
 
     @Override
@@ -247,10 +265,8 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
 
     @Override
     public void aiStep() {
-        if (!this.isInWater() && this.onGround() && this.verticalCollision) {
-            this.setDeltaMovement(this.getDeltaMovement().add((this.random.nextFloat() * 2.0F - 1.0F) * 0.05F, 0.4000000059604645D, (this.random.nextFloat() * 2.0F - 1.0F) * 0.05F));
-            this.setOnGround(false);
-            this.hasImpulse = true;
+        if (!this.isInWater() && this.onGround() && this.verticalCollision
+                && this.random.nextInt(10) == 0) {
             this.playSound(SoundEvents.SALMON_FLOP, this.getSoundVolume(), this.getVoicePitch());
         }
 
@@ -307,12 +323,12 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
                 } else if (!this.isNoGravity()) {
                     e -= 0.08D;
                 }
+                e = Math.min(e, 0.0D);
                 this.setDeltaMovement(0.0D, e * 0.9800000190734863D, 0.0D);
             }
             this.xBodyRot = (float) ((double) this.xBodyRot + (double) (-90.0F - this.xBodyRot) * 0.02D);
         }
     }
-
 
     public void setColor(Colors color) {
         setColor((color.ordinal() & Byte.MAX_VALUE) << 16);
@@ -399,7 +415,8 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
     @Override
     public void loadFromBucketTag(@NotNull CompoundTag tag) {
         Bucketable.loadDefaultDataFromBucketTag(this, tag);
-        this.setColor(Colors.byIndex(tag.getInt("Variant")));
+        this.setColor(tag.getInt("Variant"));
+
         if (tag.contains("Age")) {
             this.setAge(tag.getInt("Age"));
         }
@@ -456,14 +473,21 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
 
         @Override
         public void tick() {
+            if (!this.mano.wasTouchingWater) {
+                this.mano.setMovementVector(0.0F, 0.0F, 0.0F);
+                return;
+            }
+
             int i = this.mano.getNoActionTime();
+
             if (i > 100) {
                 this.mano.setMovementVector(0.0F, 0.0F, 0.0F);
-            } else if (this.mano.getRandom().nextInt(50) == 0 || !this.mano.wasTouchingWater || !this.mano.hasMovementVector()) {
+            } else if (this.mano.getRandom().nextInt(50) == 0 || !this.mano.hasMovementVector()) {
                 float f = this.mano.getRandom().nextFloat() * 6.2831855F;
                 float g = Mth.cos(f) * 0.2F;
                 float h = -0.1F + this.mano.getRandom().nextFloat() * 0.2F;
                 float j = Mth.sin(f) * 0.2F;
+
                 this.mano.setMovementVector(g, h, j);
             }
         }

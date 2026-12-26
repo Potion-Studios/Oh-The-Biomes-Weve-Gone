@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "biomeswevegone:shrub",
+            "Properties": {
+              "stage": "0"
+            }
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "biomeswevegone:tuscany_cypress_sapling",
+            "Properties": {
+              "stage": "0"
+            }
+          },
+          "weight": 7
+        },
+        {
+          "data": {
+            "Name": "biomeswevegone:olive_moss_carpet"
+          },
+          "weight": 25
+        },
+        {
+          "data": {
+            "Name": "biomeswevegone:prairie_grass"
+          },
+          "weight": 50
+        },
+        {
+          "data": {
+            "Name": "biomeswevegone:tall_prairie_grass",
+            "Properties": {
+              "half": "lower"
+            }
+          },
+          "weight": 10
+        }
+      ]
+    }
+  }
+}

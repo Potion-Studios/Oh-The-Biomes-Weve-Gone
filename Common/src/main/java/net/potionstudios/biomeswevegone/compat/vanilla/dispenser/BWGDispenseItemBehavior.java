@@ -28,6 +28,7 @@ public class BWGDispenseItemBehavior {
 			DispenserBlock.registerBehavior(type.getBoatItem().get(), new BWGBoatDispenseItemBehavior(type));
 			DispenserBlock.registerBehavior(type.getChestBoatItem().get(), new BWGBoatDispenseItemBehavior(type, true));
 		}
+		DispenserBlock.registerProjectileBehavior(BWGItems.FROST_AMBER_BOTTLE.get());
 
 		DispenserBlock.registerBehavior(BWGItems.MAN_O_WAR_BUCKET.get(), new DefaultDispenseItemBehavior() {
 			private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();

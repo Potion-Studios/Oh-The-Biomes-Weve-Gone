@@ -143,6 +143,42 @@
             }
           ],
           "name": "biomeswevegone:music_disc_pixie_club"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "decoration": "biomeswevegone:lonely_cabin",
+              "destination": "biomeswevegone:lonely_cabin",
+              "function": "minecraft:exploration_map"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "filled_map.lonely_cabin"
+              },
+              "target": "item_name"
+            }
+          ],
+          "name": "minecraft:map"
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "decoration": "minecraft:trial_chambers",
+              "destination": "minecraft:on_trial_chambers_maps",
+              "function": "minecraft:exploration_map"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "translate": "filled_map.trial_chambers"
+              },
+              "target": "item_name"
+            }
+          ],
+          "name": "minecraft:map"
         }
       ],
       "rolls": {

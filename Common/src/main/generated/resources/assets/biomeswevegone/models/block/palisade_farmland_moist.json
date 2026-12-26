@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "biomeswevegone:block/palisade_dirt",
+    "top": "biomeswevegone:block/palisade_farmland_moist"
+  }
+}

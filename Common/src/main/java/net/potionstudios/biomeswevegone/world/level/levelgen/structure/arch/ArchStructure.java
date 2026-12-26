@@ -1,3 +1,4 @@
+
 package net.potionstudios.biomeswevegone.world.level.levelgen.structure.arch;
 
 import com.mojang.serialization.MapCodec;
@@ -27,12 +28,23 @@ public class ArchStructure extends Structure {
 
     public static final BoundingBox INFINITE = BoundingBox.infinite();
 
-    public static final MapCodec<ArchStructure> CODEC = RecordCodecBuilder.mapCodec(builder ->
-            builder.group(
-                    settingsCodec(builder),
-                    ArchConfig.CODEC.fieldOf("config").forGetter(archStructure -> archStructure.config)
-            ).apply(builder, ArchStructure::new)
-    );
+    private static final double MINIMUM_RADIUS_MULTIPLIER = 0.55D;
+    private static final double MAXIMUM_RADIUS_MULTIPLIER = 0.85D;
+
+    private static final double THICKNESS_MULTIPLIER = 0.5D;
+
+    private static final double MAX_XZ_STEP_DISTANCE = 0.5D;
+    private static final double MAX_3D_STEP_DISTANCE = 0.5D;
+
+    public static final MapCodec<ArchStructure> CODEC =
+            RecordCodecBuilder.mapCodec(builder ->
+                    builder.group(
+                            settingsCodec(builder),
+                            ArchConfig.CODEC.fieldOf("config")
+                                    .forGetter(archStructure -> archStructure.config)
+                    ).apply(builder, ArchStructure::new)
+            );
+
     private final ArchConfig config;
 
     public ArchStructure(StructureSettings settings, ArchConfig config) {
@@ -41,108 +53,375 @@ public class ArchStructure extends Structure {
     }
 
     @Override
-    protected @NotNull Optional<GenerationStub> findGenerationPoint(@NotNull GenerationContext context) {
-        return onTopOfChunkCenter(context, Heightmap.Types.OCEAN_FLOOR, structurePiecesBuilder -> {
-            ChunkPos chunkPos = context.chunkPos();
-            WorldgenRandom random = context.random();
+    protected @NotNull Optional<GenerationStub> findGenerationPoint(
+            @NotNull GenerationContext context
+    ) {
+        return onTopOfChunkCenter(
+                context,
+                Heightmap.Types.OCEAN_FLOOR,
+                structurePiecesBuilder -> {
 
-            int blockX = chunkPos.getBlockX(random.nextInt(16));
-            int blockZ = chunkPos.getBlockZ(random.nextInt(16));
-            ChunkGenerator chunkGenerator = context.chunkGenerator();
-            int blockY = chunkGenerator.getBaseHeight(blockX, blockZ, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState());
-            int yOffset = this.config.height().sample(random);
+                    ChunkPos chunkPos = context.chunkPos();
+                    WorldgenRandom random = context.random();
 
+                    int blockX = chunkPos.getBlockX(random.nextInt(16));
+                    int blockZ = chunkPos.getBlockZ(random.nextInt(16));
 
-            BlockPos structureCenter = new BlockPos(blockX, blockY, blockZ);
-            Vec3 originVec3 = Vec3.atCenterOf(structureCenter);
+                    ChunkGenerator chunkGenerator = context.chunkGenerator();
 
-            BlockPos offset = new BlockPos((this.config.length().sample(random) / 2) * (random.nextBoolean() ? 1 : -1), 0, (this.config.length().sample(random) / 2) * (random.nextBoolean() ? 1 : -1));
+                    int blockY = chunkGenerator.getBaseHeight(
+                            blockX,
+                            blockZ,
+                            Heightmap.Types.OCEAN_FLOOR_WG,
+                            context.heightAccessor(),
+                            context.randomState()
+                    );
 
-            BlockPos first = structureCenter.offset(offset);
-            first = first.atY(chunkGenerator.getBaseHeight(first.getX(), first.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()) - 10);
-            Vec3 firstVec3 = Vec3.atCenterOf(first);
+                    int yOffset = this.config.height().sample(random);
 
-            BlockPos second = structureCenter.subtract(offset);
-            second = second.atY(chunkGenerator.getBaseHeight(second.getX(), second.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState()) - 10);
-            Vec3 secondVec3 = Vec3.atCenterOf(second);
+                    BlockPos structureCenter = new BlockPos(
+                            blockX,
+                            blockY,
+                            blockZ
+                    );
 
-            Long2ObjectOpenHashMap<UnsafeBoundingBox> generatingChunks = new Long2ObjectOpenHashMap<>();
+                    Vec3 originVec3 = Vec3.atCenterOf(structureCenter);
 
-            Consumer<BlockPos> stepAction = position -> generatingChunks.computeIfAbsent(ChunkPos.asLong(position), key -> new UnsafeBoundingBox()).encapsulate(position);
-            this.config.archGeneratorConfig().generate(context.seed() + structureCenter.asLong(), yOffset, firstVec3, originVec3, secondVec3, INFINITE, stepAction);
+                    int length = this.config.length().sample(random) / 2;
 
+                    BlockPos offset = new BlockPos(
+                            length * (random.nextBoolean() ? 1 : -1),
+                            0,
+                            length * (random.nextBoolean() ? 1 : -1)
+                    );
 
-            BlockPos finalFirst = first;
-            BlockPos finalSecond = second;
-            generatingChunks.long2ObjectEntrySet().fastForEach(unsafeBoundingBoxEntry ->
-                    structurePiecesBuilder.addPiece(new ArchPiece(unsafeBoundingBoxEntry.getValue().toBoundingBox(), structureCenter, finalFirst, finalSecond, yOffset, this.config.archGeneratorConfig(), this.config.checkedBlockPlacement()))
-            );
-        });
+                    BlockPos first = structureCenter.offset(offset);
+
+                    first = first.atY(
+                            chunkGenerator.getBaseHeight(
+                                    first.getX(),
+                                    first.getZ(),
+                                    Heightmap.Types.OCEAN_FLOOR_WG,
+                                    context.heightAccessor(),
+                                    context.randomState()
+                            ) - 10
+                    );
+
+                    Vec3 firstVec3 = Vec3.atCenterOf(first);
+
+                    BlockPos second = structureCenter.subtract(offset);
+
+                    second = second.atY(
+                            chunkGenerator.getBaseHeight(
+                                    second.getX(),
+                                    second.getZ(),
+                                    Heightmap.Types.OCEAN_FLOOR_WG,
+                                    context.heightAccessor(),
+                                    context.randomState()
+                            ) - 10
+                    );
+
+                    Vec3 secondVec3 = Vec3.atCenterOf(second);
+
+                    Long2ObjectOpenHashMap<UnsafeBoundingBox> generatingChunks =
+                            new Long2ObjectOpenHashMap<>();
+
+                    Consumer<BlockPos> stepAction = position ->
+                            generatingChunks.computeIfAbsent(
+                                    ChunkPos.asLong(position),
+                                    key -> new UnsafeBoundingBox()
+                            ).encapsulate(position);
+
+                    this.config.archGeneratorConfig().generate(
+                            context.seed() + structureCenter.asLong(),
+                            yOffset,
+                            firstVec3,
+                            originVec3,
+                            secondVec3,
+                            INFINITE,
+                            stepAction
+                    );
+
+                    BlockPos finalFirst = first;
+                    BlockPos finalSecond = second;
+
+                    generatingChunks.long2ObjectEntrySet().fastForEach(entry ->
+                            structurePiecesBuilder.addPiece(
+                                    new ArchPiece(
+                                            entry.getValue().toBoundingBox(),
+                                            structureCenter,
+                                            finalFirst,
+                                            finalSecond,
+                                            yOffset,
+                                            this.config.archGeneratorConfig(),
+                                            this.config.checkedBlockPlacement()
+                                    )
+                            )
+                    );
+                }
+        );
     }
 
-    public static void between(Vec3 center, Vec3 second, double xzStepDistance, int yOffset, double step3dDistance, BlendingFunction blendingFunction, Consumer<BlockPos> stepAction) {
-        BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
+    public static void between(
+            Vec3 center,
+            Vec3 second,
+            double xzStepDistance,
+            int yOffset,
+            double step3dDistance,
+            BlendingFunction blendingFunction,
+            Consumer<BlockPos> stepAction
+    ) {
+        BlockPos.MutableBlockPos mutableBlockPos =
+                new BlockPos.MutableBlockPos();
 
-        Vec3 xzDifference = center.subtract(second);
+        if (xzStepDistance <= 0.0D || step3dDistance <= 0.0D) {
+            return;
+        }
 
-        double xzDistance = xzDifference.horizontalDistance();
+        xzStepDistance = Math.min(
+                xzStepDistance,
+                MAX_XZ_STEP_DISTANCE
+        );
 
-        double xzTotalSteps = xzDistance / xzStepDistance;
-        for (int step = 0; step < xzTotalSteps; step++) {
+        step3dDistance = Math.min(
+                step3dDistance,
+                MAX_3D_STEP_DISTANCE
+        );
 
-            double factor = step / xzTotalSteps;
-            Vec3 stepVec3 = center.add(xzDifference.normalize().scale(step * xzStepDistance));
-            double yPos = blendingFunction.apply(1 - factor, second.y, center.y + yOffset);
-            Vec3 stepVec3YOffset = new Vec3(stepVec3.x, yPos, stepVec3.z);
+        Vec3 difference = second.subtract(center);
 
-            int nextStep = step + 1;
-            double nextFactor = nextStep / xzTotalSteps;
-            Vec3 nextStepVec3 = center.add(xzDifference.normalize().scale(nextStep * xzStepDistance));
-            double nextYPos = blendingFunction.apply(1 - nextFactor, second.y, center.y + yOffset);
-            Vec3 nextStepVec3YOffset = new Vec3(nextStepVec3.x, nextYPos, nextStepVec3.z);
+        double xzDistance = difference.horizontalDistance();
 
-            between3D(step3dDistance, nextStepVec3YOffset, stepVec3YOffset, mutableBlockPos, stepAction);
+        if (xzDistance < 0.0001D) {
+            return;
+        }
+
+        int totalSteps = Math.max(
+                1,
+                Mth.ceil(xzDistance / xzStepDistance)
+        );
+
+        Vec3 previous = null;
+
+        for (int step = 0; step <= totalSteps; step++) {
+
+            double factor = (double) step / totalSteps;
+
+            double x = Mth.lerp(
+                    factor,
+                    center.x,
+                    second.x
+            );
+
+            double z = Mth.lerp(
+                    factor,
+                    center.z,
+                    second.z
+            );
+
+            double y = blendingFunction.apply(
+                    1.0D - factor,
+                    second.y,
+                    center.y + yOffset
+            );
+
+            Vec3 current = new Vec3(x, y, z);
+
+            if (previous == null) {
+
+                mutableBlockPos.set(
+                        Mth.floor(current.x),
+                        Mth.floor(current.y),
+                        Mth.floor(current.z)
+                );
+
+                stepAction.accept(mutableBlockPos.immutable());
+
+            } else {
+
+                between3D(
+                        step3dDistance,
+                        current,
+                        previous,
+                        mutableBlockPos,
+                        stepAction
+                );
+            }
+
+            previous = current;
         }
     }
 
-    private static void between3D(double step3dDistance, Vec3 nextStepVec3YOffset, Vec3 stepVec3YOffset, BlockPos.MutableBlockPos mutableBlockPos, Consumer<BlockPos> stepAction) {
-        Vec3 difference3D = nextStepVec3YOffset.subtract(stepVec3YOffset);
-        double distance3d = difference3D.length();
+    private static void between3D(
+            double step3dDistance,
+            Vec3 nextStepVec3,
+            Vec3 stepVec3,
+            BlockPos.MutableBlockPos mutableBlockPos,
+            Consumer<BlockPos> stepAction
+    ) {
+        Vec3 difference = nextStepVec3.subtract(stepVec3);
 
-        double totalSteps3D = distance3d / step3dDistance;
-        for (int step3D = 0; step3D <= totalSteps3D; step3D++) {
-            Vec3 step3DVec3 = stepVec3YOffset.add(difference3D.normalize().scale(step3D * step3dDistance));
+        double distance = difference.length();
 
-            mutableBlockPos.set(step3DVec3.x, step3DVec3.y, step3DVec3.z);
+        if (distance < 0.0001D) {
+
+            mutableBlockPos.set(
+                    Mth.floor(stepVec3.x),
+                    Mth.floor(stepVec3.y),
+                    Mth.floor(stepVec3.z)
+            );
+
+            stepAction.accept(mutableBlockPos.immutable());
+            return;
+        }
+
+        int totalSteps = Math.max(
+                1,
+                Mth.ceil(distance / step3dDistance)
+        );
+
+        for (int step = 0; step <= totalSteps; step++) {
+
+            double factor = (double) step / totalSteps;
+
+            double x = Mth.lerp(
+                    factor,
+                    stepVec3.x,
+                    nextStepVec3.x
+            );
+
+            double y = Mth.lerp(
+                    factor,
+                    stepVec3.y,
+                    nextStepVec3.y
+            );
+
+            double z = Mth.lerp(
+                    factor,
+                    stepVec3.z,
+                    nextStepVec3.z
+            );
+
+            mutableBlockPos.set(
+                    Mth.floor(x),
+                    Mth.floor(y),
+                    Mth.floor(z)
+            );
+
             stepAction.accept(mutableBlockPos.immutable());
         }
     }
 
-    public static void generate(long seed, double thickness, double frequency, BlockPos stepOrigin, BoundingBox effectedArea, Consumer<BlockPos> action) {
-        BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
-
-        ImprovedNoise noise = new ImprovedNoise(new XoroshiroRandomSource(seed));
-
-        if (!effectedArea.equals(INFINITE) && !effectedArea.inflatedBy((int)thickness + 1).isInside(stepOrigin)) {
+    public static void generate(
+            long seed,
+            double thickness,
+            double frequency,
+            BlockPos stepOrigin,
+            BoundingBox effectedArea,
+            Consumer<BlockPos> action
+    ) {
+        if (thickness <= 0.0D || frequency < 0.0D) {
             return;
         }
 
-        for (double x = -thickness; x <= thickness; x++) {
-            for (double y = -thickness; y <= thickness; y++) {
-                for (double z = -thickness; z <= thickness; z++) {
-                    mutableBlockPos.setWithOffset(stepOrigin, (int) x, (int) y, (int) z);
-                    if (!effectedArea.equals(INFINITE) && !effectedArea.isInside(mutableBlockPos)) {
+        double effectiveThickness = thickness * THICKNESS_MULTIPLIER;
+
+        int radius = Mth.ceil(effectiveThickness);
+
+        double thicknessSquared =
+                effectiveThickness * effectiveThickness;
+
+        boolean infinite = effectedArea.equals(INFINITE);
+
+        if (!infinite) {
+
+            BoundingBox expandedArea = new BoundingBox(
+                    effectedArea.minX() - radius - 1,
+                    effectedArea.minY() - radius - 1,
+                    effectedArea.minZ() - radius - 1,
+                    effectedArea.maxX() + radius + 1,
+                    effectedArea.maxY() + radius + 1,
+                    effectedArea.maxZ() + radius + 1
+            );
+
+            if (!expandedArea.isInside(stepOrigin)) {
+                return;
+            }
+        }
+
+        BlockPos.MutableBlockPos mutableBlockPos =
+                new BlockPos.MutableBlockPos();
+
+        ImprovedNoise noise = new ImprovedNoise(
+                new XoroshiroRandomSource(seed)
+        );
+
+        int originX = stepOrigin.getX();
+        int originY = stepOrigin.getY();
+        int originZ = stepOrigin.getZ();
+
+        for (int x = -radius; x <= radius; x++) {
+
+            double xSquared = (double) x * x;
+
+            for (int y = -radius; y <= radius; y++) {
+
+                double horizontalDistanceSquared =
+                        xSquared + (double) y * y;
+
+                if (horizontalDistanceSquared > thicknessSquared) {
+                    continue;
+                }
+
+                for (int z = -radius; z <= radius; z++) {
+
+                    double distanceSquared =
+                            horizontalDistanceSquared + (double) z * z;
+
+                    if (distanceSquared > thicknessSquared) {
                         continue;
                     }
 
-                    if (stepOrigin.distSqr(mutableBlockPos) < Mth.square(thickness)) {
-                        double noiseSample = (noise.noise(mutableBlockPos.getX() * frequency, mutableBlockPos.getY() * frequency, mutableBlockPos.getZ() * frequency) + 1) * 0.5;
+                    int worldX = originX + x;
+                    int worldY = originY + y;
+                    int worldZ = originZ + z;
 
-                        double localRadius = Mth.clampedLerp(thickness * 0.5, thickness, noiseSample);
+                    if (!infinite &&
+                            !effectedArea.isInside(
+                                    worldX,
+                                    worldY,
+                                    worldZ
+                            )) {
+                        continue;
+                    }
 
-                        if (stepOrigin.distSqr(mutableBlockPos) < Mth.square(localRadius)) {
-                            action.accept(mutableBlockPos);
-                        }
+                    double noiseSample = (
+                            noise.noise(
+                                    worldX * frequency,
+                                    worldY * frequency,
+                                    worldZ * frequency
+                            ) + 1.0D
+                    ) * 0.5D;
+
+                    double localRadius = Mth.clampedLerp(
+                            effectiveThickness *
+                                    MINIMUM_RADIUS_MULTIPLIER,
+
+                            effectiveThickness *
+                                    MAXIMUM_RADIUS_MULTIPLIER,
+
+                            noiseSample
+                    );
+
+                    if (distanceSquared < localRadius * localRadius) {
+
+                        mutableBlockPos.set(
+                                worldX,
+                                worldY,
+                                worldZ
+                        );
+
+                        action.accept(mutableBlockPos.immutable());
                     }
                 }
             }
