@@ -372,12 +372,6 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 		super.tick();
 
 		if (!this.level().isClientSide()) {
-			boolean navigating = !this.getNavigation().isDone();
-			if (navigating && !this.wasNavigating)
-				this.walkingMode = this.random.nextInt(5) == 0;
-			this.wasNavigating = navigating;
-			this.entityData.set(DATA_HOPPING, navigating && !this.walkingMode && !this.isInWater() && !this.isInLava() && !this.isOrderedToSit() && !this.isBlizzarding());
-
 			if (this.onGround() && this.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D)
 				this.freezeWaterAround();
 		}
@@ -436,6 +430,12 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 	@Override
 	public void customServerAiStep() {
 		super.customServerAiStep();
+
+		boolean navigating = !this.getNavigation().isDone();
+		if (navigating && !this.wasNavigating)
+			this.walkingMode = this.random.nextBoolean();
+		this.wasNavigating = navigating;
+		this.entityData.set(DATA_HOPPING, navigating && !this.walkingMode && !this.isInWater() && !this.isInLava() && !this.isOrderedToSit() && !this.isBlizzarding());
 
 		if (this.jumpDelayTicks > 0)
 			this.jumpDelayTicks--;
