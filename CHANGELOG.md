@@ -1,4 +1,4 @@
-# 2.7.0
+# 2.7.0 - - Winters & Wonders Update
 
 # 2.6.4
 - Fix Pumpkin Warden popping in and out of burrow at dawn/dusk
