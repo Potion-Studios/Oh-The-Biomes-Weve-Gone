@@ -667,7 +667,7 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		@Override
 		public boolean canContinueToUse() {
-			return this.activeTicks < 300;
+			return this.activeTicks < 300 && !getNearbyHostiles().isEmpty();
 		}
 
 		@Override
@@ -727,7 +727,9 @@ public class Bizzar extends TamableAnimal implements NeutralMob, GeoEntity {
 
 		private List<Monster> getNearbyHostiles() {
 			AABB searchBox = this.bizzar.getBoundingBox().inflate(9.0D);
-			return this.bizzar.level().getEntitiesOfClass(Monster.class, searchBox, EntitySelector.NO_SPECTATORS);
+			return this.bizzar.level().getEntitiesOfClass(Monster.class, searchBox,
+					hostile -> EntitySelector.NO_SPECTATORS.test(hostile)
+							&& this.bizzar.getSensing().hasLineOfSight(hostile));
 		}
 	}
 }
