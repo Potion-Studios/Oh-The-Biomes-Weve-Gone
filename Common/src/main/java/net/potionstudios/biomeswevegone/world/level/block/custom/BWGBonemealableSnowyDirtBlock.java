@@ -23,19 +23,19 @@ public class BWGBonemealableSnowyDirtBlock extends SnowyDirtBlock implements Bon
 
     @Override
     public boolean isValidBonemealTarget(
-            LevelReader level,
-            BlockPos pos,
-            BlockState state
+            @NotNull LevelReader level,
+            @NotNull BlockPos pos,
+            @NotNull BlockState state
     ) {
         return true;
     }
 
     @Override
     public boolean isBonemealSuccess(
-            Level level,
-            RandomSource random,
-            BlockPos pos,
-            BlockState state
+            @NotNull Level level,
+            @NotNull RandomSource random,
+            @NotNull BlockPos pos,
+            @NotNull BlockState state
     ) {
         return true;
     }

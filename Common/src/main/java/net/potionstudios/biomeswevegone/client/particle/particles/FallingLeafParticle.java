@@ -43,11 +43,11 @@ public class FallingLeafParticle extends TextureSheetParticle {
         this.quadSize = size;
         this.setSize(size, size);
         this.friction = 1.0F;
-        this.yd = (double)(-startVelocity);
+        this.yd = -startVelocity;
         float particleRandom = this.random.nextFloat();
-        this.xaFlowScale = Math.cos(Math.toRadians((double)(particleRandom * 60.0F))) * (double)this.windBig;
-        this.zaFlowScale = Math.sin(Math.toRadians((double)(particleRandom * 60.0F))) * (double)this.windBig;
-        this.swirlPeriod = Math.toRadians((double)(1000.0F + particleRandom * 3000.0F));
+        this.xaFlowScale = Math.cos(Math.toRadians(particleRandom * 60.0F)) * (double)this.windBig;
+        this.zaFlowScale = Math.sin(Math.toRadians(particleRandom * 60.0F)) * (double)this.windBig;
+        this.swirlPeriod = Math.toRadians(1000.0F + particleRandom * 3000.0F);
     }
 
     @Override
@@ -67,11 +67,11 @@ public class FallingLeafParticle extends TextureSheetParticle {
         if (!this.removed) {
             float aliveTicks = (float)(300 - this.lifetime);
             float relativeAge = Math.min(aliveTicks / 300.0F, 1.0F);
-            double xa = (double)0.0F;
-            double za = (double)0.0F;
+            double xa = 0.0F;
+            double za = 0.0F;
             if (this.flowAway) {
-                xa += this.xaFlowScale * Math.pow((double)relativeAge, (double)1.25F);
-                za += this.zaFlowScale * Math.pow((double)relativeAge, (double)1.25F);
+                xa += this.xaFlowScale * Math.pow(relativeAge, 1.25F);
+                za += this.zaFlowScale * Math.pow(relativeAge, 1.25F);
             }
 
             if (this.swirl) {
@@ -81,7 +81,7 @@ public class FallingLeafParticle extends TextureSheetParticle {
 
             this.xd += xa * (double)0.0025F;
             this.zd += za * (double)0.0025F;
-            this.yd -= (double)this.gravity;
+            this.yd -= this.gravity;
             this.rotSpeed += this.spinAcceleration / 20.0F;
             this.oRoll = this.roll;
             this.roll += this.rotSpeed / 20.0F;
@@ -91,9 +91,9 @@ public class FallingLeafParticle extends TextureSheetParticle {
             }
 
             if (!this.removed) {
-                this.xd *= (double)this.friction;
-                this.yd *= (double)this.friction;
-                this.zd *= (double)this.friction;
+                this.xd *= this.friction;
+                this.yd *= this.friction;
+                this.zd *= this.friction;
             }
         }
     }
@@ -106,7 +106,7 @@ public class FallingLeafParticle extends TextureSheetParticle {
             this.sprites = sprites;
         }
 
-        public Particle createParticle(final SimpleParticleType options, final ClientLevel level, final double x, final double y, final double z, final double xAux, final double yAux, final double zAux) {
+        public Particle createParticle(final @NotNull SimpleParticleType options, final @NotNull ClientLevel level, final double x, final double y, final double z, final double xAux, final double yAux, final double zAux) {
             return new FallingLeafParticle(level, x, y, z, this.sprites.get(level.random), 0.25F, 2.0F, false, true, 1.5F, 0.0F);
         }
     }

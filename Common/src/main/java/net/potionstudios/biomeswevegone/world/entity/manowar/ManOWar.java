@@ -169,12 +169,12 @@ public class ManOWar extends Animal implements GeoEntity, Bucketable {
     }
 
     @Override
-    public boolean canCollideWith(Entity entity) {
+    public boolean canCollideWith(@NotNull Entity entity) {
         return false;
     }
 
     @Override
-    public AABB makeBoundingBox() {
+    public @NotNull AABB makeBoundingBox() {
         return new AABB(
                 this.getX() - 0.4D,
                 this.getY(),

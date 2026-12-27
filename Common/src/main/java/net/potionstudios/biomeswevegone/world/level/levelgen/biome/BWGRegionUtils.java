@@ -30,6 +30,6 @@ public class BWGRegionUtils {
                 String error = String.format("\"%s\" is not an allowed entry, specify a valid biome key!\nBWG OverworldRegion: \"%s\" failed in biome array: \"%s\" in region %s.\nCurrent value:\n%s", Biomes.THE_VOID.location(), regionName.toString(), configKey, configIDX, BWGUtil.print2DResourceKeyArray(biomeArray));
                 throw new IllegalArgumentException(error);
             }
-        }).toList().toArray(ResourceKey[]::new)).toArray(ResourceKey[][]::new);
+        }).toArray(ResourceKey[]::new)).toArray(ResourceKey[][]::new);
     }
 }
