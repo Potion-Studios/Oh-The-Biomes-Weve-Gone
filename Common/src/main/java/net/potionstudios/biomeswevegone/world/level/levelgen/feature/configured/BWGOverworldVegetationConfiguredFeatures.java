@@ -13,20 +13,16 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.util.valueproviders.BiasedToBottomInt;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.PinkPetalsBlock;
+import net.minecraft.util.valueproviders.*;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomFeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
@@ -35,6 +31,7 @@ import net.potionstudios.biomeswevegone.BiomesWeveGone;
 import net.potionstudios.biomeswevegone.world.level.block.BWGBlocks;
 import net.potionstudios.biomeswevegone.world.level.block.plants.bush.BWGBerryBush;
 import net.potionstudios.biomeswevegone.world.level.levelgen.feature.BWGFeatures;
+import net.potionstudios.biomeswevegone.world.level.levelgen.feature.HydrangeaBushFeature;
 import net.potionstudios.biomeswevegone.world.level.levelgen.feature.placed.PlacedFeaturesUtil;
 
 import java.util.List;
@@ -48,11 +45,11 @@ public class BWGOverworldVegetationConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSE_BUSH = createPatchConfiguredFeature("rose_bush", () -> Blocks.ROSE_BUSH, 5);
     public static final ResourceKey<ConfiguredFeature<?, ?>> BLUE_ROSE_BUSH = createPatchConfiguredFeature("blue_rose_bush", BWGBlocks.BLUE_ROSE_BUSH, 5);
-    public static final ResourceKey<ConfiguredFeature<?, ?>> WINTER_ROSE = createFlowerConfiguredFeature("winter_rose", () -> BWGBlocks.WINTER_ROSE.getBlockSupplier().get());
-    public static final ResourceKey<ConfiguredFeature<?, ?>> WINTER_SCILLA = createFlowerConfiguredFeature("winter_scilla", () -> BWGBlocks.WINTER_SCILLA.getBlockSupplier().get());
-    public static final ResourceKey<ConfiguredFeature<?, ?>> WINTER_CYCLAMEN = createFlowerConfiguredFeature("winter_cyclamen", () -> BWGBlocks.WINTER_CYCLAMEN.getBlockSupplier().get());
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SNOWDROPS = createFlowerConfiguredFeature("snowdrops", () -> BWGBlocks.SNOWDROPS.getBlockSupplier().get());
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PROTEA_FLOWER = createFlowerConfiguredFeature("protea_flower", () -> BWGBlocks.PROTEA_FLOWER.getBlockSupplier().get());
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WINTER_ROSE = createFlowerConfiguredFeature("winter_rose", BWGBlocks.WINTER_ROSE);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WINTER_SCILLA = createFlowerConfiguredFeature("winter_scilla", BWGBlocks.WINTER_SCILLA);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WINTER_CYCLAMEN = createFlowerConfiguredFeature("winter_cyclamen", BWGBlocks.WINTER_CYCLAMEN);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SNOWDROPS = createFlowerConfiguredFeature("snowdrops", BWGBlocks.SNOWDROPS);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PROTEA_FLOWER = createFlowerConfiguredFeature("protea_flower", BWGBlocks.PROTEA_FLOWER);
 
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> ROSE_FIELD_FLOWERS = ConfiguredFeaturesUtil.createConfiguredFeature("rose_field_flowers",
@@ -63,7 +60,8 @@ public class BWGOverworldVegetationConfiguredFeatures {
                 return new RandomFeatureConfiguration(ImmutableList.of(
                         new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.OSIRIA_ROSE.getFeature())), 0.2F),
                         new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BLUE_ROSE_BUSH)), 0.3F),
-                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.ROSE.getFeature())), 0.25F)),
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.BLUE_ROSE.getFeature())), 0.15F),
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.ROSE.getFeature())), 0.15F)),
                         PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(ROSE_BUSH)));
             }
     );
@@ -115,6 +113,34 @@ public class BWGOverworldVegetationConfiguredFeatures {
             }
     );
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_WHITE_ASPHODEL = createPatchConfiguredFeature("tall_white_asphodel", BWGBlocks.TALL_WHITE_ASPHODEL, 10);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_PINK_ASPHODEL = createPatchConfiguredFeature("tall_pink_asphodel", BWGBlocks.TALL_PINK_ASPHODEL, 10);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_YELLOW_ASPHODEL = createPatchConfiguredFeature("tall_yellow_asphodel", BWGBlocks.TALL_YELLOW_ASPHODEL, 10);
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ASPHODEL_MEADOW_FLOWERS = ConfiguredFeaturesUtil.createConfiguredFeature("asphodel_meadow_flowers",
+            Feature.RANDOM_SELECTOR,
+            (configuredFeatureBootstrapContext) -> {
+                HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE);
+
+                return new RandomFeatureConfiguration(ImmutableList.of(
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TALL_WHITE_ASPHODEL)), 0.2F),
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TALL_PINK_ASPHODEL)), 0.2F),
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.WHITE_ASPHODEL.getFeature())), 0.3F)),
+                        PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.PINK_ASPHODEL.getFeature())));
+            }
+    );
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_ASPHODEL_FLOWERS = ConfiguredFeaturesUtil.createConfiguredFeature("yellow_asphodel_flowers",
+            Feature.RANDOM_SELECTOR,
+            (configuredFeatureBootstrapContext) -> {
+                HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE);
+
+                return new RandomFeatureConfiguration(ImmutableList.of(
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(BWGBlocks.YELLOW_ASPHODEL.getFeature())), 0.45F)),
+                        PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TALL_YELLOW_ASPHODEL)));
+            }
+    );
+
     public static final ResourceKey<ConfiguredFeature<?, ?>> AMARANTH_GRASSLAND_FLOWERS = ConfiguredFeaturesUtil.createConfiguredFeature("amaranth_grassland_flowers",
             Feature.RANDOM_SELECTOR,
             (configuredFeatureBootstrapContext) -> ConfiguredFeaturesUtil.createRandomWeightedConfiguredFeature(configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), BWGBlocks.AMARANTH.getFeature(), BWGBlocks.MAGENTA_AMARANTH.getFeature(), BWGBlocks.ORANGE_AMARANTH.getFeature(), BWGBlocks.PURPLE_AMARANTH.getFeature(), BWGBlocks.CYAN_AMARANTH.getFeature())
@@ -122,9 +148,9 @@ public class BWGOverworldVegetationConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> PATCH_BLUEBERRY = createPatchConfiguredFeatureState("blue_berry_bush", () -> BWGBlocks.BLUEBERRY_BUSH.get().defaultBlockState().setValue(BWGBerryBush.AGE, 3), 32);
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> JACARANDA_BUSH = createPatchConfiguredFeature("jacaranda_bush", () -> BWGBlocks.JACARANDA_BUSH.getBlockSupplier().get(), 32);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> JACARANDA_BUSH = createPatchConfiguredFeature("jacaranda_bush", BWGBlocks.JACARANDA_BUSH, 32);
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_JACARANDA_BUSH = createPatchConfiguredFeature("flowering_jacaranda_bush", BWGBlocks.FLOWERING_JACARANDA_BUSH, 32);
-    public static final ResourceKey<ConfiguredFeature<?, ?>> INDIGO_JACARANDA_BUSH = createPatchConfiguredFeature("indigo_jacaranda_bush", () -> BWGBlocks.INDIGO_JACARANDA_BUSH.getBlockSupplier().get(), 32);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> INDIGO_JACARANDA_BUSH = createPatchConfiguredFeature("indigo_jacaranda_bush", BWGBlocks.INDIGO_JACARANDA_BUSH, 32);
     public static final ResourceKey<ConfiguredFeature<? ,?>> FLOWERING_INDIGO_JACARANDA_BUSH = createPatchConfiguredFeature("flowering_indigo_jacaranda_bush", BWGBlocks.FLOWERING_INDIGO_JACARANDA_BUSH, 32);
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> JACARANDA_BUSHES = ConfiguredFeaturesUtil.createConfiguredFeature("jacaranda_bushes",
@@ -133,14 +159,17 @@ public class BWGOverworldVegetationConfiguredFeatures {
                     configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), JACARANDA_BUSH, FLOWERING_JACARANDA_BUSH, INDIGO_JACARANDA_BUSH, FLOWERING_INDIGO_JACARANDA_BUSH)
     );
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_BUSH = createFlowerConfiguredFeature("hydrangea_bush", () -> BWGBlocks.HYDRANGEA_BUSH.getBlockSupplier().get());
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_BUSH_CONFIGURED = ConfiguredFeaturesUtil.createConfiguredFeature("hydrangea_bush_tall_taller", BWGFeatures.HYDRANGEA_BUSH_FEATURE, () -> HydrangeaBushFeature.Config.INSTANCE);
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_BUSH = createFlowerConfiguredFeature("hydrangea_bush", BWGBlocks.HYDRANGEA_BUSH);
     public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEA_HEDGE = createFlowerConfiguredFeature("hydrangea_hedge", BWGBlocks.HYDRANGEA_HEDGE);
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUB = createPatchConfiguredFeature("shrub", () -> BWGBlocks.SHRUB.getBlockSupplier().get(), 4);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHRUB = createPatchConfiguredFeature("shrub", BWGBlocks.SHRUB, 4);
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> HYDRANGEAS = ConfiguredFeaturesUtil.createConfiguredFeature("hydrangeas",
             Feature.RANDOM_SELECTOR,
-            (configuredFeatureBootstrapContext) -> ConfiguredFeaturesUtil.createRandomWeightedConfiguredFeature(configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), HYDRANGEA_BUSH, HYDRANGEA_HEDGE)
+            (configuredFeatureBootstrapContext) -> ConfiguredFeaturesUtil.createRandomWeightedConfiguredFeature(configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE), HYDRANGEA_BUSH, HYDRANGEA_HEDGE, HYDRANGEA_BUSH_CONFIGURED)
     );
+
 
     public static final ResourceKey<ConfiguredFeature<? ,?>> GREEN_MUSHROOM = createFlowerConfiguredFeature("green_mushroom", BWGBlocks.GREEN_MUSHROOM);
     public static final ResourceKey<ConfiguredFeature<?, ?>> WEEPING_MILKCAP = createFlowerConfiguredFeature("weeping_milkcap", BWGBlocks.WEEPING_MILKCAP);
@@ -165,6 +194,21 @@ public class BWGOverworldVegetationConfiguredFeatures {
                 );
             }
     );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SHORT_FROSTED_GRASS_PATCH = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("short_frosted_grass_patch", BWGBlocks.SHORT_FROSTED_GRASS, 30);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROSTED_GRASS_PATCH = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("frosted_grass_patch", BWGBlocks.FROSTED_GRASS, 30);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_FROSTED_GRASS_PATCH = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("tall_frosted_grass_patch", BWGBlocks.TALL_FROSTED_GRASS, 20);
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FROSTED_GRASS = ConfiguredFeaturesUtil.createConfiguredFeature("frosted_grass",
+            Feature.RANDOM_SELECTOR,
+            (configuredFeatureBootstrapContext) -> {
+                HolderGetter<ConfiguredFeature<?, ?>> lookup = configuredFeatureBootstrapContext.lookup(Registries.CONFIGURED_FEATURE);
+
+                return new RandomFeatureConfiguration(ImmutableList.of(
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(SHORT_FROSTED_GRASS_PATCH)), 0.25F),
+                        new WeightedPlacedFeature(PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(FROSTED_GRASS_PATCH)), 0.70F)),
+                        PlacedFeaturesUtil.createPlacedFeatureDirect(lookup.getOrThrow(TALL_FROSTED_GRASS_PATCH)));
+            }
+    );
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> SINGLE_PRAIRIE_GRASS = ConfiguredFeaturesUtil.createConfiguredFeature("single_prairie_grass", Feature.SIMPLE_BLOCK, () -> new SimpleBlockConfiguration(BlockStateProvider.simple(BWGBlocks.PRAIRIE_GRASS.get().defaultBlockState())));
     public static final ResourceKey<ConfiguredFeature<?, ?>> PRAIRIE_GRASS_PATCH = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("prairie_grass_patch", BWGBlocks.PRAIRIE_GRASS, 100);
@@ -186,15 +230,15 @@ public class BWGOverworldVegetationConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CYAN_PITCHER_PLANT = createFlowerConfiguredFeature("cyan_pitcher_plant", BWGBlocks.CYAN_PITCHER_PLANT);
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGENTA_PITCHER_PLANT = createFlowerConfiguredFeature("magenta_pitcher_plant", BWGBlocks.MAGENTA_PITCHER_PLANT);
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MINI_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("mini_cacti", () -> BWGBlocks.MINI_CACTUS.getBlockSupplier().get(), 4);
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PRICKLY_PEAR_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("prickly_pear_cacti", () -> BWGBlocks.PRICKLY_PEAR_CACTUS.getBlockSupplier().get(), 5);
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_SPINED_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("golden_spined_cacti", () -> BWGBlocks.GOLDEN_SPINED_CACTUS.getBlockSupplier().get(), 5);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MINI_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("mini_cacti", BWGBlocks.MINI_CACTUS, 4);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PRICKLY_PEAR_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("prickly_pear_cacti", BWGBlocks.PRICKLY_PEAR_CACTUS, 5);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GOLDEN_SPINED_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("golden_spined_cacti", BWGBlocks.GOLDEN_SPINED_CACTUS, 5);
     public static final ResourceKey<ConfiguredFeature<?, ?>> BARREL_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("barrel_cacti", BWGBlocks.BARREL_CACTUS, 4);
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_BARREL_CACTI = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("flowering_barrel_cacti", BWGBlocks.FLOWERING_BARREL_CACTUS, 4);
     public static final ResourceKey<ConfiguredFeature<?, ?>> ALOE_VERA = ConfiguredFeaturesUtil.createPatchConfiguredFeatureWithBlock("aloe_vera", BWGBlocks.ALOE_VERA, 6);
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_PUFFBALL = createFlowerConfiguredFeature("white_puffball", () -> BWGBlocks.WHITE_PUFFBALL.getBlockSupplier().get());
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FIRECRACKER_BUSH = createFlowerConfiguredFeature("firecracker_bush", () -> BWGBlocks.FIRECRACKER_FLOWER_BUSH.getBlockSupplier().get());
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WHITE_PUFFBALL = createFlowerConfiguredFeature("white_puffball", BWGBlocks.WHITE_PUFFBALL);
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FIRECRACKER_BUSH = createFlowerConfiguredFeature("firecracker_bush", BWGBlocks.FIRECRACKER_FLOWER_BUSH);
 
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> WINDSWEPT_DESERT_VEGETATION = ConfiguredFeaturesUtil.createConfiguredFeature("windswept_desert_vegetation",
@@ -431,7 +475,35 @@ public class BWGOverworldVegetationConfiguredFeatures {
             NoneFeatureConfiguration::new
     );
 
-
+    public static final ResourceKey<ConfiguredFeature<?, ?>> IRONWOOD_VINES = ConfiguredFeaturesUtil.createConfiguredFeature("ironwood_vines",
+            Feature.BLOCK_COLUMN,
+            () -> new BlockColumnConfiguration(
+                    List.of(
+                            BlockColumnConfiguration.layer(
+                                    new WeightedListInt(
+                                            SimpleWeightedRandomList.<IntProvider>builder().add(UniformInt.of(0, 19), 2).add(UniformInt.of(0, 2), 3).add(UniformInt.of(0, 6), 10).build()
+                                    ),
+                                    new WeightedStateProvider(
+                                            SimpleWeightedRandomList.<BlockState>builder()
+                                                    .add(BWGBlocks.IRONWOOD_GLOW_CHERRIES_PLANT.get().defaultBlockState(), 4)
+                                                    .add(BWGBlocks.IRONWOOD_GLOW_CHERRIES_PLANT.get().defaultBlockState().setValue(CaveVines.BERRIES, true), 1)
+                                    )
+                            ),
+                            BlockColumnConfiguration.layer(ConstantInt.of(1), new RandomizedIntStateProvider(
+                                    new WeightedStateProvider(
+                                            SimpleWeightedRandomList.<BlockState>builder()
+                                                    .add(BWGBlocks.IRONWOOD_GLOW_CHERRIES.get().defaultBlockState(), 4)
+                                                    .add(BWGBlocks.IRONWOOD_GLOW_CHERRIES.get().defaultBlockState().setValue(CaveVines.BERRIES, true), 1)
+                                    ),
+                                    CaveVinesBlock.AGE,
+                                    UniformInt.of(23, 25)
+                            ))
+                    ),
+                    Direction.DOWN,
+                    BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                    true
+            )
+    );
 
     private static SimpleWeightedRandomList.Builder<BlockState> createPetalBlockStateList(Supplier<? extends Block> block) {
         SimpleWeightedRandomList.Builder<BlockState> builder = SimpleWeightedRandomList.builder();

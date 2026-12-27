@@ -1,5 +1,5 @@
 {
-  "parent": "biomeswevegone:biomeswevegone/husbandry/root",
+  "parent": "biomeswevegone:biomeswevegone/husbandry/granny_smith",
   "criteria": {
     "blueberry_pie": {
       "conditions": {

@@ -146,7 +146,7 @@ public class RecipeGenerator extends RecipeProvider {
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, BWGItems.BLOOMING_ODDION.get())
-                .define('#', Items.EGG)
+                .define('#', Tags.Items.EGGS)
                 .define('X', Items.WHEAT)
                 .define('Y', BWGItems.COOKED_ODDION_BULB.get())
                 .pattern("X#X")
@@ -320,22 +320,27 @@ public class RecipeGenerator extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BWGItems.GREEN_APPLE_PIE.get())
                 .requires(BWGItems.GREEN_APPLE.get())
                 .requires(Items.SUGAR)
-                .requires(Items.EGG)
+                .requires(Tags.Items.EGGS)
                 .unlockedBy(getHasName(BWGItems.GREEN_APPLE.get()), has(BWGItems.GREEN_APPLE.get()))
                 .save(recipeOutput);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, BWGItems.BLUEBERRY_PIE.get())
                 .requires(BWGItems.BLUEBERRIES.get())
                 .requires(Items.SUGAR)
-                .requires(Items.EGG)
+                .requires(Tags.Items.EGGS)
                 .unlockedBy(getHasName(BWGItems.BLUEBERRIES.get()), has(BWGItems.BLUEBERRIES.get()))
                 .save(recipeOutput);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BWGBlocks.CATTAIL_THATCH.get(), 4)
-                .define('#', BWGItems.CATTAIL_SPROUT.get())
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BWGBlocks.OLIVE_MOSS_CARPET.get(), 3)
+                .define('#', BWGBlocks.OLIVE_MOSS_BLOCK.get())
                 .pattern("##")
-                .pattern("##")
-                .unlockedBy(getHasName(BWGItems.CATTAIL_SPROUT.get()), has(BWGItems.CATTAIL_SPROUT.get()))
+                .unlockedBy(getHasName(BWGBlocks.OLIVE_MOSS_BLOCK.get()), has(BWGBlocks.OLIVE_MOSS_BLOCK.get()))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BWGBlocks.OLIVE_MOSS_SPROUTS.get(), 3)
+                .define('#', BWGBlocks.OLIVE_MOSS_BLOCK.get())
+                .pattern("#")
+                .unlockedBy(getHasName(BWGBlocks.OLIVE_MOSS_BLOCK.get()), has(BWGBlocks.OLIVE_MOSS_BLOCK.get()))
                 .save(recipeOutput);
 
         slab(recipeOutput, RecipeCategory.BUILDING_BLOCKS, BWGBlocks.CATTAIL_THATCH_SLAB.get(), BWGBlocks.CATTAIL_THATCH.get());
@@ -345,9 +350,9 @@ public class RecipeGenerator extends RecipeProvider {
         carpet(recipeOutput, BWGBlocks.CATTAIL_THATCH_CARPET.get(), BWGBlocks.CATTAIL_THATCH.get());
 
         nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, Items.ALLIUM, RecipeCategory.DECORATIONS, BWGBlocks.ALLIUM_PETAL_BLOCK.get());
-        nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, BWGBlocks.PINK_ALLIUM.getBlock(), RecipeCategory.DECORATIONS, BWGBlocks.PINK_ALLIUM_PETAL_BLOCK.get());
-        nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, BWGBlocks.WHITE_ALLIUM.getBlock(), RecipeCategory.DECORATIONS, BWGBlocks.WHITE_ALLIUM_PETAL_BLOCK.get());
-        nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, BWGBlocks.ROSE.getBlock(), RecipeCategory.DECORATIONS, BWGBlocks.ROSE_PETAL_BLOCK.get());
+        nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, BWGBlocks.PINK_ALLIUM.getItem(), RecipeCategory.DECORATIONS, BWGBlocks.PINK_ALLIUM_PETAL_BLOCK.get());
+        nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, BWGBlocks.WHITE_ALLIUM.getItem(), RecipeCategory.DECORATIONS, BWGBlocks.WHITE_ALLIUM_PETAL_BLOCK.get());
+        nineBlockStorageRecipes(recipeOutput, RecipeCategory.DECORATIONS, BWGBlocks.ROSE.getItem(), RecipeCategory.DECORATIONS, BWGBlocks.ROSE_PETAL_BLOCK.get());
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, Items.PURPLE_WOOL)
                 .requires(BWGBlocks.ALLIUM_PETAL_BLOCK.get(), 9)
@@ -443,7 +448,7 @@ public class RecipeGenerator extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.PUMPKIN_PIE)
                 .requires(BWGBlocks.PALE_PUMPKIN.get())
                 .requires(Items.SUGAR)
-                .requires(Items.EGG)
+                .requires(Tags.Items.EGGS)
                 .unlockedBy(getHasName(BWGBlocks.CARVED_PALE_PUMPKIN.get()), has(BWGBlocks.CARVED_PALE_PUMPKIN.get()))
                 .unlockedBy(getHasName(BWGBlocks.PALE_PUMPKIN.get()), has(BWGBlocks.PALE_PUMPKIN.get()))
                 .save(recipeOutput, BiomesWeveGone.id("pumpkin_pie"));
@@ -510,6 +515,7 @@ public class RecipeGenerator extends RecipeProvider {
         oneToTwoConversionRecipe(recipeOutput, Items.PINK_DYE, BWGItemTags.MAKES_2_PINK_DYE);
         oneToTwoConversionRecipe(recipeOutput, Items.PURPLE_DYE, BWGItemTags.MAKES_2_PURPLE_DYE);
         oneToTwoConversionRecipe(recipeOutput, Items.WHITE_DYE, BWGItemTags.MAKES_2_WHITE_DYE);
+        oneToTwoConversionRecipe(recipeOutput, Items.YELLOW_DYE, BWGItemTags.MAKES_2_YELLOW_DYE);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BWGItems.WREATH.get())
                 .define('#', ItemTags.LEAVES)
@@ -578,6 +584,46 @@ public class RecipeGenerator extends RecipeProvider {
                 .save(recipeOutput);
 
         oneToOneConversionRecipe(recipeOutput, Items.STICK, BWGBlocks.WITCH_HAZEL_BRANCH.get(), "sticks");
+
+        chiseledBuilder(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.CHISELED_FROSTED_AMBER_BRICKS_SET.getBase(), Ingredient.of(BWGBlocks.FROSTED_AMBER_BRICKS_SET.getSlab()))
+                .unlockedBy("has_tag", has(BWGItemTags.FROSTED_AMBER_BRICKS))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.FROSTED_AMBER_PILLAR.get())
+                .define('X', BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase())
+                .pattern("X")
+                .pattern("X")
+                .pattern("X")
+                .unlockedBy(getHasName(BWGBlocks.FROSTED_AMBER_BLOCK.get()), has(BWGBlocks.FROSTED_AMBER_BLOCK.get()))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.BLACK_ICE.get(), 8)
+                .define('#', Ingredient.of(Items.ICE, Items.BLUE_ICE))
+                .define('X', Tags.Items.DYES_BLACK)
+                .pattern("###")
+                .pattern("#X#")
+                .pattern("###")
+                .unlockedBy(getHasName(Items.ICE), has(Items.ICE))
+                .save(recipeOutput);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, BWGItems.FROSTED_AMBER_CLUMP.get(), 4)
+                .requires(BWGItems.FROST_AMBER_BOTTLE.get())
+                .unlockedBy(getHasName(BWGItems.FROST_AMBER_BOTTLE.get()), has(BWGItems.FROST_AMBER_BOTTLE.get()))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BWGBlocks.FROSTED_AMBER_BLOCK.get())
+                .define('X', BWGItems.FROSTED_AMBER_CLUMP.get())
+                .pattern("XX")
+                .pattern("XX")
+                .unlockedBy(getHasName(BWGItems.FROSTED_AMBER_CLUMP.get()), has(BWGItems.FROSTED_AMBER_CLUMP.get()))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, BWGBlocks.FROSTED_AMBER_BRICKS_SET.getBase(), 4)
+                .define('X', BWGBlocks.FROSTED_AMBER_BLOCK.get())
+                .pattern("XX")
+                .pattern("XX")
+                .unlockedBy(getHasName(BWGBlocks.FROSTED_AMBER_BLOCK.get()), has(BWGBlocks.FROSTED_AMBER_BLOCK.get()))
+                .save(recipeOutput);
     }
 
     private static void oneToOneConversionRecipe(RecipeOutput recipeOutput, ItemLike result, TagKey<Item> ingredient) {

@@ -1,3 +1,98 @@
+# 2.7.0 - Winters & Wonders Update
+NEW BIOMES
+- Added Eroded Borealis, Palisade Grove (with palisade trees, paths and farmland), Tuscany Plains and Asphodel Meadow
+
+NEW MOB: BIZZAR
+- Added the Bizzar, spawns in Eroded Borealis, can be tamed with Berries
+  -Right-clicking a Bizzar with Dye will Dye it's coat
+  -If the Bizzar has LOS of a hostile mob, it will summon a blizzard that deals frost damage to nearby enemies
+  -Bizzars are not targeted by hostile mobs and can be a safe option to bring with you on adventures!
+  -Bizzars cannot be bred
+
+MOB TWEAKS: Man O' War & Oddions
+-Overhauled Man O' War animations, hitbox and AI to be more aligned for future update
+- Minimum Oddion spawns increased
+
+NEW STRUCTURES
+- Added the Lonely Cabin (with the "A Lonely Cabin" advancement) and the Eroded Fortress (with passive Stray spawns)
+- Added explorer maps for both, plus explorer maps in several loot pools
+
+FROSTED AMBER
+- Added Frosted Amber blocks, clumps, brick sets, pillar and bottle, with new advancements
+
+NEW ITEMS, BLOCKS AND PLANTS
+- Added the Vetal, a new fruit found in the Palisade Grove
+- Added the Frosted Fir wood set, fir branches, and hanging fir cones
+- Added Ironwood cherries and glow cherries, with Ironwood vines in Ironwood Gour Plateaus
+- Added Frosted Grasses, Frosted Fairy Slippers, Asphodel flowers, Blue Rose, Tuscany Cypress trees and Olive Moss
+- Added Bog Podzol, Dacite Podzol and White Dacite Podzol spread with bone meal
+- Added Bird Nests to most forest trees (compostable and flammable)
+- Added hanging palisade leaves
+
+BIOME AND TREE CHANGES
+- Reworked Asphodel Meadow and revamped Sakura Grove
+- Added autumnal oak and spruce, podzol, coarse dirt and bog peat across several forest biomes; removed spruce from Maple Taiga
+- Added brown, orange and red birch to several biomes; bone mealing 2x2 yellow birch grows larger woodland birch
+- Added Osiria Rose to Sakura Grove and Overgrowth Woodlands, Blue Rose to Rose Fields, and sparse prairie grass to Tuscany Plains
+- New surface rules for Firecracker Chaparral and several other biomes
+
+WORLD GENERATION
+- Rebalanced tree density, biome spawns and various features
+- Revamped arches, borealis spikes and black ice spikes; added a rare borealis ice freeze layer
+- More windswept and stone boulders; less common Basalt Barrera
+
+VISUALS AND AUDIO
+- Revamped Birch, Cika, Oak, Spruce, Yucca and Zelkova foliage
+- Reworked Hydrangea, Jacaranda, flower patch, shrub and flowering tiny lily pad assets
+- Added falling leaf, butterfly, bird, pollen and glint particles
+- New music for Palisade Grove, Eroded Borealis and Crimson Tundra
+
+QUALITY OF LIFE
+- More items are compostable
+- Reduced sound file sizes by 65%
+- Revamped villager trades
+- Updated Brazilian Portuguese localization and language files
+- Improved Man O' War hitbox, animations and movement
+
+BUG FIXES
+- Blueberry bushes, berry bushes and White Puffballs no longer deal damage
+- Fixed Ebony and large Spruce tree structures
+- Fixed block tags
+
+# 2.6.4
+- Fix Pumpkin Warden popping in and out of burrow at dawn/dusk
+- Fix Surface Rules bleeding underground and replacing bedrock with BWG Blocks
+- Make Windswept, Cracked, and Quicksand Sand Blocks Smeltable into Glass
+
+# 2.6.3
+- Update schedule tick signature.
+
+# 2.6.2
+- Fix Accidental Removal of Config Check for NeoForge Biome Modifiers
+
+# 2.6.1
+- Make all BushBlocks Compostable
+- Fix Salem Meeting Point 2 referencing biomeswevegone:village/common/cats instead of minecraft:village/common/cats
+- Fix Husk Spawning in Frosted Coniferous Forest
+- Add Recipe for Black Ice
+
+# 2.6.0 – Config Changes
+- Move worldgeneration config to json from json5 to match all other configs
+- Correctly update missing keys in json configs
+- Automatically migrate legacy config files to the new format (Will be removed in 2.7.0)
+- Add more comments to better clarify things to users in config files
+- Allow Fine Grained Vanilla Biome Features to be disabled on NeoForge
+- Add Green Apple to Horse Food Item Tag
+- Update Recipes that use Eggs to use #c:eggs Tag
+
+# 2.5.5
+- Add Polish (pl_pl) Translations (Credits: kierohere)
+- Allow Trial Chambers Structures to spawn in/under BWG Biomes
+- Fix Incorrect English Language key for Granny Smith Advancement
+- Add the ability to disable Features added to Vanilla Biomes on NeoForge
+- Fix Boulders being placed into trees
+- Fix Surface Rules issues with the Mojave Desert, Rainbow Beach, and Windswept Desert
+
 # 2.5.4
 - Add PathBlockType to Desert Plants.  (Forge/NeoForge Only)
 - Make Barrel Cactus give Cactus Damage when collided with

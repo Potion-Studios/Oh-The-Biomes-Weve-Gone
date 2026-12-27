@@ -1,5 +1,6 @@
 package net.potionstudios.biomeswevegone.world.level.block;
 
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.potionstudios.biomeswevegone.world.item.BWGItems;
@@ -22,11 +23,12 @@ public class BlockFeatures {
     public static void registerCompostables(BiConsumer<ItemLike, Float> consumer) {
         BWGBlocks.BLOCKS.forEach(object -> {
             Block block = object.get();
+            if (block.asItem().getDefaultInstance().is(Items.AIR)) return;
             if (block instanceof TallGrassBlock || block instanceof BWGDoublePlantBlock || block instanceof PinkPetalsBlock)
                 consumer.accept(block, 0.3F);
             else if (block instanceof VineBlock || block instanceof DesertPlantBlock || block instanceof BWGCactusBlock)
                 consumer.accept(block, 0.5F);
-            else if (block instanceof FlowerBlock || block instanceof TallFlowerBlock || block instanceof WaterlilyBlock || block instanceof MushroomBlock || block instanceof FlatVegetationBlock || block instanceof BWGPlacementBushBlock || block instanceof PumpkinBlock || block instanceof CarvedPumpkinBlock || block instanceof SporeBlossomBlock)
+            else if (block instanceof BushBlock || block instanceof PumpkinBlock || block instanceof CarvedPumpkinBlock || block instanceof SporeBlossomBlock)
                 consumer.accept(block, 0.65F);
             else if (block instanceof HugeMushroomBlock || block instanceof HayBlock)
                 consumer.accept(block, 0.85F);
@@ -39,7 +41,7 @@ public class BlockFeatures {
         });
         compostItems(consumer, 0.85F, BWGBlocks.CYAN_PITCHER_PLANT.get(), BWGBlocks.MAGENTA_PITCHER_PLANT.get());
 
-        compostItems(consumer, 0.3F, BWGItems.PALE_PUMPKIN_SEEDS.get(), BWGItems.BLUEBERRIES.get(), BWGBlocks.WITCH_HAZEL_BRANCH.get());
+        compostItems(consumer, 0.3F, BWGItems.PALE_PUMPKIN_SEEDS.get(), BWGItems.BLUEBERRIES.get(), BWGBlocks.WITCH_HAZEL_BRANCH.get(), BWGBlocks.FIR_BRANCH.get(), BWGBlocks.FROSTED_FIR_BRANCH.get(), BWGItems.IRONWOOD_GLOW_CHERRIES.get(), BWGBlocks.BIRD_NEST.get());
         compostItems(consumer, 0.5f, BWGItems.BLUE_GLOWCANE_SHOOT.get(), BWGItems.GREEN_GLOWCANE_SHOOT.get(), BWGItems.RED_GLOWCANE_SHOOT.get(),
                 BWGItems.YELLOW_GLOWCANE_SHOOT.get(), BWGItems.CATTAIL_SPROUT.get(), BWGItems.FLUORESCENT_CATTAIL_SPROUT.get());
         compostItems(consumer, 0.65f, BWGItems.GREEN_APPLE.get(), BWGItems.BAOBAB_FRUIT.get(), BWGItems.SOUL_FRUIT.get(), BWGItems.YUCCA_FRUIT.get(),
@@ -91,12 +93,15 @@ public class BlockFeatures {
                 consumer.accept(block, 15, 100);
         });
         consumer.accept(BWGBlocks.HYDRANGEA_HEDGE.get(), 60, 100);
-        consumer.accept(BWGBlocks.HYDRANGEA_BUSH.getBlock(), 60, 100);
+        consumer.accept(BWGBlocks.HYDRANGEA_BUSH.get(), 60, 100);
         consumer.accept(BWGBlocks.CATTAIL_THATCH.get(), 60, 20);
         consumer.accept(BWGBlocks.CATTAIL_THATCH_SLAB.get(), 60, 20);
         consumer.accept(BWGBlocks.CATTAIL_THATCH_STAIRS.get(), 60, 20);
         consumer.accept(BWGBlocks.CATTAIL_THATCH_CARPET.get(), 60, 20);
 		consumer.accept(BWGBlocks.WITCH_HAZEL_BRANCH.get(), 30, 60);
+        consumer.accept(BWGBlocks.FIR_BRANCH.get(), 30, 60);
+        consumer.accept(BWGBlocks.FROSTED_FIR_BRANCH.get(), 30, 60);
+        consumer.accept(BWGBlocks.BIRD_NEST.get(), 30, 60);
     }
 
     public static void registerFurnaceFuels(BiConsumer<ItemLike, Integer> consumer) {
@@ -111,5 +116,7 @@ public class BlockFeatures {
         });
         consumer.accept(BWGBlocks.FORAGERS_TABLE.get(), 300);
         consumer.accept(BWGBlocks.WITCH_HAZEL_BRANCH.get().asItem(), 100);
+        consumer.accept(BWGBlocks.FIR_BRANCH.get().asItem(), 100);
+        consumer.accept(BWGBlocks.FROSTED_FIR_BRANCH.get().asItem(), 100);
     }
 }

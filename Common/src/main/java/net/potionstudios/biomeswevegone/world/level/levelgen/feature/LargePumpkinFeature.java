@@ -1,7 +1,7 @@
 package net.potionstudios.biomeswevegone.world.level.levelgen.feature;
 
 import com.mojang.serialization.Codec;
-import corgitaco.corgilib.world.level.RandomTickScheduler;
+import dev.corgitaco.ohthetreesyoullgrow.world.level.chunk.RandomTickScheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -79,7 +79,7 @@ public class LargePumpkinFeature extends Feature<NoneFeatureConfiguration> {
                         if (y == -radius) {
                             ChunkAccess chunk = level.getChunk(mutableBlockPos);
                             if (chunk instanceof RandomTickScheduler randomTickScheduler) {
-                                randomTickScheduler.scheduleRandomTick(mutableBlockPos.move(Direction.DOWN));
+                                randomTickScheduler.ohthetreesyoullgrow$scheduleRandomTick(mutableBlockPos.move(Direction.DOWN));
                             }
                         }
                     }

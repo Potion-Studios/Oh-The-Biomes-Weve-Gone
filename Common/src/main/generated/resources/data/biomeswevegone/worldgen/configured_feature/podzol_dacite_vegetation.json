@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "biomeswevegone:shrub",
+            "Properties": {
+              "stage": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:fern"
+          },
+          "weight": 25
+        },
+        {
+          "data": {
+            "Name": "minecraft:large_fern",
+            "Properties": {
+              "half": "lower"
+            }
+          },
+          "weight": 15
+        },
+        {
+          "data": {
+            "Name": "biomeswevegone:green_mushroom"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "biomeswevegone:weeping_milkcap"
+          },
+          "weight": 2
+        }
+      ]
+    }
+  }
+}

@@ -101,7 +101,7 @@
       {
         "type": "biomeswevegone:oddion",
         "maxCount": 8,
-        "minCount": 2,
+        "minCount": 4,
         "weight": 18
       },
       {

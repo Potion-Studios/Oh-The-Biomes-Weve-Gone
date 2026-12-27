@@ -48,6 +48,7 @@
     "description": {
       "translate": "advancements.biomeswevegone.husbandry.hot_diggity_not_dog.description"
     },
+    "frame": "challenge",
     "icon": {
       "count": 1,
       "id": "biomeswevegone:cattail_sprout"

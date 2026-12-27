@@ -21,6 +21,29 @@ public class BWGStructureProcessorLists {
 
     public static final Map<ResourceKey<StructureProcessorList>, StructureProcessorListFactory> STRUCTURE_PROCESSOR_LIST_FACTORIES = new Reference2ObjectOpenHashMap<>();
 
+    public static final ResourceKey<StructureProcessorList> ERODED_FORTRESS = register("eroded_fortress", structureProcessorListHolderGetter -> new StructureProcessorList(
+                    ImmutableList.of(
+                            createRuleProcessor(
+                                    BWGProcessorRules.WHITE_DACITE_VARIANTS,
+                                    BWGProcessorRules.GRASS_RANDOM_DIRT_PODZOL_COARSE_DIRT,
+                                    BWGProcessorRules.FORGOTTEN_ROCKY_STONE,
+                                    BWGProcessorRules.SNOW_RANDOM_POWDERED_SNOW,
+                                    BWGProcessorRules.TUFF_BRICKS_RANDOM_TUFF_POLISHED_TUFF)
+                    )
+            )
+    );
+
+    public static final ResourceKey<StructureProcessorList> LONELY_CABIN = register("lonely_cabin", structureProcessorListHolderGetter -> new StructureProcessorList(
+                    ImmutableList.of(
+                            createRuleProcessor(
+                                    BWGProcessorRules.PEAT_RANDOM_COARSE_PODZOL,
+                                    BWGProcessorRules.GRASS_RANDOM_DIRT_PODZOL_COARSE_DIRT,
+                                    BWGProcessorRules.FORGOTTEN_ROCKY_STONE,
+                                    BWGProcessorRules.TUFF_BRICKS_RANDOM_TUFF_POLISHED_TUFF)
+                    )
+            )
+    );
+
     public static final ResourceKey<StructureProcessorList> PRAIRIE_HOUSE = register("prairie_house", structureProcessorListHolderGetter -> new StructureProcessorList(
             ImmutableList.of(
                     createRuleProcessor(
