@@ -1,0 +1,40 @@
+{
+  "parent": "biomeswevegone:biomeswevegone/adventure/root",
+  "criteria": {
+    "lonely_cabin": {
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "biomeswevegone:lonely_cabin"
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "background": "biomeswevegone:textures/item/lush_dirt.png",
+    "description": {
+      "translate": "advancements.biomeswevegone.adventure.a_lonely_cabin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.biomeswevegone.adventure.a_lonely_cabin.title"
+    }
+  },
+  "requirements": [
+    [
+      "lonely_cabin"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
