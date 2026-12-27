@@ -1,4 +1,63 @@
-# 2.7.0 - - Winters & Wonders Update
+# 2.7.0 - Winters & Wonders Update
+NEW BIOMES
+- Added Eroded Borealis, Palisade Grove (with palisade trees, paths and farmland), Tuscany Plains and Asphodel Meadow
+
+NEW MOB: BIZZAR
+- Added the Bizzar, spawns in Eroded Borealis, can be tamed with Berries
+  -Right-clicking a Bizzar with Dye will Dye it's coat
+  -If the Bizzar has LOS of a hostile mob, it will summon a blizzard that deals frost damage to nearby enemies
+  -Bizzars are not targeted by hostile mobs and can be a safe option to bring with you on adventures!
+  -Bizzars cannot be bred
+
+MOB TWEAKS: Man O' War & Oddions
+-Overhauled Man O' War animations, hitbox and AI to be more aligned for future update
+- Minimum Oddion spawns increased
+
+NEW STRUCTURES
+- Added the Lonely Cabin (with the "A Lonely Cabin" advancement) and the Eroded Fortress (with passive Stray spawns)
+- Added explorer maps for both, plus explorer maps in several loot pools
+
+FROSTED AMBER
+- Added Frosted Amber blocks, clumps, brick sets, pillar and bottle, with new advancements
+
+NEW ITEMS, BLOCKS AND PLANTS
+- Added the Vetal, a new fruit found in the Palisade Grove
+- Added the Frosted Fir wood set, fir branches, and hanging fir cones
+- Added Ironwood cherries and glow cherries, with Ironwood vines in Ironwood Gour Plateaus
+- Added Frosted Grasses, Frosted Fairy Slippers, Asphodel flowers, Blue Rose, Tuscany Cypress trees and Olive Moss
+- Added Bog Podzol, Dacite Podzol and White Dacite Podzol spread with bone meal
+- Added Bird Nests to most forest trees (compostable and flammable)
+- Added hanging palisade leaves
+
+BIOME AND TREE CHANGES
+- Reworked Asphodel Meadow and revamped Sakura Grove
+- Added autumnal oak and spruce, podzol, coarse dirt and bog peat across several forest biomes; removed spruce from Maple Taiga
+- Added brown, orange and red birch to several biomes; bone mealing 2x2 yellow birch grows larger woodland birch
+- Added Osiria Rose to Sakura Grove and Overgrowth Woodlands, Blue Rose to Rose Fields, and sparse prairie grass to Tuscany Plains
+- New surface rules for Firecracker Chaparral and several other biomes
+
+WORLD GENERATION
+- Rebalanced tree density, biome spawns and various features
+- Revamped arches, borealis spikes and black ice spikes; added a rare borealis ice freeze layer
+- More windswept and stone boulders; less common Basalt Barrera
+
+VISUALS AND AUDIO
+- Revamped Birch, Cika, Oak, Spruce, Yucca and Zelkova foliage
+- Reworked Hydrangea, Jacaranda, flower patch, shrub and flowering tiny lily pad assets
+- Added falling leaf, butterfly, bird, pollen and glint particles
+- New music for Palisade Grove, Eroded Borealis and Crimson Tundra
+
+QUALITY OF LIFE
+- More items are compostable
+- Reduced sound file sizes by 65%
+- Revamped villager trades
+- Updated Brazilian Portuguese localization and language files
+- Improved Man O' War hitbox, animations and movement
+
+BUG FIXES
+- Blueberry bushes, berry bushes and White Puffballs no longer deal damage
+- Fixed Ebony and large Spruce tree structures
+- Fixed block tags
 
 # 2.6.4
 - Fix Pumpkin Warden popping in and out of burrow at dawn/dusk
